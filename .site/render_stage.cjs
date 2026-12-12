@@ -30,10 +30,10 @@ function inlineText(line, file) {
   return tokens.filter(t => t.type === 'text' || t.type === 'code_inline').map(t => t.content).join('');
 }
 
-function parseUnits(source, file) {
+function parseUnits(source, file, sourceLines = []) {
   const body = source.split(/^## 资料来源\s*$/m)[0];
   const out = [];
-  for (const raw of body.split('\n')) {
+  for (const [lineIndex, raw] of body.split('\n').entries()) {
     // 引用提示进入字幕时保留文字，去掉 Markdown 的单层引用标记。
     const line = raw.trim().replace(/^>\s?/, '');
     if (!line || /^!\[/.test(line)) continue;
@@ -44,6 +44,7 @@ function parseUnits(source, file) {
     else {
       splitSentences(inlineText(line, file)).forEach(s => out.push({ type: 'p', text: s }));
     }
+    while (sourceLines.length < out.length) sourceLines.push(lineIndex);
   }
   return out;
 }
@@ -117,20 +118,49 @@ function assemble(allUnits, board, file) {
 
 /* 全文页的类名（pic / figcap）要和分镜的字幕卡（.cap）、图说前缀（.fig）分开：
  * 同名会让全文页的图说被画成悬在页面底部的字幕卡。 */
-function renderRead(source, title) {
+/* 每拍首句所在的原文段落。多拍共用一个段落时，只在段首标出第一拍。
+ * 纯画面沿用上一段，资料来源则有自己的标题。 */
+function readingPositions(board, sourceLines) {
+  const positions = new Map();
+  let cursor = 0;
+  board.beats.forEach((beat, index) => {
+    const take = beat.take ?? 1;
+    const line = sourceLines[cursor];
+    if (take && !positions.has(line)) positions.set(line, index);
+    cursor += take;
+  });
+  return positions;
+}
+
+function renderRead(source, title, dir, board, sourceLines) {
   const md = new MarkdownIt({ html: false, linkify: true, typographer: false });
+  const positions = readingPositions(board, sourceLines);
+  const marker = token => {
+    const index = positions.get(token.map[0]);
+    return index == null ? '' : ` data-beat="${index}"`;
+  };
   // 文件名（如 adapters.py）不是省略协议的网址；显式 URL 和 Markdown 链接照常保留。
   md.linkify.set({ fuzzyLink: false });
   md.renderer.rules.paragraph_open = (tokens, i) => {
     const inline = tokens[i + 1];
     const kids = (inline && inline.children) || [];
     if (kids.some(t => t.type === 'image')) return '<p class="pic">';
-    if (kids[0] && kids[0].type === 'em_open' && kids[kids.length - 1].type === 'em_close') return '<p class="figcap">';
-    return '<p>';
+    const caption = kids[0]?.type === 'em_open' && kids.at(-1)?.type === 'em_close';
+    return `<p${caption ? ' class="figcap"' : ''}${marker(tokens[i])}>`;
   };
+  md.renderer.rules.heading_open = (tokens, i) => `<${tokens[i].tag}${marker(tokens[i])}>`;
   md.renderer.rules.image = (tokens, i) => {
     const t = tokens[i];
-    return `<img alt="${esc(t.content)}" src="${encodeURI(decodeURIComponent(t.attrGet('src')))}" loading="lazy">`;
+    const src = decodeURIComponent(t.attrGet('src'));
+    const file = path.resolve(dir, src);
+    if (!file.startsWith(dir + path.sep)) throw new Error('文章配图超出本篇目录：' + src);
+    // 在图片加载前预留空间，防止跳转到后半篇时正文被挤走。
+    let size = '';
+    if (/\.png$/i.test(src)) {
+      const png = fs.readFileSync(file);
+      size = ` width="${png.readUInt32BE(16)}" height="${png.readUInt32BE(20)}"`;
+    }
+    return `<img alt="${esc(t.content)}" src="${esc(encodeURI(src))}"${size} loading="lazy" decoding="async">`;
   };
   md.renderer.rules.em_open = (tokens, i, o, e, self) => (tokens[i - 1] && tokens[i - 1].type === 'inline') ? self.renderToken(tokens, i, o) : '<em>';
   const prevLink = md.renderer.rules.link_open || ((t, i, o, e, self) => self.renderToken(t, i, o));
@@ -142,9 +172,10 @@ function renderRead(source, title) {
   let h = md.render(source);
   /* 标题按全角标点分成两段，各段不再断行（手机上不会把「什么」拆开）。 */
   const [t1, t2] = splitTitle(title);
-  h = h.replace(/<h1>[\s\S]*?<\/h1>/, `<h1><span class="tl">${esc(t1)}</span>${t2 ? ` <span class="tl">${esc(t2)}</span>` : ''}</h1>`);
+  h = h.replace(/<h1[^>]*>[\s\S]*?<\/h1>/, `<h1 data-beat="0"><span class="tl">${esc(t1)}</span>${t2 ? ` <span class="tl">${esc(t2)}</span>` : ''}</h1>`);
   /* 「资料来源」之后的段落放进 .refs，字号小一档。 */
-  h = h.replace(/(<h2>资料来源<\/h2>)([\s\S]*)$/, '$1<div class="refs">$2</div>');
+  const refs = board.beats.findIndex(b => b.refs);
+  if (refs >= 0) h = h.replace(/<h2>资料来源<\/h2>([\s\S]*)$/, `<h2 data-beat="${refs}">资料来源</h2><div class="refs">$1</div>`);
   return h;
 }
 
@@ -154,21 +185,38 @@ const ICON_UP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5 8 
 const ICON_DOWN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5 8 10.5l5-5"/></svg>';
 const ICON_LIST = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>';
 
+const ICON_SITE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10Q10 -2 19 10Q10 22 1 10Z" stroke-width="1.8"/><circle cx="10" cy="10" r="3" fill="#137a7f" stroke="none"/></svg>';
+const ICON_BOOK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q7 2 2 4V16Q7 14 10 17Q13 14 18 16V4Q13 2 10 5V17" stroke-width="1.7"/></svg>';
+const ICON_NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5"/></svg>';
+
 function libraryNav(folder) {
-  const folders = fs.readdirSync(base).filter(name => /^\d\d_/.test(name) && fs.existsSync(path.join(base, name, '分镜.json'))).sort();
   const relative = file => path.relative(path.join(base, folder), file).split(path.sep).map(encodeURIComponent).join('/');
+  const articles = fs.readdirSync(base)
+    .filter(name => /^\d\d_/.test(name) && fs.existsSync(path.join(base, name, '分镜.json')))
+    .sort().map(name => ({
+      name, title: fs.readFileSync(path.join(base, name, '正文.md'), 'utf8').match(/^# (.+)$/m)[1],
+      href: relative(path.join(base, name, '互动版.html'))
+    }));
   const groups = units.map(unit => {
-    const entries = folders.filter(name => Number(name.slice(0, 2)) >= unit.from && Number(name.slice(0, 2)) <= unit.to).map(name => {
-      const title = fs.readFileSync(path.join(base, name, '正文.md'), 'utf8').match(/^# (.+)$/m)[1];
+    const list = articles.filter(a => +a.name.slice(0, 2) >= unit.from && +a.name.slice(0, 2) <= unit.to);
+    const entries = list.map(({ name, title, href }) => {
       const current = name === folder ? ' aria-current="page"' : '';
-      return '<li><a class="reader-article" href="' + relative(path.join(base, name, '互动版.html')) + '?stage"' + current + '>' + esc(title) + (current ? ' <small>当前</small>' : '') + '</a></li>';
+      return `<li><a class="reader-article" href="${href}?stage"${current}>${esc(title)}${current ? ' <small>当前</small>' : ''}</a></li>`;
     });
-    return '<details><summary>' + esc(unit.name) + ' · ' + entries.length + ' 篇</summary><ol>' + entries.join('') + '</ol></details>';
+    const open = list.some(a => a.name === folder) ? ' open' : '';
+    return `<details${open}><summary>${esc(unit.name)} <small>${list.length} 篇</small></summary><ol>${entries.join('')}</ol></details>`;
   });
-  return '<nav class="reader-library" aria-label="全部 24 篇"><h3>换篇阅读 · 全部 24 篇</h3>' + groups.join('') + '<a class="reader-catalog" href="' + relative(path.join(root, 'library.html')) + '#interactive">搜索全部文章与发布素材</a></nav>';
+  const catalog = relative(path.join(root, 'library.html')) + '#interactive';
+  const library = `<nav class="reader-library" aria-label="全部 ${articles.length} 篇"><h3 tabindex="-1" id="library-title">换篇阅读 <small>共 ${articles.length} 篇</small></h3>${groups.join('')}<a class="reader-catalog" href="${catalog}">搜索全部文章与发布素材</a></nav>`;
+  const next = articles[articles.findIndex(a => a.name === folder) + 1];
+  const nextLabel = next ? '下一篇' : '全部文章';
+  const nextTitle = next ? esc(next.title) : '从五个主题中选择想读的文章';
+  const onward = `<a class="pill onward" href="${next ? next.href + '?stage' : catalog}" title="${nextTitle}" aria-label="${nextLabel}，${nextTitle}" hidden>${nextLabel}${ICON_NEXT}</a>`;
+  const readNext = `<a class="read-next" href="${next ? next.href + '?read' : catalog}"><small>${nextLabel}</small><strong>${nextTitle}</strong>${ICON_NEXT}</a>`;
+  return { library, onward, readNext };
 }
 
-function page({ title, summary, sceneSvgs, data, read, unit, local, count, library, siteHref }) {
+function page({ title, summary, sceneSvgs, data, read, unit, local, count, library, onward, readNext, siteHref }) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   /* 共用源码在构建时打包，file:// 不必再读取隐藏目录里的 CSS/JS。 */
   const css = fs.readFileSync(path.join(__dirname, 'stage/stage.css'), 'utf8');
@@ -180,51 +228,70 @@ function page({ title, summary, sceneSvgs, data, read, unit, local, count, libra
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffdf6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8.25' fill='none' stroke='%23185b46' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='10' r='3.4' fill='%23185b46'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(ICON_SITE.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" stroke="#203845" fill="none" '))}">
 <title>${esc(title)} · 互动版 · 看得见的 AI</title>
 <meta name="description" content="${esc(summary)}">
 <style data-stage-source="stage.css">${css}</style>
+<noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
 </head>
 <body>
 <a class="skip" href="?read" data-action="read">跳到全文</a>
-<main id="stage" data-orient="landscape">
+<main id="stage" tabindex="-1" aria-label="${esc(title)}" data-orient="landscape">
 ${sceneSvgs}
 <header class="hud">
 <div class="hud-l">
-<button class="pill" id="btn-toc" type="button" aria-haspopup="dialog" aria-label="目录">${ICON_LIST}<span class="lbl" aria-hidden="true">目录</span></button>
-<span class="pill sec" id="sec"><span id="sec-num"></span><span id="sec-name"></span></span>
+<button class="pill" id="btn-toc" type="button" aria-haspopup="dialog" aria-controls="toc" aria-label="目录">${ICON_LIST}目录</button>
+<span class="sec" id="sec"><span id="sec-num"></span><span id="sec-name"></span></span>
 </div>
 <div class="hud-r">
-<a class="pill reader-site" href="${siteHref}" aria-label="全站总览" title="全站总览：互动阅读、五图观察与代码实验">全站</a>
+<a class="pill reader-site" href="${siteHref}" aria-label="全站总览" title="全站总览：互动阅读、五图观察与代码实验">${ICON_SITE}全站<span class="wide">总览</span></a>
 <button class="pill" id="btn-play" type="button" data-playing="false">播放</button>
-<a class="pill" href="?read" data-action="read">全文</a>
+<a class="pill" href="?read" data-action="read">${ICON_BOOK}全文</a>
 </div>
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
 <p id="hint"></p>
-<div class="steps">
-<button class="pill icon" id="btn-prev" type="button" aria-label="上一拍">${ICON_UP}</button>
-<span id="count"></span>
-<button class="pill icon" id="btn-next" type="button" aria-label="下一拍">${ICON_DOWN}</button>
+<div class="timeline">
+<div class="track" aria-hidden="true">${data.sections.slice(1).map(s => `<i style="left:${(100 * s.first / (data.total - 1)).toFixed(2)}%"></i>`).join('')}</div>
+<input id="seek" type="range" min="1" max="${data.total}" value="1" aria-label="分镜进度">
 </div>
-<div id="bar"></div>
+<div class="steps">
+<span id="count"></span>
+<button class="pill icon" id="btn-prev" type="button" aria-label="上一拍" title="上一拍">${ICON_UP}</button>
+<button class="pill" id="btn-next" type="button" aria-label="下一拍"><span id="start-label">开始阅读</span>${ICON_DOWN}</button>
+${onward}
+</div>
 </footer>
 </main>
 <dialog id="toc" aria-labelledby="toc-title">
-<div class="toc-head"><h2 id="toc-title">${esc(title)}</h2><button class="pill" id="toc-close" type="button">关闭</button></div>
-<div class="toc-body">${library}<h3 class="toc-section-title">本篇章节</h3><ol id="toc-list"></ol></div>
+<div class="toc-head"><h2 id="toc-title">${splitTitle(title).filter(Boolean).map(t => `<span class="tl">${esc(t)}</span>`).join('')}</h2><button class="pill" id="toc-close" type="button">关闭</button></div>
+<div class="toc-body">
+<nav class="chapters" aria-label="本篇章节">
+<h3>本篇章节 <button type="button" id="jump-library">换篇阅读${ICON_DOWN}</button></h3>
+<ol id="toc-list"></ol>
+</nav>
+${library}
+</div>
 <p class="toc-foot">${esc(unit)}，${pager}。机器人角色为 AI 辅助制作，场景与图解由代码绘制。</p>
 </dialog>
-<div id="readwrap">
-<div class="read-bar"><a class="pill" href="?stage" data-action="stage">看分镜版</a><a class="pill reader-site" href="${siteHref}">全站总览</a><a class="pill" href="index.html">本篇素材</a></div>
+<main id="readwrap">
+<nav class="read-bar" aria-label="全文阅读">
+<noscript><a class="pill" href="${siteHref}#interactive">全部文章</a></noscript>
+<button type="button" class="pill" id="read-toc" aria-controls="toc" aria-haspopup="dialog" hidden>${ICON_LIST}目录</button>
+<a class="pill" href="?stage" data-action="stage">看分镜版</a>
+<a class="pill reader-site" href="${siteHref}">全站<span class="wide">总览</span></a>
+<a class="pill" href="index.html"><span class="wide">本篇</span>素材</a>
+</nav>
 <article id="read" lang="zh-CN">
+<p class="read-unit">${esc(unit)}　${pager}</p>
 ${read}
-<div class="read-end"><a class="pill" href="?stage" data-action="stage">看分镜版</a><a class="pill" href="正文.md">查看正文 Markdown</a></div>
-<p class="read-note">${esc(unit)}，${pager}。机器人角色为 AI 辅助制作，场景与图解由代码绘制。</p>
+${readNext}
+<div class="read-end"><a class="pill" href="?stage" data-action="restart">从头看分镜</a><a class="pill" href="正文.md">查看正文 Markdown</a></div>
+<p class="read-note">机器人角色为 AI 辅助制作，场景与图解由代码绘制。</p>
 </article>
-</div>
+</main>
 <script type="application/json" id="stage-data">${json}</script>
 <script data-stage-source="stage.js">${js}</script>
 </body>
@@ -241,7 +308,8 @@ function compileOne(folder) {
   const nn = folder.slice(0, 2);
   const source = fs.readFileSync(path.join(dir, '正文.md'), 'utf8');
   const board = JSON.parse(fs.readFileSync(boardFile, 'utf8'));
-  const allUnits = parseUnits(source, folder);
+  const sourceLines = [];
+  const allUnits = parseUnits(source, folder, sourceLines);
   const title = allUnits[0].text;
   const unit = units.find(u => Number(nn) >= u.from && Number(nn) <= u.to);
   const local = Number(nn) - unit.from + 1;
@@ -285,7 +353,7 @@ function compileOne(folder) {
   };
   const summary = (fs.readFileSync(path.join(dir, '发布文案.md'), 'utf8').match(/## 摘要\s+```text\n([\s\S]*?)\n```/) || [, title])[1];
   const siteHref = path.relative(dir, path.join(root, 'library.html')).split(path.sep).map(encodeURIComponent).join('/');
-  const html = page({ title, summary, sceneSvgs, data, read: renderRead(source, title), unit: unit.name, local, count, library: libraryNav(folder), siteHref });
+  const html = page({ title, summary, sceneSvgs, data, read: renderRead(source, title, dir, board, sourceLines), unit: unit.name, local, count, ...libraryNav(folder), siteHref });
   return { folder, html, beats: asm.beats.length, consumed: asm.consumed, total: asm.total, bytes: Buffer.byteLength(html), complete: !!board.complete };
 }
 

@@ -56,7 +56,10 @@ const VPS = {
     for (let n = firstBeat; n <= Math.min(total, lastBeat); n++) {
       await page.goto(`${url}#b${n}`, { waitUntil: 'load' });
       await page.reload({ waitUntil: 'load' });
-      await sleep(400);
+      await page.waitForSelector('#stage.ready');
+      await page.evaluate(async () => {
+        await Promise.all(document.getElementById('cap').getAnimations().map(a => a.finished));
+      });
       await page.screenshot({ path: path.join(OUT, `${name}-${String(n).padStart(2, '0')}.png`) });
     }
     await page.click('#btn-toc');

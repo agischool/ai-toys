@@ -104,7 +104,7 @@ function sampling() {
   cards(out,2); cards(out,3,8); cards(out,4,3);
   pair(out,5,label(['读书路线','0.6 × 1 ＝ 0.6'],0,C.ink,54),label(['画画路线','0.4 × 1 ＝ 0.4'],0,C.tealInk,54));
   frequency(out,6);
-  out.push(put(probabilities()+label(['卡片只解释抽取规则','程序使用当前分布作数值抽取'],330,C.ink,48),7,'numeric'));
+  out.push(put(probabilities()+label(['卡片只解释抽取规则','程序使用当前分布作数值抽取'],290,C.ink,48),7,'numeric'));
   return scene('sample',out);
 }
 function tokens() {

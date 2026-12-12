@@ -55,7 +55,11 @@ function cover(ctx) {
   const nthTxt = txt(0, 0, nth, { size: 30, fill: C.muted, anchor: 'start', weight: 600 });
   const title = txt(0, 0, ctx.titleLines.filter(Boolean), { size: 100, anchor: 'start', lh: 1.26, weight: 800 });
   const rule = line(0, 0, 150, 0, { stroke: C.coral, sw: 10 });
-  const polaroid = photo(400, 470, catHead(), { fill: C.blue, s: 1.35, dy: -8, bottom: 70 });
+  // 用照片本身的颜色做一排像素，呼应后面的编码与还原。
+  const swatches = [C.blue, C.coral, C.yellow, C.ink, C.yellow, C.coral, C.yellow, C.ink, C.yellow, C.coral, C.blue];
+  const polaroid = photo(400, 470, catHead(), { fill: C.blue, s: 1.32, dy: 4, bottom: 70 }) +
+    swatches.map((fill, i) => rect(51 + i * 28, 418, 18, 18, { fill, r: 3, stroke: null })).join('') +
+    path('M418 14l34 -14M410 -12l16 -34M-19 418l-34 8M-13 443l-24 26', { stroke: C.coral, sw: 9 });
   return {
     id: 'cover',
     cams: { all: { l: [0, 0, 1600, 900], p: [0, 0, 900, 1500] } },
@@ -66,10 +70,10 @@ function cover(ctx) {
       el(nthTxt, { at: 0, d: 80, n: 'nth', l: [110 + pw + 28, 181], p: [70, 262] }),
       el(title, { at: 0, d: 160, n: 'title', l: [110, 400], p: [70, 480, 0.78] }),
       el(rule, { at: 0, d: 260, kind: 'fade', n: 'rule', l: [114, 575], p: [74, 640] }),
-      el(g(polaroid, { x: -200, y: -235 }), { at: 0, d: 220, kind: 'pop', n: 'polaroid', l: [1240, 400, 1, 4], p: [450, 1000, 0.95, -4] }),
-      el(tagCard(190, 120, '猫'), { at: 0, d: 520, kind: 'pop', n: 'tag', l: [1130, 770, 1, -7], p: [640, 1330, 0.9, -7] }),
-      el(robot(0, 0, 260), { at: 0, d: 380, kind: 'pop', n: 'robot', only: 'l', l: [110, 640] }),
-      el(robot(0, 0, 300), { at: 0, d: 380, kind: 'pop', n: 'robot', only: 'p', p: [70, 1150] })
+      el(g(polaroid, { x: -200, y: -235 }), { at: 0, d: 220, kind: 'pop', n: 'polaroid', l: [1240, 400, 1, 4], p: [466, 974, 1.05, -4] }),
+      el(tagCard(190, 120, '猫'), { at: 0, d: 520, kind: 'pop', n: 'tag', l: [1130, 750, 1, -7], p: [642, 1320, 1, -7] }),
+      el(`<g transform="translate(260 0) scale(-1 1)">${robot(0, 0, 260)}</g>`,
+        { at: 0, d: 380, kind: 'pop', n: 'robot', l: [110, 635], p: [42, 1165, 1.22] })
     ].join('')
   };
 }

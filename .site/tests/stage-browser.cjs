@@ -6,8 +6,9 @@
  * 运行（需要 Playwright 与 Chrome，仓库不装依赖，沿用 Python实现/tests/browser-smoke.cjs 的约定）：
  *   PLAYWRIGHT_MODULE=/path/to/node_modules/playwright \
  *   CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
- *   node .site/tests/stage-browser.cjs [文章编号，默认 01] [--only=layout,contrast,gesture,file]
+ *   node .site/tests/stage-browser.cjs [文章编号，默认 01] [--only=layout,contrast,gesture,reader,actions,file]
  *
+ *   npm run test:stage:all 在同一个浏览器逐篇扫完所有画面，跳过过渡动画，仍按原阈值检查。
  * 它自己起一个只监听 127.0.0.1 的静态服务（端口随机），不占用 4174/4173 等常驻端口，结束时一并关闭。 */
 'use strict';
 const http = require('node:http');
@@ -18,12 +19,15 @@ const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '../..');
 const SERIAL = path.join(ROOT, '青少年AI科普连载');
 const args = process.argv.slice(2);
-const nn = (args.find(a => /^\d\d$/.test(a)) || '01');
-const onlyArg = (args.find(a => a.startsWith('--only=')) || '').slice(7);
-const groups = new Set(onlyArg ? onlyArg.split(',') : ['layout', 'contrast', 'gesture', 'actions', 'file']);
+const nn = args.find(a => /^\d\d$/.test(a)) || '01';
+const sweep = args.includes('--all');
+const allowedGroups = sweep ? ['layout', 'contrast'] : ['layout', 'contrast', 'gesture', 'reader', 'actions', 'file'];
+const onlyArg = args.find(a => a.startsWith('--only='));
+const groups = new Set(onlyArg ? onlyArg.slice(7).split(',') : allowedGroups);
+if ([...groups].some(g => !allowedGroups.includes(g))) throw new Error('可用的检查组为 ' + allowedGroups.join('、'));
 const firstBeat = Number((args.find(a => a.startsWith('--from=')) || '--from=1').slice(7));
 const lastBeat = Number((args.find(a => a.startsWith('--to=')) || '--to=Infinity').slice(5));
-if (!Number.isInteger(firstBeat) || firstBeat < 1 || !(lastBeat >= firstBeat)) throw new Error('无效的 --from / --to 拍号');
+if (!Number.isInteger(firstBeat) || firstBeat < 1 || (lastBeat !== Infinity && !Number.isInteger(lastBeat)) || lastBeat < firstBeat) throw new Error('无效的 --from / --to 拍号');
 const folder = fs.readdirSync(SERIAL).find(n => n.startsWith(nn + '_'));
 if (!folder || !fs.existsSync(path.join(SERIAL, folder, '互动版.html'))) {
   console.error(`没有找到第 ${nn} 篇的 互动版.html。先运行：node .site/render_stage.cjs ${nn}`);
@@ -63,34 +67,62 @@ function serve() {
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
+async function beatCount(page) {
+  const total = await page.evaluate(() => JSON.parse(document.getElementById('stage-data').textContent).beats.length);
+  if (firstBeat > total) throw new Error(`起始拍号 ${firstBeat} 超出本篇总拍数 ${total}`);
+  return total;
+}
+
+// 全系列扫描使用正常键盘事件进入下一拍，同时验证拍号；单篇仍逐拍以 URL 冷启动。
+async function visitBeat(page, url, n) {
+  if (!sweep) {
+    await page.goto(url + '#b' + n);
+    await page.reload();
+    await page.waitForSelector('#stage.ready');
+    await page.evaluate(async () => {
+      await Promise.all(document.getElementById('cap').getAnimations().map(a => a.finished));
+    });
+  } else {
+    if (n === firstBeat) {
+      await page.goto(url + '?stage#b' + n);
+      await page.waitForSelector('#stage.ready');
+    } else {
+      await page.keyboard.press('ArrowRight');
+    }
+  }
+  const actual = await page.evaluate(() => Number(document.getElementById('count').textContent.split('/')[0]));
+  if (n !== actual) throw new Error(`应进入第 ${n} 拍，实际为 ${actual}`);
+}
+
 /* ------------------------------------------------------------------ */
-/* 1. 版面：每一拍、四种视口。画面元素不许切边、不许压到字幕卡或顶栏/底栏按钮。 */
+/* 1. 版面：每一拍、五种视口。画面元素不许切边、不许压到字幕卡或顶栏/底栏按钮。 */
 /* ------------------------------------------------------------------ */
 async function layout(browser, url) {
-  console.log('\n[版面] desk / short / mob / tiny，逐拍');
+  console.log('\n[版面] desk / short / mob / narrow / tiny，逐拍');
   for (const name of Object.keys(VPS)) {
-    const ctx = await browser.newContext(VPS[name]);
+    const ctx = await browser.newContext({ ...VPS[name], reducedMotion: sweep ? 'reduce' : 'no-preference' });
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', e => errs.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
     await page.goto(url, { waitUntil: 'load' });
-    const total = await page.evaluate(() => JSON.parse(document.getElementById('stage-data').textContent).beats.length);
+    const total = await beatCount(page);
     let bad = 0;
     for (let n = firstBeat; n <= Math.min(total, lastBeat); n++) {
-      await page.goto(`${url}#b${n}`, { waitUntil: 'load' });
-      await page.reload({ waitUntil: 'load' });
-      await sleep(300);
+      await visitBeat(page, url, n);
       const r = await page.evaluate(() => {
         const vw = innerWidth, vh = innerHeight, tol = 3;
         const R = el => el.getBoundingClientRect();
         const cap = document.getElementById('capcard');
         const quiet = cap.classList.contains('quiet');
         const cr = R(cap);
-        const ui = [...document.querySelectorAll('.hud .pill, .foot .pill, .foot #count, .foot #hint')].filter(e => !e.hidden).map(R).filter(b => b.width > 0);
+        const ui = [...document.querySelectorAll('.hud .pill, .hud .sec, .foot .pill, .foot #count, .foot #hint, #seek')].filter(e => !e.hidden).map(R).filter(b => b.width > 0);
         const hudBottom = Math.max(...[...document.querySelectorAll('.hud .pill')].map(e => R(e).bottom));
         const hit = (a, b) => a.left < b.right - tol && a.right > b.left + tol && a.top < b.bottom - tol && a.bottom > b.top + tol;
         const issues = [];
+        if (ui.some(u => u.left < -1 || u.right > vw + 1 || u.top < -1 || u.bottom > vh + 1)) issues.push('控件越界');
+        if (ui.some((u, j) => ui.slice(j + 1).some(v => hit(u, v)))) issues.push('控件重叠');
+        if (!quiet && (cap.scrollWidth > cap.clientWidth + 1 || ui.some(u => hit(cr, u)))) issues.push('字幕溢出或压控件');
         const scene = document.querySelector('.scene.is-active');
         const focusing = scene.classList.contains('has-focus');
         scene.querySelectorAll('.s.on').forEach(el => {
@@ -126,22 +158,16 @@ async function layout(browser, url) {
 async function contrast(browser, url) {
   console.log('\n[对比度与字号] desk / mob / narrow / tiny');
   for (const name of ['desk', 'mob', 'narrow', 'tiny']) {
-    const page = await (await browser.newContext(VPS[name])).newPage();
+    const page = await (await browser.newContext({ ...VPS[name], reducedMotion: sweep ? 'reduce' : 'no-preference' })).newPage();
     await page.goto(url, { waitUntil: 'load' });
-    const total = await page.evaluate(() => JSON.parse(document.getElementById('stage-data').textContent).beats.length);
+    const total = await beatCount(page);
     const MIN_ART_PX = ART_MIN_PX[name];
     const worstUi = new Map(), smallArt = [];
     let minArt = Infinity;
     for (let n = firstBeat; n <= Math.min(total, lastBeat); n++) {
-      await page.goto(`${url}#b${n}`, { waitUntil: 'load' });
-      await page.reload({ waitUntil: 'load' });
-      await sleep(250);
-      if (n === Math.min(6, total)) { await page.click('#btn-toc'); await sleep(250); }   // 目录弹窗也量一次
-      // 淡入时的中间透明度不代表最终文字颜色；等实际动画结束，避免固定延时抢在末帧采样。
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all(document.getElementById('cap').getAnimations().map(a => a.finished));
-      });
+      await visitBeat(page, url, n);
+      const inspectToc = n === Math.min(6, total);
+      if (inspectToc) await page.click('#btn-toc');
       const r = await page.evaluate(() => {
         const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const a = m[1].split(',').map(Number); return { r: a[0], g: a[1], b: a[2], a: a.length > 3 ? a[3] : 1 }; };
         const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -155,7 +181,7 @@ async function contrast(browser, url) {
           return base;
         };
         const ui = [];
-        document.querySelectorAll('.hud .pill, .foot, .cap p, .cap b, .cap span, #toc .toc-no, #toc .toc-name, #toc h2, #toc .toc-foot, #toc .pill, .cite').forEach(el => {
+        document.querySelectorAll('.hud .pill, .hud .sec span, .foot .pill, .foot span, #hint, .cap p, .cap b, .cap span, #toc .toc-no, #toc .toc-name, #toc summary, #toc a, #toc small, #toc h2, #toc .toc-foot, #toc .pill, .cite').forEach(el => {
           if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
           const rc = el.getBoundingClientRect(); if (rc.width < 2 || rc.height < 2) return;
           const cs = getComputedStyle(el);
@@ -177,6 +203,7 @@ async function contrast(browser, url) {
         });
         return { ui, art };
       });
+      if (inspectToc) await page.keyboard.press('Escape');
       for (const u of r.ui) { const k = `${u.key}|${u.size}`; const p = worstUi.get(k); if (!p || u.ratio < p.ratio) worstUi.set(k, u); }
       r.art.forEach(a => { minArt = Math.min(minArt, a.px); if (a.px < MIN_ART_PX) smallArt.push({ n, ...a }); });
     }
@@ -202,9 +229,20 @@ async function gestures(browser, url) {
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   const open = async (n = 1) => { await page.goto(`${url}#b${n}`, { waitUntil: 'load' }); await page.reload({ waitUntil: 'load' }); await sleep(500); await page.mouse.move(700, 400); };
-  /* 触控板惯性：快速升到峰值再指数衰减，约 1.5 秒；Playwright 每次 wheel 自身耗时远超 16ms，所以这是个「偏慢」的近似。 */
-  const inertia = (peak = 180, decay = 0.93) => { const out = [0.15, 0.4, 0.75, 1].map(k => peak * k); for (let d = peak * decay; d > 1; d *= decay) out.push(d); return out; };
-  const fling = async (sign = 1) => { for (const d of inertia()) { await page.mouse.wheel(0, sign * d); await sleep(16); } };
+  /* 在页面里按 16ms 节奏送出整段惯性。逐条跨进程调用 mouse.wheel 时，
+   * 同一段会被拉长到数秒，调度停顿甚至超过两次手势的间隔。
+   * 下方单格、反向、猛甩和播放中断仍使用真实浏览器滚轮输入。 */
+  const fling = () => page.evaluate(async () => {
+    const target = document.elementFromPoint(700, 400);
+    const deltas = [27, 72, 135, 180];
+    for (let d = 180 * 0.93; d > 1; d *= 0.93) deltas.push(d);
+    for (const deltaY of deltas) {
+      const event = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY });
+      target.dispatchEvent(event);
+      if (!event.defaultPrevented) throw new Error('分镜未接管滚轮事件');
+      await new Promise(resolve => setTimeout(resolve, 16));
+    }
+  });
 
   await open(1);
   await page.mouse.wheel(0, 100); await sleep(900);
@@ -334,6 +372,68 @@ async function localReferences(page, url, name) {
   }
 }
 
+/* 进度、全文定位、章节与跨篇导航。 */
+async function reader(browser, url) {
+  console.log('\n[连续阅读]');
+  const local = pathToFileURL(path.join(SERIAL, folder, '互动版.html')).href;
+  for (const [name, href] of [['desk', url], ['tiny', local]]) {
+    const ctx = await browser.newContext(VPS[name]);
+    const p = await ctx.newPage();
+    const errors = [];
+    p.on('pageerror', e => errors.push(e.message));
+    const position = () => p.evaluate(() => Number(document.getElementById('count').textContent.split('/')[0]));
+    await p.goto(href + '?stage#b3');
+    await p.waitForSelector('#stage.ready');
+    const data = await p.evaluate(() => JSON.parse(document.getElementById('stage-data').textContent));
+    await p.click('#btn-play');
+    await p.locator('#seek').focus();
+    await p.keyboard.press('ArrowRight');
+    check(name + ' 进度条方向键精确前进一拍并暂停播放',
+      [await position(), await p.locator('#btn-play').getAttribute('data-playing')], [4, 'false']);
+    await p.click('#seek');
+    const middle = await position();
+    check(name + ' 点击进度条中点', Math.abs(middle - (data.total + 1) / 2) <= 1, true);
+    await p.click('.hud [data-action="read"]');
+    check(name + ' 全文跟随当前段落，焦点不被工具栏挡住', await p.evaluate(n => {
+      const el = [...document.querySelectorAll('#read [data-beat]')].filter(e => Number(e.dataset.beat) < n).at(-1);
+      const r = el.getBoundingClientRect();
+      return document.activeElement === el && r.top >= document.querySelector('.read-bar').getBoundingClientRect().bottom &&
+        r.top < innerHeight && location.hash === '#b' + n;
+    }, middle), true);
+    await p.click('.read-bar [data-action="stage"]');
+    check(name + ' 同段多拍原位返回', await position(), middle);
+    await p.click('.hud [data-action="read"]');
+    await p.click('#read-toc');
+    check(name + ' 标记当前章节', await p.locator('.toc-card').evaluateAll(nodes => nodes.map(e => e.hasAttribute('aria-current')).indexOf(true)), data.beats[middle - 1].section);
+    check(name + ' 从全文换篇保持全文模式', await p.locator('.reader-article').evaluateAll(nodes => nodes.every(a => a.search === '?read')), true);
+    if (name === 'tiny') {
+      await p.click('#jump-library');
+      check('手机一步滚到换篇列表', await p.evaluate(() => {
+        const r = document.querySelector('.reader-library summary').getBoundingClientRect();
+        return r.top >= document.querySelector('.toc-head').getBoundingClientRect().bottom && r.bottom < innerHeight;
+      }), true);
+    }
+    await p.locator('.toc-card').nth(1).click();
+    const chapter = data.sections[1].first + 1;
+    check(name + ' 全文目录定位到章节标题', await p.evaluate(() => [document.activeElement.tagName, location.hash]), ['H2', '#b' + chapter]);
+    await p.reload();
+    await p.waitForSelector('#read-toc');
+    await p.waitForFunction(() => window.scrollY > 0);
+    await p.click('.read-bar [data-action="stage"]');
+    check(name + ' 刷新后章节仍与分镜对应', await position(), chapter);
+    await p.click('.hud [data-action="read"]');
+    await p.evaluate(() => document.querySelectorAll('#read h2')[1].scrollIntoView());
+    await p.click('.read-bar [data-action="stage"]');
+    check(name + ' 滚动全文后从相应章节接着看', await position(), data.sections[2].first + 1);
+    await p.keyboard.press('End');
+    await p.click('.onward');
+    const target = Number(nn) === 24 ? 'library.html#interactive' : '/' + String(Number(nn) + 1).padStart(2, '0') + '_';
+    check(name + ' 读完后可直达下一篇或总目录', decodeURIComponent(p.url()).includes(target), true);
+    check(name + ' 切换与导航无报错', errors, []);
+    await ctx.close();
+  }
+}
+
 async function actions(browser, url) {
   console.log('\n[缩略目录、翻面卡与末页入口]');
   const expectedSources = (fs.readFileSync(path.join(SERIAL, folder, '正文.md'), 'utf8').match(/^https:\/\/\S+/gm) || []).length;
@@ -425,18 +525,25 @@ async function fileOpen(browser) {
 
 (async () => {
   const server = await serve();
-  const url = `http://127.0.0.1:${server.address().port}/${encodeURIComponent('青少年AI科普连载')}/${encodeURIComponent(folder)}/${encodeURIComponent('互动版.html')}`;
+  const urlFor = name => `http://127.0.0.1:${server.address().port}/${encodeURIComponent('青少年AI科普连载')}/${encodeURIComponent(name)}/${encodeURIComponent('互动版.html')}`;
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: process.env.CHROMIUM_PATH ? [] : ['--no-sandbox'] });
   try {
-    if (groups.has('layout')) await layout(browser, url);
-    if (groups.has('contrast')) await contrast(browser, url);
-    if (groups.has('gesture')) await gestures(browser, url);
-    if (groups.has('actions')) await actions(browser, url);
-    if (groups.has('file')) await fileOpen(browser);
+    const articles = sweep ? fs.readdirSync(SERIAL).filter(n => /^\d\d_/.test(n)).sort() : [folder];
+    if (sweep && articles.length !== 24) throw new Error('应有 24 篇互动文章');
+    for (const article of articles) {
+      console.log('\n' + article);
+      const url = urlFor(article);
+      if (groups.has('layout')) await layout(browser, url);
+      if (groups.has('contrast')) await contrast(browser, url);
+      if (groups.has('gesture')) await gestures(browser, url);
+      if (groups.has('reader')) await reader(browser, url);
+      if (groups.has('actions')) await actions(browser, url);
+      if (groups.has('file')) await fileOpen(browser);
+    }
   } finally {
     await browser.close();
     server.close();
   }
-  console.log(failures ? `\n${failures} 项未通过` : `\nPASS: 第 ${nn} 篇互动版浏览器检查全部通过（${[...groups].join('、')}）`);
+  console.log(failures ? `\n${failures} 项未通过` : `\nPASS: ${sweep ? "全部 24 篇" : "第 " + nn + " 篇"}互动版浏览器检查全部通过（${[...groups].join('、')}）`);
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

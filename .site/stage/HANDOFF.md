@@ -618,3 +618,11 @@ library.html 现在是全站总览，先并列展示互动阅读（24 篇）、�
 总览桌面/平板/手机截图已人工复核，视觉检查零 FAIL；保留总览品牌标题字号提醒。截图 /tmp/ai-toys-site-overview-final。构建、全站测试和入口浏览器回归通过，日志 /tmp/ai-toys-site-nav-build.log、/tmp/ai-toys-site-nav-test.log、/tmp/ai-toys-site-nav-browser.log。阅读器操作检查、截图、发布包与线上验收以随后补充记录和部署工作流为准。
 
 第 01 篇前 10 拍完成五视口版面、四视口字号/对比度检查，gesture/actions/file 五组全部通过；滚轮门闩与阈值未改。日志 /tmp/ai-toys-site-nav-stage.log。前 3 拍桌面/手机接触表、目录与 320px 根入口截图人工复核通过；1440/390/320px 实际切到第 24 篇成功。截图 /tmp/ai-toys-site-nav-stage-shots、/tmp/ai-toys-site-nav-reader-shots。最终发布仍使用原 GitHub Pages 工作流，线上结果以此节之后的提交与工作流收据为准。
+
+## 35. 分镜与全文连续阅读（2026-12-12）
+
+首页仍直达第 01 篇。「目录」可按当前章节缩略图跳转或切换文章，「全站」返回总览。进度条用原生滑块，地址中的 `#b30` 对应第 30 拍。切换到全文时按段落定位，直接返回会还原原拍，滚动后按当前段落继续。第 24 篇读完回到文章目录。正文、分镜数据和公众号排版保留原样。
+
+段落对应关系在 `.site/render_stage.cjs` 里由 Markdown 源行生成。界面和事件处理维护在 `.site/stage/stage.css`、`.site/stage/stage.js`。修改后在根目录执行 `npm run build` 与 `npm test`。滚轮单元测试包括同一手势中途出现短暂停顿的情况，调整手势识别时留意独立滚轮刻度、反向手势和惯性尾段。
+
+浏览器检查的环境变量见根 README。`npm run test:stage:browser -- 01 --only=reader,gesture,actions,file` 检查切换模式、定位与操作。末篇跳转另测第 24 篇。`npm run test:stage:all` 在减少动态效果下检查 24 篇共 1,105 拍，覆盖五种视口的版面和四种视口的字号与对比度。排查单拍过渡可用 `npm run test:stage:browser -- 08 --only=layout,contrast --from=21 --to=21` 重新加载该拍。

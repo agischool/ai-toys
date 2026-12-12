@@ -16,11 +16,26 @@ class Page(HTMLParser):
         super().__init__()
         self.resources = []
         self.links = []
+        self.headings = []
+        self.positions = []
+        self.onward = {}
+        self.progress = None
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag in ('h1', 'h2', 'p') and 'data-beat' in attrs:
+            point = int(attrs['data-beat'])
+            self.positions.append(point)
+            if tag != 'p':
+                self.headings.append(point)
+        if tag == 'img':
+            assert attrs['alt'] and int(attrs['width']) > 0 and int(attrs['height']) > 0, attrs
+        if attrs.get('id') == 'seek':
+            self.progress = (attrs['type'], int(attrs['min']), int(attrs['max']))
         if tag == 'a' and attrs.get('href'):
+            for name in set(attrs.get('class', '').split()) & {'read-next', 'onward'}:
+                self.onward[name] = urlsplit(attrs['href'])
             self.links.append(attrs['href'])
         for key in ('src', 'href'):
             if attrs.get(key) and not (tag == 'a' and key == 'href'):
@@ -43,14 +58,26 @@ process.stdout.write(JSON.stringify(folders.map(folder => {
 """
     results = json.loads(subprocess.check_output(
         ['node', '-e', script], input=json.dumps([p.parent.name for p in boards]).encode(), cwd=ROOT))
-    for board, result in zip(boards, results):
+    for i, (board, result) in enumerate(zip(boards, results, strict=True)):
         assert result['complete'], f'Incomplete storyboard: {board}'
         assert result['consumed'] == result['total'], f'Missing source units: {board}'
         output = board.with_name('互动版.html')
         raw = output.read_bytes()
         assert hashlib.sha256(raw).hexdigest() == result['hash'], f'Stale stage HTML: {output}; run npm run build'
         assert len(raw) <= HTML_LIMIT, f'Stage HTML exceeds 512 KiB: {output}'
-        page = Page(raw.decode('utf-8'))
+        html = raw.decode('utf-8')
+        page = Page(html)
+        data = json.loads(html.split('<script type="application/json" id="stage-data">', 1)[1].split('</script>', 1)[0])
+        assert page.progress == ('range', 1, result['beats']), f'Progress range mismatch: {board}'
+        assert page.positions == sorted(set(page.positions)) and page.positions[-1] < result['beats'], board
+        assert page.headings == [s['first'] for s in data['sections']], f'Chapter mapping mismatch: {board}'
+        for cls, mode in [('read-next', 'read'), ('onward', 'stage')]:
+            dest = page.onward[cls]
+            if i + 1 < len(boards):
+                expected = boards[i + 1].with_name('互动版.html')
+                assert (output.parent / unquote(dest.path)).resolve() == expected and dest.query == mode, board
+            else:
+                assert (output.parent / unquote(dest.path)).resolve() == ROOT / 'library.html' and dest.fragment == 'interactive', board
         source = board.with_name('正文.md').read_text(encoding='utf-8')
         for link in page.links:
             parsed = urlsplit(link)

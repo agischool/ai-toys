@@ -47,7 +47,7 @@
 
   /* 滚轮手势限流：一次手势只前进一拍。feed(dy, t) 返回 +1 / -1 / 0；t 是毫秒时间戳，由调用方传入，
    * 所以测试可以喂合成的事件序列。
-   * 触控板松手后还会有一两秒的惯性事件：翻页后锁住，直到事件流停顿 quiet 毫秒才解锁。
+   * 触控板松手后还会有一两秒的惯性事件：翻页后锁住，通常在事件流停顿 quiet 毫秒后解锁。
    * 锁定期间有两种情况视为读者又发起了一次手势：
    *   1) 锁定 minLock 毫秒后，增量突然比最近的平均值大得多（在惯性上又甩了一下）；
    *   2) 锁定 restart 毫秒后，增量仍不小于本次手势峰值的 restartRatio（一直在匀速滚动的鼠标滚轮）。 */
@@ -55,19 +55,31 @@
     var o = { threshold: 18, quiet: 130, minLock: 350, reaccel: 1.7, restart: 900, restartRatio: 0.7 };
     for (var key in options) o[key] = options[key];
     var sum = 0, locked = false, lastT = -1e9, lockedAt = 0, avg = 0, peak = 0;
+    var lastDelta = 0, samples = 0;
     return {
       feed: function (dy, t) {
         var a = Math.abs(dy);
         if (!a) return 0;
-        if (t - lastT > o.quiet) { locked = false; sum = 0; avg = 0; peak = 0; }
+        var gap = t - lastT;
+        // 浏览器忙时同一次滑动也可能间隔近 200ms。已有连续样本、同向且仍在
+        // 加速段或惯性衰减段时容忍短暂卡顿。独立滚轮刻度、反向手势照常解锁。
+        var last = Math.abs(lastDelta);
+        var ramp = a > last && last === peak && avg < last;
+        var coasting = a < last;
+        var continuing = locked && samples >= 2 && gap < o.minLock && dy * lastDelta > 0 && (ramp || coasting);
+        if (gap > o.quiet && !continuing) {
+          locked = false; sum = 0; avg = 0; peak = 0; samples = 0;
+        }
         lastT = t;
+        lastDelta = dy;
+        samples++;
         var prev = avg;
         avg = prev ? prev * 0.6 + a * 0.4 : a;
         if (locked) {
           peak = Math.max(peak, a);
           var since = t - lockedAt;
-          var surge = since > o.minLock && a > prev * o.reaccel + 8;
-          var steady = since > o.restart && a >= peak * o.restartRatio && a >= 20;
+          var surge = !ramp && since > o.minLock && a > prev * o.reaccel + 8;
+          var steady = !continuing && since > o.restart && a >= peak * o.restartRatio && a >= 20;
           if (!surge && !steady) return 0;
           locked = false; sum = 0;
         }
@@ -124,13 +136,18 @@
   var secNum = $('#sec-num');
   var secName = $('#sec-name');
   var secPill = $('#sec');
-  var bar = $('#bar');
+  var seek = $('#seek');
+  var onward = $('.onward');
+  var fullTextLinks = $$('.hud [data-action="read"], .skip');
+  var startLabel = $('#start-label');
   var btnPrev = $('#btn-prev');
   var btnNext = $('#btn-next');
   var btnPlay = $('#btn-play');
   var btnToc = $('#btn-toc');
   var toc = $('#toc');
-  var readEl = $('#read');
+  var readToc = $('#read-toc');
+  var readMarkers = $$('#read [data-beat]');
+  var readBar = $('.read-bar');
 
   var cur = -1;
   var playing = false;
@@ -148,7 +165,7 @@
       var un = el.getAttribute('data-until');
       el._until = un == null ? null : Number(un);
     });
-    scenes[svg.getAttribute('data-scene')] = { el: svg, cam: $('.cam', svg), timed: timed };
+    scenes[svg.getAttribute('data-scene')] = { el: svg, cam: $('.cam', svg), timed: timed, hits: $$('.hit', svg) };
   });
 
   function mode() { return root.getAttribute('data-mode'); }
@@ -199,12 +216,23 @@
     }
   }
 
+  function orient() {
+    stage.setAttribute('data-orient', artArea(innerWidth, innerHeight).portrait ? 'portrait' : 'landscape');
+  }
+
   function applyCamera(i, instant) {
     var b = beats[i];
     var sc = scenes[b.scene];
     if (!sc) return;
     var cam = data.scenes[b.scene].cams[b.cam];
     var area = artArea(innerWidth, innerHeight, b.quiet ? 0 : innerHeight - capCard.getBoundingClientRect().top);
+    // 刘海屏与横屏手势区也要留白。普通视口沿用每篇已有的镜头范围。
+    var style = getComputedStyle(stage);
+    var dx = parseFloat(style.paddingLeft), dy = parseFloat(style.paddingTop);
+    area.x += dx;
+    area.w -= dx + parseFloat(style.paddingRight);
+    area.y += dy;
+    area.h = Math.max(1, area.h - dy - (b.quiet ? parseFloat(style.paddingBottom) : 0));
     var rect = area.portrait ? cam.p : cam.l;
     var t = fitCamera(rect, area);
     var g = sc.cam;
@@ -216,6 +244,9 @@
   function applyScene(i) {
     var id = beats[i].scene;
     if (id === lastScene) return false;
+    if (stage.contains(document.activeElement) && document.activeElement.closest('.hit')) {
+      stage.focus({ preventScroll: true });
+    }
     Object.keys(scenes).forEach(function (key) {
       scenes[key].el.classList.toggle('is-active', key === id);
       scenes[key].el.setAttribute('aria-hidden', String(key !== id));
@@ -225,14 +256,16 @@
   }
 
   /* 静默拍（封面）：字幕卡不显示，但文字仍写进状态区，读屏照样播报。 */
-  function applyCaption(i) {
+  function applyCaption(i, instant) {
     var b = beats[i];
     capText.innerHTML = b.html || '';
     capText.setAttribute('data-kind', b.kind || 'text');
     capCard.classList.toggle('quiet', !!b.quiet);
     capText.classList.remove('in');
-    void capText.offsetWidth;
-    capText.classList.add('in');
+    if (!instant && !b.quiet) {
+      void capText.offsetWidth;
+      capText.classList.add('in');
+    }
   }
 
   function applyHud(i) {
@@ -241,10 +274,23 @@
     secNum.textContent = sec.num ? sec.num + '/' + data.sectionCount : '';
     secName.textContent = sec.label;
     secPill.hidden = !sec.label;
-    bar.style.transform = 'scaleX(' + ((i + 1) / total).toFixed(4) + ')';
+    seek.value = i + 1;
+    seek.parentElement.style.setProperty('--progress', (100 * i / (total - 1)) + '%');
+    seek.setAttribute('aria-valuetext', sec.label + '，第 ' + (i + 1) + ' 拍，共 ' + total + ' 拍');
     count.textContent = (i + 1) + ' / ' + total;
     btnPrev.disabled = i <= 0;
-    btnNext.disabled = i >= total - 1;
+    var last = i === total - 1;
+    var focused = document.activeElement;
+    startLabel.hidden = i !== 0;
+    btnNext.setAttribute('aria-label', i ? '下一拍' : '开始阅读，下一拍');
+    btnNext.hidden = last;
+    onward.hidden = !last;
+    if (last && focused === btnNext) onward.focus({ preventScroll: true });
+    if (!last && focused === onward) btnNext.focus({ preventScroll: true });
+    hint.hidden = i !== 0;
+    fullTextLinks.forEach(function (a) {
+      a.href = '?read' + formatBeatHash(i);
+    });
   }
 
   function syncUrl(i) {
@@ -259,16 +305,15 @@
     opts = opts || {};
     i = Math.max(0, Math.min(total - 1, i));
     if (i === cur && !opts.force) return;
-    stage.setAttribute('data-orient', artArea(innerWidth, innerHeight).portrait ? 'portrait' : 'landscape');
+    orient();
     var changed = applyScene(i);
     cur = i;
-    applyCaption(i);   // 先排字幕：镜头要按字幕卡的实际高度留白
+    applyCaption(i, opts.instant);   // 先排字幕：镜头要按字幕卡的实际高度留白
     applyElements(i, opts.instant ? 'instant' : changed ? 'enter' : 'diff');
     syncInteractions();
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
-    if (i > 0 && hint) hint.hidden = true;
     schedule();
   }
 
@@ -323,14 +368,17 @@
   }, { passive: false });
 
   var touch = null;
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      stage.classList.toggle('zoomed', window.visualViewport.scale > 1);
+    });
+  }
   document.addEventListener('touchstart', function (e) {
-    if (mode() !== 'stage' || inDialog(e.target) || e.touches.length !== 1) { touch = null; return; }
+    if (mode() !== 'stage' || toc.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
+        (window.visualViewport && window.visualViewport.scale > 1)) { touch = null; return; }
     var p = e.touches[0];
     touch = { x: p.clientX, y: p.clientY, t: e.timeStamp };
   }, { passive: true });
-  document.addEventListener('touchmove', function (e) {
-    if (touch && e.cancelable) e.preventDefault();   // 不让页面跟着手指橡皮筋
-  }, { passive: false });
   document.addEventListener('touchend', function (e) {
     if (!touch) return;
     var p = e.changedTouches[0], t0 = touch;
@@ -359,6 +407,11 @@
     if (to >= 0) go(to); else step(dir);
   });
 
+  seek.addEventListener('input', function () {
+    stopPlay();
+    render(Number(seek.value) - 1, { instant: true });
+  });
+  seek.addEventListener('pointerdown', stopPlay);
   btnPrev.addEventListener('click', function () { step(-1); });
   btnNext.addEventListener('click', function () { step(1); });
   btnPlay.addEventListener('click', function () { if (playing) stopPlay(); else startPlay(); });
@@ -367,7 +420,7 @@
   function syncInteractions() {
     Object.keys(scenes).forEach(function (id) {
       var sc = scenes[id];
-      $$('.hit', sc.el).forEach(function (hit) {
+      sc.hits.forEach(function (hit) {
         var host = hit.closest('.s');
         var shown = id === lastScene && host.classList.contains('on') && getComputedStyle(host).display !== 'none' &&
           !(sc.el.classList.contains('solo') && !host.classList.contains('focus'));
@@ -384,7 +437,6 @@
     });
     var focused = document.activeElement;
     if (focused && focused.matches('.hit') && focused.getAttribute('tabindex') !== '0') {
-      stage.setAttribute('tabindex', '-1');
       stage.focus({ preventScroll: true });
     }
   }
@@ -418,23 +470,45 @@
       b.className = 'toc-card';
       b.innerHTML = '<span class="toc-no"></span><span class="toc-name"></span>';
       if (sec.thumbnail) b.insertAdjacentHTML('afterbegin', sec.thumbnail);
-      $('.toc-no', b).textContent = sec.num || sec.mark || '';
+      $('.toc-no', b).textContent = sec.num || '';
+      $('.toc-no', b).setAttribute('aria-hidden', 'true');
       $('.toc-name', b).textContent = sec.label;
-      b.addEventListener('click', function () { closeToc(); go(sec.first); });
+      b.addEventListener('click', function () {
+        closeToc();
+        if (mode() === 'read') jumpToText(sec.first, true);
+        else go(sec.first);
+      });
       li.appendChild(b);
       list.appendChild(li);
     });
   }
   function openToc() {
     stopPlay();
+    var reading = mode() === 'read';
+    var index = reading ? currentTextBeat() : cur;
+    $$('.toc-card', toc).forEach(function (card, i) {
+      if (i === beats[index].section) card.setAttribute('aria-current', 'location');
+      else card.removeAttribute('aria-current');
+    });
+    $$('.reader-article', toc).forEach(function (link) {
+      link.search = reading ? '?read' : '?stage';
+    });
     if (toc.showModal) toc.showModal(); else toc.setAttribute('open', '');
+    $('.toc-body', toc).scrollTop = 0;
+    $('.toc-card[aria-current]', toc).scrollIntoView({ block: 'nearest' });
   }
   function closeToc() {
     if (toc.close) toc.close(); else toc.removeAttribute('open');
   }
   btnToc.addEventListener('click', openToc);
+  readToc.hidden = false;
+  readToc.addEventListener('click', openToc);
   toc.addEventListener('click', function (e) { if (e.target === toc) closeToc(); });
-  toc.addEventListener('close', function () { btnToc.focus(); });
+  $('#jump-library').addEventListener('click', function () {
+    var title = $('#library-title');
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: 'start' });
+  });
   $('#toc-close').addEventListener('click', closeToc);
 
   /* ---- 模式：分镜 / 全文 ---- */
@@ -450,37 +524,80 @@
   }
   var startBeat = parseBeatHash(location.hash, total);
 
-  function setMode(next) {
-    root.setAttribute('data-mode', next);
-    if (next === 'read') {
-      stopPlay();
-      history.replaceState(null, '', queryWith({ read: true, stage: false }));
-      window.scrollTo(0, 0);
-      readEl.setAttribute('tabindex', '-1');
-      readEl.focus({ preventScroll: true });
-    } else {
-      /* 系统开了「减少动态效果」时，要用 ?stage 才能留在分镜版。 */
-      var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      history.replaceState(null, '', queryWith({ read: false, stage: reduced }));
-      render(cur < 0 ? Math.max(startBeat, 0) : cur, { force: true, instant: true });
-    }
+  // file:// 可能不允许替换查询参数；此时仍在本页完成切换。
+  function modeUrl(reading, index) {
+    clearTimeout(urlTimer);
+    var target = queryWith({ read: reading, stage: !reading }) + formatBeatHash(index);
+    try { history.replaceState(null, '', target); } catch (e) { /* 保持本地阅读 */ }
   }
-  $$('[data-action="read"]').forEach(function (el) {
-    el.addEventListener('click', function (e) { e.preventDefault(); setMode('read'); });
-  });
-  $$('[data-action="stage"]').forEach(function (el) {
-    el.addEventListener('click', function (e) { e.preventDefault(); setMode('stage'); });
+
+  var textBeat = Math.max(0, startBeat);
+  var textOffset = 0;
+  function jumpToText(index, focus) {
+    var marker = readMarkers[0];
+    readMarkers.forEach(function (node) {
+      if (Number(node.dataset.beat) <= index) marker = node;
+    });
+    if (focus) {
+      modeUrl(true, index);
+      marker.setAttribute('tabindex', '-1');
+      marker.focus({ preventScroll: true });
+    }
+    if (!index) window.scrollTo(0, 0);
+    else marker.scrollIntoView({ block: 'start' });
+    textBeat = index;
+    textOffset = window.scrollY;
+  }
+
+  // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
+  function currentTextBeat() {
+    if (Math.abs(window.scrollY - textOffset) < 2) return textBeat;
+    if (window.scrollY <= 0) return 0;
+    if (window.scrollY + innerHeight >= root.scrollHeight - 2) return total - 1;
+    var top = readBar.getBoundingClientRect().bottom + 32;
+    var index = 0;
+    for (var j = 0; j < readMarkers.length; j++) {
+      var marker = readMarkers[j];
+      if (marker.getBoundingClientRect().top > top) break;
+      index = Number(marker.dataset.beat);
+    }
+    return index;
+  }
+
+  $$('[data-action]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var action = el.getAttribute('data-action');
+      if (action === 'read') {
+        stopPlay();
+        root.setAttribute('data-mode', 'read');
+        jumpToText(Math.max(0, cur), true);
+      } else {
+        var index = action === 'restart' ? 0 : currentTextBeat();
+        modeUrl(false, index);
+        root.setAttribute('data-mode', 'stage');
+        render(index, { force: true, instant: true });
+        stage.focus({ preventScroll: true });
+      }
+    });
   });
 
   window.addEventListener('hashchange', function () {
     var i = parseBeatHash(location.hash, total);
-    if (i >= 0 && mode() === 'stage') go(i);
+    if (i < 0) return;
+    if (mode() === 'stage') go(i);
+    else jumpToText(i, false);
   });
   var resizeTimer = 0;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (mode() === 'stage' && cur >= 0) render(cur, { force: true, instant: true });
+      if (mode() !== 'stage' || cur < 0) return;
+      // 调整窗口只重排镜头和可点击区域，不重播字幕、重置播放计时或改写地址。
+      orient();
+      syncInteractions();
+      applyCamera(cur, true);
     }, 80);
   });
 
@@ -490,6 +607,7 @@
   if (hint) hint.textContent = matchMedia('(pointer: coarse)').matches ? '上滑翻页' : '滚动或按 ↓ 翻页';
   var begin = function () {
     if (mode() === 'stage') render(Math.max(startBeat, 0), { force: true, instant: true });
+    else if (startBeat > 0) jumpToText(startBeat, false);
     requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add('ready'); }); });
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin, begin); else begin();
