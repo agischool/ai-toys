@@ -10,13 +10,13 @@ function draw(result) {
   let svg='<title id="gradient-title">反向敏感度：相同输出端导数 1，经过不同路径</title><desc id="gradient-desc">实线圆点是残差，虚线方点是普通；反向从右往左。纵轴为导数绝对值的对数刻度，精确零单独标在底部。</desc>';
   const step=Math.max(1,Math.ceil((high-low)/5));
   for(let exp=low;exp<=high;exp+=step){const y=Y(10**exp);svg+=`<line x1="72" y1="${y}" x2="682" y2="${y}" class="grid"/><text x="59" y="${y+4}" text-anchor="end">10^${exp}</text>`;}
-  svg+='<text x="72" y="21">|dy/dh|（对数刻度）</text><text x="682" y="21" text-anchor="end">← 反向从这里开始：1</text><line x1="72" y1="270" x2="682" y2="270" stroke="#a6b5c3" stroke-dasharray="2 5"/><text x="59" y="298" text-anchor="end">精确 0</text><line x1="72" y1="293" x2="682" y2="293" class="grid"/>';
+  svg+='<text x="72" y="21">|dy/dh| 对数刻度</text><text x="682" y="21" text-anchor="end">← 反向从 1 开始</text><line x1="72" y1="270" x2="682" y2="270" stroke="#a6b5c3" stroke-dasharray="2 5"/><text x="59" y="298" text-anchor="end">精确 0</text><line x1="72" y1="293" x2="682" y2="293" class="grid"/>';
   sets.forEach((series,k)=>{
     const color=k?'#b55427':'#087f82';
     svg+=`<polyline points="${series.gradients.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="3" ${k?'stroke-dasharray="6 5"':''}/>`;
-    series.gradients.forEach((v,i)=>{const x=X(i),y=Y(v);svg+=k?`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="#fff" stroke="${color}" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="${color}"/>`;if(v===0)svg+=`<text x="${x}" y="${y+(k?20:-12)}" text-anchor="middle" style="fill:${color};font-size:11px">0</text>`;});
+    series.gradients.forEach((v,i)=>{const x=X(i),y=Y(v);svg+=k?`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="#fff" stroke="${color}" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="5" fill="${color}"/>`;if(v===0)svg+=`<text x="${x}" y="${y+(k?20:-12)}" text-anchor="middle" style="fill:${color}">0</text>`;});
   });
-  for(let i=0;i<=config.blocks;i++)svg+=`<text x="${X(i)}" y="332" text-anchor="middle">${i===0?'0 输入':i===config.blocks?`${i} 输出`:i}</text>`;
+  for(let i=0;i<=config.blocks;i++)svg+=`<text x="${X(i)}" y="356" text-anchor="middle">${i}</text>`;
   $('gradient-chart').innerHTML=svg;
 }
 function render() {

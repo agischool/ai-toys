@@ -70,13 +70,13 @@ python3 source/series_python/run_all.py --seed 42 --output outputs_local
 npm run test:browser
 ```
 
-运行环境需能解析 `playwright` 包并安装 Chromium。脚本默认使用 `/usr/bin/chromium`；其他位置通过 `CHROMIUM_PATH` 指定。例如 macOS 已安装 Google Chrome 时：
+运行环境需能解析 `playwright` 包并安装 Chromium。脚本默认使用 `/usr/bin/chromium`；其他位置通过 `CHROMIUM_PATH` 指定。可用 `PLAYWRIGHT_MODULE` 指定现有 Playwright 安装目录。例如 macOS 已安装 Google Chrome 时：
 
 ```sh
 CHROMIUM_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:browser
 ```
 
-`SITE_URL` 可指定服务地址（默认 `http://127.0.0.1:4173/`），`QA_DIR` 可指定报告和截图目录（默认 `/tmp/ai-toys-browser-qa`）。脚本检查 1280px 和 390px 视窗、页面错误、请求失败、外部请求、横向溢出及控件操作。
+`SITE_URL` 可指定服务地址（默认 `http://127.0.0.1:4173/`），`QA_DIR` 可指定报告和截图目录（默认 `/tmp/ai-toys-browser-qa`）。脚本在 1280px、390px 和 320px 下检查页面错误、请求失败、外部请求、横向溢出和控件操作，也会验证图表标签大小与重叠、读屏标签引用、卷积像素区键盘操作及脚本加载失败的阅读提示。
 
 本地检查不代表公网部署、真实手机或公众号粘贴后的排版验收。浏览器检查需报告本次实际结果；旧报告中的环境阻塞或通过记录不能代替本次运行。
 

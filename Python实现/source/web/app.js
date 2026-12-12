@@ -11,17 +11,18 @@ function storeConfig(){const hash=new URLSearchParams({lr:config.lr,noise:config
 function cancel(){running=false;token++;cancelAnimationFrame(frame);}
 function rebuild(next,{complete=false,message='参数已更新，从第 0 步重新开始。'}={}){const valid=validateConfig(next);cancel();config=valid;data=makeData(fixtures,config);state=complete?finish(data,config.lr):newState(data);notice=message;setControls();storeConfig();render();}
 function chartSize(svg,minHeight,ratio){const width=Math.max(260,Math.round(svg.getBoundingClientRect().width||720)),height=Math.max(minHeight,Math.round(width*ratio));svg.setAttribute('viewBox',`0 0 ${width} ${height}`);return {width,height};}
-function svgFrame(svg,title,desc,inner){svg.innerHTML=`<title>${title}</title><desc>${desc}</desc>${inner}`;svg.setAttribute('aria-label',`${title}。${desc}`);}
+function svgFrame(svg,title,desc,inner){const id=svg.id.replace('-chart','');
+ svg.innerHTML=`<title id="${id}-title">${title}</title><desc id="${id}-desc">${desc}</desc>${inner}`;}
 const gridLine=(x1,y1,x2,y2,cls='grid')=>`<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
 const label=(x,y,text,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
 function fitChart(){
- const svg=$('fit-chart'),{width:W,height:H}=chartSize(svg,230,.47),L=43,R=15,T=18,B=32;
+ const svg=$('fit-chart'),{width:W,height:H}=chartSize(svg,230,.47),L=43,R=23,T=18,B=32;
  const all=[...data.y,...data.yt,truth(-1.1),truth(1.1)],lo=Math.min(...all)-.25,hi=Math.max(...all)+.25;
  const X=x=>L+(x+1.1)/2.2*(W-L-R),Y=y=>T+(hi-y)/(hi-lo)*(H-T-B);
  let s=`<defs><clipPath id="plot-clip"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath></defs>`;
  for(const x of [-1,-.5,0,.5,1])s+=gridLine(X(x),T,X(x),H-B)+label(X(x),H-10,x);
  for(let y=Math.ceil(lo);y<hi;y++)s+=gridLine(L,Y(y),W-R,Y(y))+label(L-10,Y(y)+4,y,'end');
- s+=gridLine(L,H-B,W-R,H-B,'axis')+label(W-R,H-10,'x','end')+label(L-15,T-3,'y');
+ s+=gridLine(L,H-B,W-R,H-B,'axis')+label(W-2,H-10,'x','end')+label(L-15,T-3,'y');
  const curve=Array.from({length:80},(_,i)=>{const x=-1.1+2.2*i/79;return `${i?'L':'M'}${X(x)},${Y(truth(x))}`;}).join(' ');
  s+=`<g clip-path="url(#plot-clip)"><path class="truth-line" d="${curve}"/>`;
  for(let i=0;i<data.x.length;i++)s+=`<circle class="data-point" cx="${X(data.x[i])}" cy="${Y(data.y[i])}" r="${config.n>64?3:3.7}"/>`;
@@ -53,7 +54,8 @@ function render(){
  $('reduction-value').textContent=reduction>=0?`${reduction.toFixed(2)}%`:'误差增大';
  $('run').textContent=running?'暂停训练':bad||state.steps===MAX_STEPS?'从头看学习':state.steps?'继续训练':'开始训练';
  $('step').disabled=running||bad||state.steps===MAX_STEPS;
- $('status').textContent=running?`正在训练 · 第 ${state.steps} 步` :bad?`已停止 · 第 ${state.steps} 步`:notice|| (state.steps===MAX_STEPS?'本轮完成 · 200 次真实更新':`已暂停 · 第 ${state.steps} 步`);
+ const status=running?'正在训练，可随时暂停' :bad?`已停止 · 第 ${state.steps} 步`:notice|| (state.steps===MAX_STEPS?'本轮完成 · 200 次真实更新':`已暂停 · 第 ${state.steps} 步`);
+ if($('status').textContent!==status)$('status').textContent=status;
  const warning=$('warning');warning.hidden=!bad&&!growing;
  warning.textContent=bad?`误差${state.reason==='nonfinite'?'超出数值范围':'超过 1 亿'}，已提前停止。试着减小学习率。当前数值保留最后一次有效更新。`:growing?'误差正在增大，当前直线可能超出图中范围。可以暂停，减小学习率后重试。':'';
  $('result-summary').textContent=`种子 ${config.seed} · ${config.n} 个训练点 / 16 个测试点。${config.lr===0?'学习率为 0，参数和误差保持不变。':bad?'步长过大时，更新不一定让误差变小。':`当前训练 MSE 为 ${fmt(r.train_mse)}；测试点从未参与参数更新。`}`;
@@ -67,7 +69,9 @@ function animate(){
   if(!running||ownToken!==token)return;
   if(!lastTime)lastTime=time;
   frameSteps+=Math.min(150,time-lastTime)/30;lastTime=time;
-  let count=Math.floor(frameSteps);frameSteps-=count;
+  let count=Math.floor(frameSteps);
+  if(count===0){frame=requestAnimationFrame(tick);return;}
+  frameSteps-=count;
   while(count-->0){if(!advance(state,data,config.lr)){running=false;break;}}
   render();if(running)frame=requestAnimationFrame(tick);
  }
@@ -78,7 +82,7 @@ $('step').addEventListener('click',()=>{cancel();notice='';advance(state,data,co
 $('reset').addEventListener('click',()=>rebuild(DEFAULT,{message:'已恢复默认参数，回到第 0 步。'}));
 for(const [key,el]of Object.entries(controls))el.addEventListener('input',()=>{try{rebuild({...config,[key]:Number(el.value)});}catch{notice='参数无效，请选择支持范围内的数值。';setControls();render();}});
 window.addEventListener('resize',()=>{fitChart();lossChart();});
-window.addEventListener('pagehide',cancel);
+window.addEventListener('pagehide',()=>{if(running){cancel();render();}});
 setControls();render();
 // Progressive enhancement. The visible controls and these tools share state/actions.
 if(document.modelContext?.registerTool){

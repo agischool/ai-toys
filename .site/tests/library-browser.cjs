@@ -12,7 +12,9 @@ const ROOT = path.resolve(__dirname, '../..');
 const units = require('../serial_units.json');
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(new URL(req.url, 'http://local').pathname);
-  const file = path.resolve(ROOT, '.' + (rel === '/' ? '/index.html' : rel));
+  const file = rel.startsWith('/standalone/')
+    ? path.resolve(ROOT, 'Python实现/docs', rel.slice('/standalone/'.length))
+    : path.resolve(ROOT, '.' + (rel === '/' ? '/index.html' : rel));
   if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404); res.end(); return;
   }
@@ -161,14 +163,19 @@ async function main() {
   console.log('✓ 搜索目录、系列、素材及说明页在 320/390/768/1440px 无横向溢出');
   for (const file of ['chapters.html', 'index.html', ...Array.from({ length: 9 }, (_, i) => 't' + (i + 2) + '.html')]) {
     await page.goto(base + '/' + encodeURIComponent('Python实现') + '/docs/' + file);
-    assert.equal(await page.locator('header .site-return').getAttribute('href'), 'https://agischool.github.io/ai-toys/library.html');
+    assert.equal(await page.locator('header .site-return').evaluate(a => a.href), base + '/library.html');
     for (const width of [320, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert.ok(await page.locator('header .site-return').isVisible(), file + ' ' + width + 'px 全站入口');
       assert.ok(await page.locator('header').evaluate(header => header.scrollWidth <= header.clientWidth + 1), file + ' ' + width + 'px 顶栏');
     }
   }
-  console.log('✓ 11 个代码实验页面均有可见的全站返回入口，独立项目仍可运行');
+  await page.locator('header .site-return').click();
+  await page.waitForURL(base + '/library.html');
+  // 单独以 docs/ 为根目录时，保留外部总览链接。
+  await page.goto(base + '/standalone/chapters.html');
+  assert.equal(await page.locator('header .site-return').getAttribute('href'), 'https://agischool.github.io/ai-toys/library.html');
+  console.log('✓ 11 个代码实验页面均能返回当前站点，独立目录保留线上入口');
   const offline = await browser.newContext({ javaScriptEnabled: false });
   const plain = await offline.newPage();
   await plain.goto(base + '/library.html');
@@ -177,7 +184,9 @@ async function main() {
   await plain.waitForURL('**/*?stage');
   assert.equal(await plain.locator('#read:visible').count(), 1);
   await offline.close();
-  await page.goto(pathToFileURL(path.join(ROOT, 'library.html')).href);
+  await page.goto(pathToFileURL(path.join(ROOT, 'Python实现/docs/chapters.html')).href);
+  await page.locator('header .site-return').click();
+  await page.waitForURL(pathToFileURL(path.join(ROOT, 'library.html')).href);
   assert.equal(await page.locator('.reading-title:visible').count(), 24);
   await page.locator('[data-search]').fill('专家');
   assert.equal(await page.locator('.reading-title:visible').count(), 1);

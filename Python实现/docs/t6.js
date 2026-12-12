@@ -12,8 +12,11 @@ function render(){
  const x=t=>55+t/result.steps.length*620,y=h=>155-h*115;
  let svg='<title>隐状态随时间变化</title><desc>横轴为时间步，纵轴为隐状态；完整数字见下方表格。</desc>';
  for(const v of [-1,-.5,0,.5,1])svg+=`<line class="grid" x1="55" x2="675" y1="${y(v)}" y2="${y(v)}"/><text x="45" y="${y(v)+4}" text-anchor="end">${v}</text>`;
- svg+=`<line class="axis" x1="55" x2="675" y1="270" y2="270"/><text x="365" y="309" text-anchor="middle">时间步 t</text>`;
- for(let t=0;t<=result.steps.length;t++)if(t%Math.max(1,Math.ceil(result.steps.length/12))===0||t===result.steps.length)svg+=`<text x="${x(t)}" y="290" text-anchor="middle">${t}</text>`;
+ svg+=`<line class="axis" x1="55" x2="675" y1="270" y2="270"/><text x="365" y="354" text-anchor="middle">时间步 t</text>`;
+ const end=result.steps.length,tickStep=Math.ceil(end/8);
+ for(let t=0;t<=end;t++){
+  if(t===end || (t%tickStep===0 && end-t>=Math.ceil(end/12)))svg+=`<text x="${x(t)}" y="310" text-anchor="middle">${t}</text>`;
+ }
  const points=[[x(0),y(0)],...steps.map(r=>[x(r.t),y(r.hidden)])];svg+=`<polyline class="fit-line" points="${points.map(p=>p.join(',')).join(' ')}"/>`;
  svg+=points.map(([cx,cy])=>`<circle cx="${cx}" cy="${cy}" r="4.5" fill="#087f82"/>`).join('');$('state-chart').innerHTML=svg;
  $('result-summary').textContent=last?`此时首输入增加一个很小的 ε，状态的线性近似变化约为 ${s(last.derivative)} × ε。导数不表示分类正确率。`:'设置参数，再逐步观察状态和首输入的敏感度。';

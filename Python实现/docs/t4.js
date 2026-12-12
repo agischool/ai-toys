@@ -3,16 +3,17 @@ const $=id=>document.getElementById(id),fmt=(x,d=3)=>Math.abs(x)<.00000001?'0.'+
 let config={pattern:'vertical',kernel:'vertical',position:3,index:14,bias:0},pixels=makeImage(),custom=false,running=false,frame=0,last=0;
 const color=x=>x===0?'#fff':x>0?`rgba(21,91,215,${.1+.7*Math.min(x/3,1)})`:`rgba(168,61,18,${.1+.7*Math.min(-x/3,1)})`;
 function draw(result) {
-  let svg='<title id="cnn-title">输入像素与全部有效窗口的未激活响应</title><desc id="cnn-desc">橙色框显示当前三乘三输入窗口与对应输出位置。逐项乘积在图后提供。</desc><text x="24" y="22">输入像素</text><text x="390" y="22">原始响应（未做 tanh）</text>';
+  let svg='<svg viewBox="15 0 250 306"><text x="24" y="22">输入像素</text>';
   const cell=29,left=24,top=42;
   pixels.forEach((row,r)=>row.forEach((v,c)=>{svg+=`<rect x="${left+c*cell}" y="${top+r*cell}" width="28" height="28" rx="2" fill="${v?'#155bd7':'#fff'}" stroke="#c7d2df"/><text x="${left+c*cell+14}" y="${top+r*cell+19}" text-anchor="middle" style="fill:${v?'#fff':'#50667a'}">${v}</text>`;}));
-  svg+=`<rect x="${left+result.col*cell-2}" y="${top+result.row*cell-2}" width="89" height="89" fill="none" stroke="#ad5700" stroke-width="3"/><text x="316" y="149" text-anchor="middle" style="font-size:27px">→</text><text x="316" y="174" text-anchor="middle">同一个核</text>`;
-  result.response.forEach((row,r)=>row.forEach((v,c)=>{let x=390+c*35,y=top+r*35;svg+=`<rect x="${x}" y="${y}" width="34" height="34" rx="2" fill="${color(v)}" stroke="#c7d2df"/><text x="${x+17}" y="${y+22}" text-anchor="middle" style="fill:#10273e;font-size:12px">${config.kernel==='average'?v.toFixed(1):v}</text>`;}));
-  svg+=`<rect x="${388+result.col*35}" y="${top+result.row*35-2}" width="38" height="38" fill="none" stroke="#ad5700" stroke-width="3"/><text x="24" y="299">当前窗口左上角：(${result.row}, ${result.col})</text><text x="390" y="278">输出边长 8 − 3 + 1 = 6</text>`;
+  svg+=`<rect x="${left+result.col*cell-2}" y="${top+result.row*cell-2}" width="89" height="89" fill="none" stroke="#ad5700" stroke-width="3"/><text x="24" y="299">窗口左上角 (${result.row}, ${result.col})</text></svg>
+    <svg viewBox="371 0 250 306"><text x="390" y="22">原始响应（未做 tanh）</text>`;
+  result.response.forEach((row,r)=>row.forEach((v,c)=>{let x=390+c*35,y=top+r*35;svg+=`<rect x="${x}" y="${y}" width="34" height="34" rx="2" fill="${color(v)}" stroke="#c7d2df"/><text x="${x+17}" y="${y+22}" text-anchor="middle" style="fill:${Math.abs(v)>=3?'#fff':'#10273e'}">${config.kernel==='average'?v.toFixed(1):v}</text>`;}));
+  svg+=`<rect x="${388+result.col*35}" y="${top+result.row*35-2}" width="38" height="38" fill="none" stroke="#ad5700" stroke-width="3"/><text x="390" y="299">输出边长 8 − 3 + 1 = 6</text></svg>`;
   $('cnn-chart').innerHTML=svg;
 }
 function renderEditor() {
-  $('pixel-editor').innerHTML=pixels.flatMap((row,r)=>row.map((v,c)=>`<button type="button" data-row="${r}" data-col="${c}" aria-pressed="${Boolean(v)}" aria-label="第 ${r} 行第 ${c} 列，当前 ${v}，点击切换">${v}</button>`)).join('');
+  $('pixel-editor').innerHTML=pixels.flatMap((row,r)=>row.map((v,c)=>`<button type="button" tabindex="${r===0&&c===0?0:-1}" data-row="${r}" data-col="${c}" aria-pressed="${Boolean(v)}" aria-label="第 ${r} 行第 ${c} 列，当前 ${v}，点击切换">${v}</button>`)).join('');
 }
 function render() {
   const result=inspectWindow(pixels,KERNELS[config.kernel],config.index,config.bias);
@@ -50,6 +51,22 @@ for(const id of ['pattern','kernel','position','window','bias']) $(id).addEventL
   if(id==='pattern'||id==='position') {pixels=makeImage(config.pattern,config.position);custom=false;renderEditor();}
   $('status').textContent='参数已更新；没有执行训练';render();
 });
+// One Tab stop for the 8×8 editor. Arrow keys keep their spatial meaning.
+$('pixel-editor').addEventListener('focusin',event=>{
+  const button=event.target.closest('button[data-row]');
+  if(!button)return;
+  $('pixel-editor').querySelector('button[tabindex="0"]').tabIndex=-1;
+  button.tabIndex=0;
+});
+$('pixel-editor').addEventListener('keydown',event=>{
+  const move={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[event.key];
+  if(!move||event.altKey||event.metaKey||event.ctrlKey)return;
+  const button=event.target.closest('button[data-row]');
+  if(!button)return;
+  event.preventDefault();
+  const r=Number(button.dataset.row)+move[0],c=Number(button.dataset.col)+move[1];
+  $('pixel-editor').querySelector(`button[data-row="${r}"][data-col="${c}"]`)?.focus();
+});
 $('pixel-editor').addEventListener('click',event=>{
   const button=event.target.closest?.('button[data-row]');if(!button) return;
   const r=Number(button.dataset.row),c=Number(button.dataset.col);if(!Number.isInteger(r)||!Number.isInteger(c)||r<0||r>7||c<0||c>7)return;
@@ -61,5 +78,7 @@ $('scan').addEventListener('click',()=>{
   running=true;config.index=0;last=0;$('status').textContent='正在依次检查 36 个有效窗口';render();frame=requestAnimationFrame(scanTick);
 });
 $('reset').addEventListener('click',()=>{stop();config={pattern:'vertical',kernel:'vertical',position:3,index:14,bias:0};pixels=makeImage();custom=false;renderEditor();$('status').textContent='已恢复默认：竖线与竖线模板';render();});
-window.addEventListener('pagehide',stop);
+window.addEventListener('pagehide',()=>{
+  if(running){stop();$('status').textContent='扫描已暂停';render();}
+});
 renderEditor();render();$('status').textContent='已算好全部响应；试着移动橙色窗口';

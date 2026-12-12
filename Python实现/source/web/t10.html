@@ -11,9 +11,16 @@
 </head>
 <body>
 <a class="skip" href="#experiment">跳到互动实验</a>
-<header class="masthead"><a href="chapters.html" class="brand"><span class="brand-mark" aria-hidden="true">T10</span><span>看得见的 AI</span></a><nav aria-label="章节导航"><a href="chapters.html">全部章节</a><a href="#mechanism">看懂原理</a><a href="#source">下载源码</a><a class="site-return" href="https://agischool.github.io/ai-toys/library.html">全站总览</a></nav></header>
+<header class="masthead">
+<a class="brand" href="chapters.html"><span class="brand-mark" aria-hidden="true">T10</span><span>看得见的 AI</span></a>
+<nav aria-label="章节导航"><a href="chapters.html">实验目录</a><a href="#mechanism">看懂原理</a><a href="#boundary">能力边界</a><a href="#source">下载源码</a></nav>
+<a class="site-return" href="https://agischool.github.io/ai-toys/library.html">全站总览</a>
+<script>if (new URL('.', location.href).pathname.endsWith('/' + encodeURIComponent('Python实现') + '/docs/')) document.querySelector('.site-return').href = '../../library.html';</script>
+</header>
 <main id="top">
-<section class="intro"><p class="eyebrow">AI 机制 · 最小描述长度</p><h1>一个解释，到底值多少字节？</h1><p class="lead">规则很短，例外可能很长。把两笔账都算进去，再试着完整还原。</p></section>
+<section class="intro"><p class="eyebrow">实验 10 / 10　最小描述长度</p><h1>一个解释，到底值多少字节？</h1><p class="lead">规则很短，例外可能很长。把两笔账都算进去，再试着完整还原。</p></section>
+<noscript><p class="warning">启用 JavaScript 后才能操作实验。下方的原理、手算和源码仍可阅读。</p></noscript>
+<p class="warning" id="load-error" role="alert" hidden>实验脚本加载失败。直接打开了本地文件？请在 Python 实现目录运行 <code>npm run serve</code>，再访问 <a href="http://127.0.0.1:4173/t10.html">本机实验页</a>。在线阅读时请刷新重试。</p>
 <section class="experiment" id="experiment" aria-labelledby="experiment-title">
 <div class="section-heading"><div><span class="index">01</span><h2 id="experiment-title">给每一种解释标上价格</h2></div><p id="status" role="status" aria-live="polite">正在准备默认实验</p></div>
 <div class="lab-grid">
@@ -33,7 +40,7 @@
 </div>
 <section class="mdl-detail" style="margin-top:24px" aria-labelledby="codec-title"><div class="plot-heading"><h3 id="codec-title">第 3 步：让字节流自己说话</h3><p id="hex-candidate">—</p></div><p class="mdl-note">下面是真正序列化的完整字节。解码器只读取这些字节，不读取原文或候选模式。可删掉一个字节，再观察错误。</p><label class="mdl-field-label" for="hex-input">MDL1 十六进制字节流（可编辑）</label><textarea id="hex-input" class="mdl-text mdl-hex" spellcheck="false" aria-describedby="hex-help"></textarea><p id="hex-help" class="mdl-note">每个字节两位，可用空格或换行分隔。本页最多接收 100,000 个编码字节，最多还原 4,096 个码点。</p><div class="button-row"><button id="decode" type="button">只用这些字节解码</button><button id="restore-hex" type="button">恢复当前候选字节</button></div><p id="decode-status" class="mdl-note" role="status" aria-live="polite"></p><label class="mdl-field-label" for="decoded-output">还原文本（只读）</label><textarea id="decoded-output" class="mdl-text mdl-decoded" readonly aria-describedby="decoded-note"></textarea><p id="decoded-note" class="mdl-note">“与原文一致”比较的是完整字符串，而不是肉眼相似；看不见的 NUL、换行和 Unicode 组合字符也参与比较。</p></section>
 </div>
-<noscript><p class="warning">互动实验需要 JavaScript。下面的原理、手算过程和源码说明仍可直接阅读。</p></noscript>
+
 </section>
 <article class="chapter">
 <section id="mechanism" class="explanation"><div class="section-heading"><div><span class="index">02</span><h2>解释很漂亮，还要问它多贵</h2></div></div><div class="reading-grid"><div><p>看到 <strong>ABABABAB</strong>，你很容易说“AB 重复四次”。看到 <strong>ABABABAC</strong>，还可以补一句“最后一个字符改成 C”。但如果每隔几个字就要补一句说明，解释可能比逐字抄写还长。</p><p><strong>最小描述长度（MDL）</strong>提供一个视角：把规则的成本和规则未解释部分的成本放在同一本账上。模型越复杂，未必越划算；误差越少，也未必总代价越小。这里把它做成一个真的能无损还原的微型编解码器。</p><p>网页不凭“看起来整齐”评分，也不把字符数当作字节数。先写出每一个候选的完整二进制帧，再比较 <strong>blob.length</strong>。这让“解释的代价”变成能逐字节检查的实物。</p></div><div class="formula-card"><span class="mini-label">同一把尺子</span><ol><li><b>字面量</b><code>完整成本 = 格式头 + 原文 UTF-8 数据</code></li><li><b>周期规则</b><code>完整成本 = 格式头和计数 + 模式 + 全部例外</code></li><li><b>选择</b><code>取有限候选集合中总字节数最小的一项</code></li><li><b>验证</b><code>decode(encode(text)) === text</code></li></ol><p>所有候选采用同一个 MDL1 格式。省掉头部再宣称“规则赢了”，会改变比较条件。</p></div></div>
@@ -52,5 +59,5 @@ python -m unittest discover -s tests -p 'test_t10_mdl.py' -v</pre><a class="down
 </article>
 <nav class="chapter-nav" aria-label="前后章节"><a href="t9.html">← T9 · 上一章</a><a href="chapters.html">返回全部章节 →</a></nav>
 </main><footer><span>T10 · 模型、协议、例外，一字节也不漏</span><a href="#top">回到开头</a></footer>
-<script type="module" src="t10.js"></script>
+<script type="module" onerror="document.getElementById('load-error').hidden=false" src="t10.js"></script>
 </body></html>

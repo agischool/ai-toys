@@ -68,10 +68,10 @@ python3 tests/science-review.py
 <p><code>npm test</code> 的 DOM 检查使用模拟环境，真实浏览器检查由 <code>browser-smoke.cjs</code> 执行。先启动 <code>npm run serve</code>，再在另一个终端运行：</p>
 <pre><code class="language-sh">npm run test:browser
 </code></pre>
-<p>运行环境需能解析 <code>playwright</code> 包并安装 Chromium。脚本默认使用 <code>/usr/bin/chromium</code>；其他位置通过 <code>CHROMIUM_PATH</code> 指定。例如 macOS 已安装 Google Chrome 时：</p>
+<p>运行环境需能解析 <code>playwright</code> 包并安装 Chromium。脚本默认使用 <code>/usr/bin/chromium</code>；其他位置通过 <code>CHROMIUM_PATH</code> 指定。可用 <code>PLAYWRIGHT_MODULE</code> 指定现有 Playwright 安装目录。例如 macOS 已安装 Google Chrome 时：</p>
 <pre><code class="language-sh">CHROMIUM_PATH=&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; npm run test:browser
 </code></pre>
-<p><code>SITE_URL</code> 可指定服务地址（默认 <code>http://127.0.0.1:4173/</code>），<code>QA_DIR</code> 可指定报告和截图目录（默认 <code>/tmp/ai-toys-browser-qa</code>）。脚本检查 1280px 和 390px 视窗、页面错误、请求失败、外部请求、横向溢出及控件操作。</p>
+<p><code>SITE_URL</code> 可指定服务地址（默认 <code>http://127.0.0.1:4173/</code>），<code>QA_DIR</code> 可指定报告和截图目录（默认 <code>/tmp/ai-toys-browser-qa</code>）。脚本在 1280px、390px 和 320px 下检查页面错误、请求失败、外部请求、横向溢出和控件操作，也会验证图表标签大小与重叠、读屏标签引用、卷积像素区键盘操作及脚本加载失败的阅读提示。</p>
 <p>本地检查不代表公网部署、真实手机或公众号粘贴后的排版验收。浏览器检查需报告本次实际结果；旧报告中的环境阻塞或通过记录不能代替本次运行。</p>
 <h2 id="机制与结论的边界">机制与结论的边界</h2>
 <div class="readme-table"><table>
