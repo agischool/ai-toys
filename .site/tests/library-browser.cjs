@@ -116,6 +116,14 @@ async function main() {
     assert.equal(await page.locator('#result-count').innerText(), count + ' / 24 篇');
     assert.equal(await page.locator('#empty-state').isVisible(), count === 0);
   }
+  for (const [query, number] of [['第２３篇', '23'], ['1', '01'], ['认出 小窗口', '05'], ['卷积', '05'], ['tRansFormer', '10']]) {
+    await search.fill(query);
+    assert.equal(await page.locator('.reading-title:visible .index').innerText(), number, query);
+  }
+  await search.fill('zzz');
+  await page.locator('[data-clear]').click();
+  assert.equal(await search.inputValue(), '');
+  assert.ok(await search.evaluate(node => node === document.activeElement));
   await search.fill('不存在的关键词xyz');
   await page.locator('.unit-nav a[href="#training"]').click();
   assert.equal(await search.inputValue(), '');
@@ -150,7 +158,41 @@ async function main() {
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#' + field).inputValue());
   console.log('✓ 五套系列均直达互动版，素材页打开互动版及复制功能通过');
 
-  const routes = ['/library.html', '/' + encodeURIComponent('青少年AI科普连载') + '/index.html', '/' + encodeURIComponent('青少年AI科普连载') + '/training.html', new URL(materialURL).pathname, '/.site/readmes/README.html'];
+  await page.goto(siteEntries[1]);
+  assert.equal(await page.locator('.card:visible').count(), 16);
+  await search.fill('第1期');
+  assert.equal(await page.locator('.card:visible').count(), 1);
+  await page.locator('.card:visible a').click();
+  const episode = new URL(page.url()).pathname;
+  const gallery = page.locator('.gallery figure > a');
+  const sources = await gallery.evaluateAll(nodes => nodes.map(n => n.href));
+  assert.equal(sources.length, 5);
+  assert.deepEqual(await page.locator('.gallery a[download]').evaluateAll(nodes => nodes.map(n => n.href)), sources);
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 740 });
+    await gallery.first().click();
+    const dialog = page.locator('dialog[open]');
+    assert.ok(await dialog.isVisible());
+    assert.equal(await dialog.locator('[data-step="-1"]').getAttribute('aria-disabled'), 'true');
+    await dialog.locator('[data-step="1"]').click();
+    assert.equal(await dialog.locator('img').evaluate(img => img.src), sources[1]);
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+    assert.equal(await dialog.locator('a').evaluate(link => link.href), sources[4]);
+    assert.equal(await dialog.locator('[data-step="1"]').getAttribute('aria-disabled'), 'true');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await dialog.locator('img').evaluate(img => img.src), sources[3]);
+    assert.ok(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
+    await page.keyboard.press('Escape');
+    assert.ok(await gallery.first().evaluate(node => document.activeElement === node));
+  }
+  await page.locator('.covers figure > a').last().click();
+  assert.match(await page.locator('#viewer-title').innerText(), /方形分享封面/);
+  await page.locator('dialog form button').click();
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+  console.log('✓ 五图观察的期号搜索、顺序浏览、键盘、焦点归还与独立封面预览通过');
+
+  const routes = ['/library.html', ...siteEntries.slice(1).map(href => new URL(href).pathname), episode,
+    '/' + encodeURIComponent('青少年AI科普连载') + '/index.html', '/' + encodeURIComponent('青少年AI科普连载') + '/training.html', new URL(materialURL).pathname, '/.site/readmes/README.html'];
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
@@ -180,6 +222,11 @@ async function main() {
   const plain = await offline.newPage();
   await plain.goto(base + '/library.html');
   assert.equal(await plain.locator('.reading-title:visible').count(), 24);
+  assert.equal(await plain.locator('[data-search]:visible').count(), 0);
+  await plain.goto(base + episode);
+  assert.equal(await plain.locator('[data-copy]:visible').count(), 0);
+  assert.equal(await plain.locator('textarea:visible').count(), 2);
+  assert.deepEqual(await plain.locator('.gallery figure > a').evaluateAll(nodes => nodes.map(n => n.href)), sources);
   await plain.goto(base + '/index.html');
   await plain.waitForURL('**/*?stage');
   assert.equal(await plain.locator('#read:visible').count(), 1);

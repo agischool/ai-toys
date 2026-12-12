@@ -34,13 +34,18 @@ Python 项目使用 T1–T10 编号；观察室使用 01–16 编号，长文的
 
 ## 浏览网页
 
-双击根目录 [index.html](index.html)，直接进入第 01 篇互动分镜。阅读器左上角「目录」既可跳到本篇章节，也可按主题切换全部 24 篇。展开一个主题，再点文章标题即可换篇。
+双击根目录 [index.html](index.html)，直接进入第 01 篇「AI 到底在做什么？从认猫开始」。用以下方式继续阅读。
 
-阅读器顶部「全站」始终可见，点击后进入[全站总览](library.html)，三个内容项目均有独立入口。各项目、文章素材页和说明页也可通过主导航或品牌标志返回总览。代码实验保持独立运行，实验页的「全站总览」返回在线网站。
+- **翻页**　滚动鼠标、上下滑动屏幕或按方向键。点击「播放」可自动翻页，手动操作时暂停。遇到练习卡，点击或按空格、回车翻面核对。
+- **跳转**　拖动底部进度条，或打开「目录」按缩略图跳到章节。地址末尾的 `#b30` 指向第 30 拍，可以保存为书签。
+- **对照全文**　点「全文」会定位到相关段落。直接切回分镜会回到原来那一拍，滚动后切回则从相应段落继续。浏览器禁用脚本时，仍可阅读图文和原始资料。
+- **换篇**　在目录里点主题选篇，或读到末尾点「下一篇」。第 24 篇末尾可以回到总目录。
 
-需要搜索或取用发布素材时，可在总览下方搜索全部文章，或点击阅读器目录中的「搜索全部文章与发布素材」。每篇旁边的「排版与素材」保留正文、配图、封面与文案复制功能。若浏览器限制自动复制，按提示手动复制已选中的文本。
+顶部「全站」进入[全站总览](library.html)。互动文章支持按篇号、标题和主题搜索，可用空格组合关键词，标题和主题没有匹配时会继续搜索摘要。[五图观察](少年AI观察室/index.html)可按期号查找。点击图片放大，用左右方向键切图，按 Esc 退出。
 
-互动实验需要 HTTP 环境。在仓库根目录运行：
+每篇旁的「排版与素材」提供正文、原图、封面与文案复制。若浏览器限制自动复制，按提示手动复制已选中的文本。
+
+要动手修改实验参数，先在仓库根目录启动 HTTP 服务。
 
 ```sh
 npm run serve
@@ -50,23 +55,28 @@ npm run serve
 
 ## 修改与构建
 
-根目录统一命令需要 Python 3.11+ 和 Node.js 18+，无需安装 npm 依赖：
+在 Git 工作区使用 Python 3.11+ 和 Node.js 18+ 即可执行以下命令，无需安装 npm 依赖。
 
 ```sh
 npm run build
 npm test
 ```
 
-阅读入口检查已包含在上述测试中。修改首页、系列目录或共用样式后，还可用现有 Playwright 与 Chrome 环境运行浏览器回归：
+默认测试覆盖数值计算、下载包、正文一致性、章节定位、导航和打包规则。可使用本机已有的 Playwright 和 Chrome 做进一步检查。
 
 ```sh
-PLAYWRIGHT_MODULE=/path/to/node_modules/playwright \
-CHROMIUM_PATH=/path/to/chrome npm run test:library:browser
+export PLAYWRIGHT_MODULE=/path/to/node_modules/playwright
+export CHROMIUM_PATH=/path/to/chrome
+npm run test:library:browser
+npm run test:stage:browser -- 01
+npm run test:stage:all
+# 在另一个终端启动 npm run serve:experiments，保持服务运行后再执行下一条命令
+npm run test:browser
 ```
 
-该检查覆盖全部 24 篇直达、搜索、主题跳转、文案复制、320—1440px 排版，以及无脚本和本地文件阅读。
+这四条命令分别检查站内导航与看图、指定文章的交互与布局、全部 24 篇的逐拍布局与字号对比度、十个代码实验。全系列扫描会关闭过渡动画，使用五种视口检查布局。单篇可使用 `--only=reader,gesture,actions,file` 单独检查连续阅读、手势、练习卡和本地文件打开。
 
-构建会更新三个项目的网页入口、Python 互动实验站、下载包和校验清单。公众号入口页从每期 `发布文案.md` 和现有图片生成；长文的 `公众号_排版.html` 从 `正文.md` 生成，保留内联样式并嵌入本期图片。改稿后运行 `npm run build` 同步正文与排版，避免手动维护两份正文。
+构建会更新三个项目的网页入口、Python 互动实验站、下载包和校验清单。公众号入口页从每期 `发布文案.md` 和现有图片生成。五图观察的图片说明维护在 `.site/observation_alts.json`，按期号和图片顺序对应。长文的 `公众号_排版.html` 从 `正文.md` 生成，保留内联样式并嵌入本期图片。改稿后运行 `npm run build` 同步正文与排版，避免手动维护两份正文。
 
 各级 README 的图片和链接可在 GitHub 中直接查看；本地网页中的「项目说明」使用生成的图文阅读页，Markdown 保留为源文件。修改 README 后运行 `npm run build` 更新阅读页。
 
@@ -76,6 +86,6 @@ CHROMIUM_PATH=/path/to/chrome npm run test:library:browser
 
 GitHub 仓库中的 README 提供三个项目的文件入口；HTML 网页由 GitHub Pages 展示。仓库 Settings → Pages 的发布源使用 **GitHub Actions**。推送到 `main` 后，[发布工作流](https://github.com/agischool/ai-toys/blob/main/.github/workflows/pages.yml) 会重新构建、运行测试、检查站内链接，再发布以根目录 `index.html` 为首页的完整站点；也可在 Actions 中手动运行 `Publish website`。互动实验位于 `Python实现/docs/`。
 
-发布包包含 `.site/` 中的样式、复制脚本和 README 阅读页，不包含 Git 元数据和本地缓存。工作流成功后访问 [在线首页](https://agischool.github.io/ai-toys/)；本地构建通过不代表公网部署已经完成。
+工作流成功后访问 [在线首页](https://agischool.github.io/ai-toys/)；本地构建通过不代表公网部署已经完成。
 
 尚未选择开源许可证。公开可见或可下载不等于授予开放许可。

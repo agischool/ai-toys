@@ -27,6 +27,7 @@ for (const rel of sources) {
     const original = path.resolve(path.dirname(source), decodeURIComponent(match[1]));
     return relativeURL(destination, targets.get(original) || original) + match[2];
   }
+  const sections=[];
   md.core.ruler.after('inline', 'local-paths-and-heading-ids', state => {
     const seen = new Map();
     function walk(tokens) {
@@ -47,21 +48,26 @@ for (const rel of sources) {
       const label=state.tokens[i+1].content;
       const slug=label.toLowerCase().replace(/[^\p{L}\p{N}\p{M}_\-\s]/gu,'').replace(/\s/g,'-');
       const count=seen.get(slug)||0;seen.set(slug,count+1);
-      state.tokens[i].attrSet('id',slug+(count?`-${count}`:''));
+      const id = slug + (count ? `-${count}` : '');
+      state.tokens[i].attrSet('id',id);
+      if (state.tokens[i].tag === 'h2') sections.push({id,label});
     }
   });
   md.renderer.rules.table_open=()=>'<div class="readme-table"><table>\n';
   md.renderer.rules.table_close=()=>'</table></div>\n';
   const html=md.render(text);
+  const toc=sections.length > 2
+    ? `<details class="toc"><summary>本页目录</summary><nav aria-label="本页目录">${sections.map(({id,label}) =>
+        `<a href="#${escape(id)}">${escape(label)}</a>`).join('')}</nav></details>` : '';
   const home=relativeURL(destination,path.join(ROOT,'library.html'));
   const sourceURL=relativeURL(destination,source);
   const css=relativeURL(destination,path.join(__dirname,'library.css'));
-  const nav=[['index.html','互动阅读'],['library.html','全站总览'],['少年AI观察室/index.html','五图观察'],['Python实现/index.html','代码实验'],['.site/readmes/README.html','项目说明']].map(([file,label])=>`<a href="${relativeURL(destination,path.join(ROOT,file))}">${escape(label)}</a>`).join('');
+  const nav=[['index.html','互动阅读'],['library.html','全站总览'],['少年AI观察室/index.html','五图观察'],['Python实现/index.html','代码实验'],['.site/readmes/README.html','项目说明']].map(([file,label])=>`<a href="${relativeURL(destination,path.join(ROOT,file))}"${label==='项目说明' ? ' aria-current="location"' : ''}>${escape(label)}</a>`).join('');
   const document=`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 项目说明</title><link rel="stylesheet" href="${css}"></head>
-<body><header><div class="header-inner"><a class="brand" href="${home}">◉ 看得见的 AI</a><nav aria-label="项目导航">${nav}</nav></div></header>
-<main class="readme"><div class="actions"><a class="button secondary" href="${home}">返回全站总览</a><a class="text-link" href="${sourceURL}">查看 Markdown 源文件</a></div><article>${html}</article></main>
-<footer><span>看得见的 AI · 图文说明</span><a class="text-link" href="${sourceURL}">Markdown 源文件</a></footer></body></html>\n`;
+<body><a class="skip" href="#main">跳到正文</a><header><div class="header-inner"><a class="brand" href="${home}">看得见的 AI</a><nav aria-label="项目导航">${nav}</nav></div></header>
+<main class="readme" id="main"><div class="actions"><a class="button secondary" href="${home}">返回全站总览</a><a class="text-link" href="${sourceURL}">查看 Markdown 源文件</a></div><article>${toc}${html}</article></main>
+<footer><a href="#main">回到顶部 ↑</a><a class="text-link" href="${sourceURL}">Markdown 源文件</a></footer></body></html>\n`;
   fs.mkdirSync(path.dirname(destination),{recursive:true});
   fs.writeFileSync(destination,document);
 }

@@ -8,16 +8,13 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = ROOT / 'Python实现'
-SERIAL_UNITS = json.loads((ROOT / '.site/serial_units.json').read_text())
+SERIAL_UNITS = json.loads((ROOT / '.site/serial_units.json').read_text(encoding='utf-8'))
+OBSERVATION_ALTS = json.loads((ROOT / '.site/observation_alts.json').read_text(encoding='utf-8'))
 # (目录名, 显示名, 系列简介, 发布文案字段, 状态)
 SERIES = (
     ('少年AI观察室', '少年 AI 观察室', '用 5 张图，沿着一条计算路线观察 AI。', '正文', '已完结'),
     ('青少年AI科普连载', '青少年 AI 科普连载', '五套可以独立阅读的短系列，每套 4—6 篇。选择一个感兴趣的问题开始。', '摘要', '已完结'),
 )
-# 品牌标：「看得见」的眼睛，手绘 SVG，跟随文字颜色。
-BRAND_MARK = ('<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">'
-              '<circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/>'
-              '<circle cx="10" cy="10" r="3.4" fill="currentColor"/></svg>')
 
 
 def url(page, target):
@@ -27,7 +24,8 @@ def url(page, target):
 def link(page, target, label, css=''):
     if target.name == 'README.md':
         target = ROOT / '.site/readmes' / target.relative_to(ROOT).with_suffix('.html')
-    return f'<a class="{css}" href="{url(page, target)}">{escape(label)}</a>'
+    classes = f' class="{css}"' if css else ''
+    return f'<a{classes} href="{url(page, target)}">{escape(label)}</a>'
 
 
 def read_posts(folder):
@@ -44,52 +42,80 @@ def read_posts(folder):
             raise ValueError(f'Expected one wide cover: {directory}')
         posts.append({'directory': directory, 'number': directory.name[:2],
                       'title': fields['标题'], 'fields': fields, 'cover': covers[0]})
-    if folder.name == '少年AI观察室' and len(posts) != 16:
-        raise ValueError(f'Expected 16 observation posts: {folder}, got {len(posts)}')
+    if folder.name == '少年AI观察室':
+        if len(posts) != 16 or {p['number'] for p in posts} != set(OBSERVATION_ALTS):
+            raise ValueError(f'Expected 16 observation posts with matching alternative text: {folder}')
     numbers = [int(post['number']) for post in posts]
     if not numbers or numbers != list(range(1, len(posts) + 1)):
         raise ValueError(f'Post numbers must be contiguous from 01: {folder}')
     return posts
 
 
-def write_page(page, title, meta, intro, body, kind='page', readme_button=False, reading_link='', hero_html='', reading_label='开始阅读'):
+def write_page(page, title, meta, intro, body, kind='page', hero_html=''):
     css = url(page, ROOT / '.site/library.css')
     js = url(page, ROOT / '.site/library.js')
-    nav = link(page, ROOT / "index.html", "互动阅读")
-    nav += link(page, ROOT / 'library.html', '全站总览')
-    nav += link(page, ROOT / '少年AI观察室/index.html', '五图观察')
-    nav += link(page, PYTHON / 'index.html', '代码实验')
-    nav += link(page, ROOT / 'README.md', '项目说明')
+    destinations = [
+        (ROOT / 'index.html', '互动阅读'), (ROOT / 'library.html', '全站总览'),
+        (ROOT / '少年AI观察室/index.html', '五图观察'), (PYTHON / 'index.html', '代码实验'),
+        (ROOT / '.site/readmes/README.html', '项目说明'),
+    ]
+    nav = ''
+    for target, label in destinations:
+        if target == page:
+            current = ' aria-current="page"'
+        elif (target.parent != ROOT and target.parent in page.parents) or (label == '互动阅读' and ROOT / '青少年AI科普连载' in page.parents):
+            current = ' aria-current="location"'
+        else:
+            current = ''
+        nav += f'<a href="{url(page, target)}"{current}>{label}</a>'
     readme = page.parent / 'README.md'
     footer = link(page, readme, '阅读项目说明', 'text-link') if readme.exists() else link(page, page.parent / '发布文案.md', '查看 Markdown 原稿', 'text-link')
     meta_html = f'<p class="hero-meta">{meta}</p>' if meta else ''
-    buttons = ''
-    if reading_link:
-        buttons += link(page, reading_link, reading_label, 'button')
-    if readme_button and readme.exists():
-        buttons += link(page, readme, '项目介绍与使用说明', 'button secondary')
-    actions = f'<div class="actions">{buttons}</div>' if buttons else ''
-    hero = hero_html or f'<section class="hero"><h1>{escape(title)}</h1>{meta_html}<p class="intro">{escape(intro)}</p></section>'
-    brand = f'<a class="brand" href="{url(page, ROOT / "library.html")}">{BRAND_MARK}看得见的 AI</a>'
+    lead = f'<p class="intro">{escape(intro)}</p>' if intro else ''
+    hero = hero_html or f'<section class="hero">{meta_html}<h1>{escape(title)}</h1>{lead}</section>'
+    brand = f'<a class="brand" href="{url(page, ROOT / "library.html")}">看得见的 AI</a>'
     page.write_text(f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f5ef">
-<title>{escape(title)} · 看得见的 AI</title><meta name="description" content="{escape(intro, quote=True)}">
+<meta name="theme-color" content="#fffdf6">
+<title>{escape(title)} · 看得见的 AI</title><meta name="description" content="{escape(intro or title, quote=True)}">
 <link rel="stylesheet" href="{css}"><script src="{js}" defer></script></head>
-<body data-page="{kind}"><header><div class="header-inner">{brand}<nav aria-label="主导航">{nav}</nav></div></header>
-<main>{hero}
-{actions}{body}</main><footer><span>看得见的 AI</span>{footer}</footer></body></html>
+<body data-page="{kind}"><a class="skip" href="#main">跳到正文</a>
+<header><div class="header-inner">{brand}<nav aria-label="主导航">{nav}</nav></div></header>
+<main id="main">{hero}
+{body}</main><footer><a href="#main">回到顶部 ↑</a>{footer}</footer></body></html>
 ''', encoding='utf-8')
 
 
 def copy_panel(label, value, index):
-    rows = min(19, max(4, len(value.splitlines()) + 2))
-    return f'''<section class="copy-panel"><div class="copy-head"><h2><label for="copy-{index}">{escape(label)}</label></h2><button type="button" class="button" data-copy="copy-{index}" data-status="status-{index}">复制{escape(label)}</button></div><textarea id="copy-{index}" readonly rows="{rows}" spellcheck="false">{escape(value)}</textarea><p class="hint" id="status-{index}" role="status" aria-live="polite">复制后粘贴到公众号{ '描述' if label == '正文' else label }栏。</p></section>'''
+    rows = min(16, max(2, len(value.splitlines()) + 1)) if label != '摘要' else 4
+    return f'''<section class="copy-panel">
+<div class="copy-head"><h3><label for="copy-{index}">{escape(label)}</label></h3>
+<button type="button" class="button" data-copy="copy-{index}" data-status="status-{index}" hidden>复制{escape(label)}</button></div>
+<textarea id="copy-{index}" readonly rows="{rows}" spellcheck="false">{escape(value)}</textarea>
+<p class="hint" id="status-{index}" role="status">复制后粘贴到公众号{'描述' if label == '正文' else label}栏。</p></section>'''
 
 
-def figure(page, path, title):
+def figure(page, path, title, alt):
+    # Reserve the original image's aspect ratio even when it is still off-screen.
+    with path.open('rb') as file:
+        header = file.read(24)
+    if header[:8] != b'\x89PNG\r\n\x1a\n' or header[12:16] != b'IHDR':
+        raise ValueError(f'Expected a PNG: {path}')
+    width = int.from_bytes(header[16:20], 'big')
+    height = int.from_bytes(header[20:24], 'big')
     href = url(page, path)
-    return f'''<figure class="figure"><a href="{href}"><img src="{href}" alt="{escape(title)}" loading="lazy"></a><figcaption><span>{escape(title)}</span><a class="text-link" href="{href}" download="{escape(path.name)}">保存图片</a></figcaption></figure>'''
+    return f'''<figure class="figure">
+<a href="{href}"><img src="{href}" width="{width}" height="{height}" alt="{escape(alt)}" loading="lazy" decoding="async"></a>
+<figcaption><span>{escape(title)}</span><a class="text-link" href="{href}" download="{escape(path.name)}" aria-label="保存图片，{escape(title)}">保存图片</a></figcaption></figure>'''
+
+
+VIEWER = '''<dialog class="viewer" aria-labelledby="viewer-title">
+<form method="dialog"><strong id="viewer-title" aria-live="polite"></strong>
+<button class="button secondary" autofocus>关闭</button></form>
+<div class="viewer-image"></div>
+<div class="viewer-actions"><button type="button" class="button secondary" data-step="-1">上一张</button>
+<a class="text-link" target="_blank" rel="noopener">打开原图</a>
+<button type="button" class="button secondary" data-step="1">下一张</button></div></dialog>'''
 
 
 def reading_target(post):
@@ -97,27 +123,183 @@ def reading_target(post):
     return stage if stage.is_file() else post['directory'] / '公众号_排版.html'
 
 
+def search_data(post, unit=''):
+    fields = post['fields']
+    terms = f'{unit} {post["title"]}'.strip()
+    detail = fields.get('摘要') or fields['正文'].partition('说明：')[0]
+    detail += ' ' + post['directory'].name[3:]
+    return (f'data-number="{post["number"]}" data-entry="{escape(terms)}" '
+            f'data-summary="{escape(" ".join(detail.split()))}"')
+
+
+def search_toolbar(count, noun, placeholder):
+    return f'''<div class="toolbar" role="search" hidden>
+<label class="search"><span class="visually-hidden">查找{'文章' if noun == '篇' else '期数'}</span>
+<input type="search" data-search data-count-unit="{noun}" placeholder="{placeholder}" autocomplete="off"></label>
+<span id="result-count" role="status">{count} / {count} {noun}</span></div>'''
+
+
+EMPTY = '''<p class="empty" id="empty-state" hidden>没有匹配的内容。试试更短的关键词，或<button class="text-link" type="button" data-clear>清空搜索</button>。</p>'''
+
+
 def reading_rows(page, posts, unit_name):
     rows = []
     for post in posts:
-        keywords = escape(f"{unit_name} {post['number']} {post['title']}", quote=True)
         title = escape(post['title'])
-        material = link(page, post['directory'] / 'index.html', '排版与素材', 'reading-material')
-        rows.append(f'''<li data-entry="{keywords}"><div class="reading-row"><a class="reading-title" href="{url(page, reading_target(post))}"><span>{title}</span><span class="reading-go" aria-hidden="true">互动阅读</span></a>{material}</div></li>''')
-    return '<ol class="reading-list" role="list">' + ''.join(rows) + '</ol>'
+        number = post['number']
+        target = url(page, reading_target(post))
+        material = url(page, post['directory'] / 'index.html')
+        rows.append(f'''<li {search_data(post, unit_name)}>
+<a class="reading-title" href="{target}"><span class="index">{number}</span>{title}</a>
+<a href="{material}" class="reading-material" aria-label="排版与素材，第 {number} 篇">排版与素材</a></li>''')
+    return '<ol class="reading-list" role="list">' + '\n'.join(rows) + '</ol>'
 
 
 def reading_library(page, folder, posts):
     nav = '<nav class="unit-nav" aria-label="按主题选读">' + ''.join(f'<a href="#{unit["id"]}">{escape(unit["name"])}</a>' for unit in SERIAL_UNITS) + '</nav>'
-    toolbar = f'''<div class="toolbar"><div class="search"><label for="reading-search">查找文章</label><input id="reading-search" type="search" data-search data-count-unit="篇" placeholder="搜索标题、主题或总索引" autocomplete="off"></div><span id="result-count" role="status" aria-live="polite">{len(posts)} / {len(posts)} 篇</span></div>'''
+    toolbar = search_toolbar(len(posts), '篇', '搜索标题、主题或篇号')
     sections = []
     for unit in SERIAL_UNITS:
         group = posts[unit['from'] - 1:unit['to']]
         series = folder / (unit['id'] + '.html')
-        cover = f'<a class="reading-cover" href="{url(page, reading_target(group[0]))}" aria-label="{escape(unit["name"], quote=True)}，从第一篇开始"><img src="{url(page, group[0]["cover"])}" alt="" loading="lazy" width="940" height="400"></a>'
+        cover = f'<a class="reading-cover" href="{url(page, reading_target(group[0]))}" aria-label="{escape(unit["name"])}，从第一篇开始"><img src="{url(page, group[0]["cover"])}" alt="" loading="lazy" width="1080" height="460"></a>'
         heading = link(page, series, unit['name'])
-        sections.append(f'''<section class="reading-unit" id="{unit['id']}" data-unit aria-labelledby="heading-{unit['id']}"><div class="reading-unit-intro">{cover}<h3 id="heading-{unit['id']}">{heading}</h3><p>{escape(unit['description'])}</p><a class="text-link" href="{url(page, series)}">本套 {len(group)} 篇</a></div>{reading_rows(page, group, unit['name'])}</section>''')
-    return f'''<section class="reading-library" id="interactive" aria-labelledby="library-heading"><div class="reading-library-head"><h2 id="library-heading">24 篇互动阅读</h2><p>按兴趣选一篇，点标题直接进入。五套短系列均可独立阅读。</p></div>{nav}{toolbar}{''.join(sections)}<p class="empty" id="empty-state" hidden>没有找到匹配文章，请换个关键词。</p></section>'''
+        sections.append(f'''<section class="reading-unit" id="{unit['id']}" data-unit aria-labelledby="heading-{unit['id']}">
+<div class="reading-unit-intro">{cover}<h3 id="heading-{unit['id']}">{heading}</h3>
+<p>{escape(unit['description'])}</p><a class="text-link" href="{url(page, series)}">查看本套 {len(group)} 篇</a></div>
+{reading_rows(page, group, unit['name'])}</section>''')
+    return f'''<section class="reading-library" id="interactive" aria-labelledby="library-heading">
+<div class="reading-library-head"><h2 id="library-heading">24 篇互动阅读</h2>{toolbar}</div>
+{nav}{''.join(sections)}{EMPTY}</section>'''
+
+
+def overview(page, first_read):
+    # The mascot points to a cat built from the same squares as the pixel lesson.
+    mosaic = [
+        '  k       k  ',
+        '  kk     kk  ',
+        '  kckkkkkck  ',
+        '  kyycycyyk  ',
+        ' kyyyyyyyyyk ',
+        ' kywkyyykwyk ',
+        ' kykkyyykkyk ',
+        ' kcyywkwyyck ',
+        '  kwwkwkwwk  ',
+        '   kwwwwwk   ',
+        '    kkkkk    ',
+    ]
+    colors = {'y': '#ffcf62', 'c': '#ee7966', 'k': '#203845', 'w': '#fffdf6'}
+    pixels = ''.join(f'<rect x="{x * 14}" y="{y * 14}" width="13" height="13" rx="1.5" fill="{colors[color]}"/>'
+                     for y, row in enumerate(mosaic) for x, color in enumerate(row) if color in colors)
+    return f'''<section class="site-overview">
+<div><h1>看得见的 AI</h1><p>从照片到“猫”字，电脑算了什么？<br>跟着图解走一遍，再动手调参数。</p>
+<div class="actions">{link(page, first_read, '开始互动阅读', 'button')}<a class="text-link" href="#interactive">选读全部 24 篇</a></div></div>
+<svg class="site-art" aria-hidden="true" viewBox="0 0 510 260">
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="13" height="13" rx="1.5" fill="#def3ee"/></pattern></defs>
+<g transform="translate(50 24) rotate(-5 98 98)">
+<rect width="196" height="196" rx="10" fill="url(#grid)"/>
+<path d="M0 20V0H20 M176 0H196V20 M196 176V196H176 M20 196H0V176" fill="none" stroke="#137a7f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(7 21)">{pixels}</g>
+</g>
+<path d="M245 40l8 -13m6 24l16 -6M24 172l-14 8m22 6l-4 11" stroke="#ee6a58" stroke-width="5" stroke-linecap="round"/>
+<image href="{url(page, ROOT / '.site/assets/serial-robot-480.png')}" x="248" y="2" width="264" height="242"/>
+</svg></section>'''
+
+
+def project_entries(page):
+    entries = [
+        ('#interactive', '互动阅读', '24 篇', '从认猫到语言模型，边读边练。',
+         '<path fill="#def3ee" d="M4 10q10-4 20 2 10-6 20-2v28q-10-4-20 2-10-6-20-2z"/><path d="M24 12v27M10 18h8m-8 7h8"/><path fill="#ffcf62" d="M31 18v12l8-6z"/>'),
+        (url(page, ROOT / '少年AI观察室/index.html'), '五图观察', '16 期', '每期五张图，追踪计算过程。',
+         '<rect x="5" y="8" width="30" height="31" rx="3" transform="rotate(-10 20 24)" fill="#ffe7df"/><rect x="12" y="10" width="31" height="31" rx="3" fill="#fff"/><circle cx="34" cy="18" r="3" fill="#ffcf62"/><path fill="#ee7966" d="M12 33l10-12 8 10 4-4 9 9v2q0 3-3 3H15q-3 0-3-3z"/>'),
+        (url(page, PYTHON / 'index.html'), '代码实验', '10 个机制', '在线做实验，下载 Python 实现。',
+         '<rect x="3" y="7" width="42" height="34" rx="4" fill="#fff1d2"/><path d="M3 15h42M9 11h1m5 0h1M17 23l-6 5 6 5m14-10 6 5-6 5M26 21l-4 14"/>'),
+    ]
+    body = '<section class="site-entries" aria-label="全站内容">'
+    for href, title, meta, description, icon in entries:
+        body += f'''<a class="site-entry" href="{href}">
+<svg viewBox="0 0 48 48" width="48" height="48" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">{icon}</svg>
+<div><h2>{title}<small>{meta}</small></h2><p>{description}</p></div></a>'''
+    return body + '</section>'
+
+
+def episode(page, folder, name, field, posts, i):
+    post = posts[i]
+    directory = page.parent
+    title = post['title']
+    serial = field == '摘要'
+    if serial:
+        unit = next(unit for unit in SERIAL_UNITS if unit['from'] <= i + 1 <= unit['to'])
+        series_page = folder / (unit['id'] + '.html')
+        local_number = i + 2 - unit['from']
+        meta = link(page, series_page, unit['name']) + f'<span>第 {local_number} 篇 / 共 {unit["to"] - unit["from"] + 1} 篇 · 总索引 {post["number"]}</span>'
+        intro = ''
+        actions = link(page, reading_target(post), '打开互动版', 'button')
+        actions += link(page, directory / '公众号_排版.html', '排版正文', 'button secondary')
+        actions += link(page, directory / '正文.md', 'Markdown 原文', 'text-link')
+        source = (directory / '正文.md').read_text(encoding='utf-8')
+        pictures = [(directory / unquote(src), alt) for alt, src in re.findall(r'^!\[([^\]]*)\]\(([^)]+)\)', source, re.M)]
+    else:
+        series_page = folder / 'index.html'
+        meta = link(page, series_page, name) + f'<span>第 {post["number"]} 期</span>'
+        intro = post['fields'][field].partition('\n\n')[2].partition('\n\n')[0]
+        alts = OBSERVATION_ALTS[post['number']]
+        images = sorted((directory / '发布图片').glob('*.png'))
+        if [p.name for p in images] != [f'{n:02d}.png' for n in range(1, 6)] or len(alts) != 5 or not all(alts):
+            raise ValueError(f'Expected 01–05.png and five corresponding descriptions: {directory}')
+        pictures = list(zip(images, alts))
+        actions = '<a class="button" href="#pictures">看五张图</a><a class="text-link" href="#copy">发布文案</a>'
+    actions += '<a class="text-link" href="#covers">取用封面</a>'
+    body = f'<div class="actions">{actions}</div>'
+    copy = '<div class="section-head" id="copy"><h2>发布文案</h2></div><div class="copy-grid">'
+    copy += copy_panel('标题', title, 0) + copy_panel(field, post['fields'][field], 1) + '</div>'
+    gallery = f'<div class="section-head" id="pictures"><h2>正文配图</h2><span class="meta">共 {len(pictures)} 张，点击图片逐张查看</span></div><div class="gallery">'
+    gallery += ''.join(figure(page, path, f'正文图 {n:02d}', alt) for n, (path, alt) in enumerate(pictures, 1)) + '</div>'
+    body += copy + gallery if serial else gallery + copy
+    square = list(directory.glob('*1x1.png'))
+    if len(square) != 1:
+        raise ValueError(f'Expected one square cover: {directory}')
+    body += '<div class="section-head" id="covers"><h2>封面</h2></div><div class="covers">'
+    body += figure(page, post['cover'], '横版主封面', title + ' 横版主封面') + figure(page, square[0], '方形分享封面', title + ' 方形分享封面') + '</div>'
+    body += VIEWER
+    body += '<aside class="note"><p>发布前核对本期文案和配图，按实际制作方式填写平台 AI 标识，并发送手机预览。</p></aside><nav class="pager" aria-label="期数导航">'
+    if i and (not serial or i + 1 > unit['from']):
+        body += link(page, posts[i - 1]['directory'] / 'index.html', '← ' + posts[i - 1]['title'])
+    if i < len(posts) - 1 and (not serial or i + 1 < unit['to']):
+        body += link(page, posts[i + 1]['directory'] / 'index.html', posts[i + 1]['title'] + ' →')
+    else:
+        body += link(page, series_page, '返回系列目录 →')
+    write_page(page, title, meta, intro, body + '</nav>', kind='episode')
+
+
+def series_catalog(folder, name, description, field, posts):
+    page = folder / 'index.html'
+    if field == '摘要':
+        for unit in SERIAL_UNITS:
+            series_page = folder / (unit['id'] + '.html')
+            group = posts[unit['from'] - 1:unit['to']]
+            body = '<div class="actions">' + link(series_page, reading_target(group[0]), '开始互动阅读', 'button') + '</div>'
+            body += reading_rows(series_page, group, unit['name'])
+            meta = link(series_page, page, name) + f'<span>本套共 {len(group)} 篇</span>'
+            write_page(series_page, unit['name'], meta, unit['description'], body, kind='reading')
+            yield series_page
+        body = '<div class="actions">' + link(page, reading_target(posts[0]), '开始互动阅读', 'button') + '</div>'
+        body += reading_library(page, folder, posts)
+        write_page(page, name, '', description, body, kind='reading')
+    else:
+        cards = []
+        for post in posts:
+            cards.append(f'''<article class="card" {search_data(post)}>
+<a href="{url(page, post['directory'] / 'index.html')}">
+<img src="{url(page, post['cover'])}" alt="" width="2100" height="900" loading="lazy" decoding="async">
+<h2><span class="index">{post['number']}</span>{escape(post['title'])}</h2></a></article>''')
+        body = search_toolbar(len(posts), '期', '搜索标题或期号') + '<div class="grid">' + ''.join(cards) + '</div>' + EMPTY
+        write_page(page, name, '', description, body, kind='catalog')
+    yield page
+    for i, post in enumerate(posts):
+        page = post['directory'] / 'index.html'
+        episode(page, folder, name, field, posts, i)
+        yield page
 
 
 def build():
@@ -126,17 +308,8 @@ def build():
     page = ROOT / 'library.html'
     serial_folder, serial_posts = next((folder, posts) for folder, _, _, field, _, posts in catalog if field == '摘要')
     first_read = reading_target(serial_posts[0])
-    hero = f'''<section class="site-overview"><h1>看得见的 AI</h1><p>从互动分镜、五图观察和代码实验三个方向，理解 AI 怎样计算、判断和完成任务。</p><div class="actions">{link(page, first_read, '开始互动阅读', 'button')}<a class="text-link" href="#interactive">选读全部 24 篇</a></div></section>'''
-    observation = next(posts for folder, _, _, field, _, posts in catalog if field == '正文')
-    entries = [
-        ('#interactive', serial_posts[0]['cover'], '互动阅读', '24 篇 · 五套短系列', '翻动画面、试做小题，从认猫到语言模型，再到校园 AI 助手。', '按主题选篇'),
-        (url(page, ROOT / '少年AI观察室/index.html'), observation[0]['cover'], '五图观察', '16 期 · 每期五张图', '按图追踪输入、计算与输出，也可取用配图和公众号文案。', '打开五图观察室'),
-        (url(page, PYTHON / 'index.html'), PYTHON / 'source/series_python/outputs/t01/fit_loss_residual.png', '代码实验', '10 个机制 · NumPy 与浏览器实验', '阅读实现、修改参数、检查计算，或下载 Python 代码在本地运行。', '打开代码与实验'),
-    ]
-    body = '<section class="site-entries" aria-labelledby="site-entries-heading"><h2 id="site-entries-heading">全站内容</h2>'
-    for href, image, title, meta, description, action in entries:
-        body += f'''<a class="site-entry" href="{href}"><img src="{url(page, image)}" alt="" width="470" height="200"><div><h3>{title}</h3><p class="site-entry-meta">{meta}</p><p>{description}</p><span>{action}</span></div></a>'''
-    body += '</section>' + reading_library(page, serial_folder, serial_posts)
+    hero = overview(page, first_read)
+    body = project_entries(page) + reading_library(page, serial_folder, serial_posts)
     write_page(page, '全站总览', '', '互动阅读、五图观察与代码实验的完整入口。选读 24 篇互动科普，浏览 16 期五图内容，或运行 10 个机制实验。', body, kind='home', hero_html=hero)
     generated = [page]
     home = ROOT / 'index.html'
@@ -150,75 +323,15 @@ def build():
     generated.append(home)
     page = PYTHON / 'index.html'
     body = '<div class="actions">' + link(page, PYTHON / 'docs/chapters.html', '打开互动实验', 'button') + link(page, PYTHON / 'source/series_python/README.md', '阅读完整实现说明', 'button secondary') + link(page, PYTHON / 'docs/ai-toys-python.zip', '下载 Python 实现', 'button secondary') + '</div>'
-    body += '<div class="section-head"><h2>十个机制，十个实验</h2><span class="meta">T1—T10</span></div><div class="grid">'
+    body += '<div class="section-head"><h2>十个机制，十个实验</h2></div><div class="lab-links">'
     for n, title in enumerate(['线性回归', '逻辑回归', '多层网络', '卷积神经网络', '残差连接', '循环神经网络', '注意力', '微型 Transformer', '外部记忆', '最小描述长度'], 1):
         filename = 'index.html' if n == 1 else f't{n}.html'
-        body += f'''<article class="card"><a href="{url(page, PYTHON / 'docs' / filename)}"><div class="card-body"><p class="meta">T{n:02d}</p><h2>{title}</h2><span class="go">打开实验 →</span></div></a></article>'''
-    body += '</div><aside class="note"><h2>代码与浏览器实验</h2><p>完整 Python 实现包含训练、测试与历史实测输出。浏览器提供各章说明范围内的机制演示；缩小模型、固定参数和算子演示不能等同于完整训练结果。</p><p>互动实验需要通过 HTTP 打开。项目 README 提供本地运行方法。</p></aside>'
-    write_page(page, 'Python 实现', '独立项目', '手写 NumPy 实现，配套中文说明、测试、实测输出与浏览器互动实验。', body, kind='project')
+        body += f'''<a href="{url(page, PYTHON / 'docs' / filename)}"><span class="index">T{n}</span>{title}<span class="lab-open">打开实验</span></a>'''
+    body += '</div><aside class="note"><h2>代码与浏览器实验</h2><p>完整 Python 实现包含训练、测试与历史实测输出。浏览器实验使用简化模型、固定参数或单个算子，具体范围见各章说明。</p><p>互动实验需要通过 HTTP 打开。项目 README 提供本地运行方法。</p></aside>'
+    write_page(page, 'Python 实现', '', '手写 NumPy 实现，配套中文说明、测试、实测输出与浏览器互动实验。', body, kind='project')
     generated.append(page)
-    for folder, name, description, field, status, posts in catalog:
-        page = folder / 'index.html'
-        cards = []
-        if field != '摘要':
-            for post in posts:
-                entry = escape(post['number'] + ' ' + post['title'], quote=True)
-                cards.append(f'''<article class="card slim" data-entry="{entry}"><a href="{url(page, post['directory'] / 'index.html')}"><img src="{url(page, post['cover'])}" alt="第 {post['number']} 期封面：{escape(post['title'], quote=True)}" loading="lazy"><div class="card-body"><h2 class="visually-hidden">{escape(post['title'])}</h2><p class="meta">第 {post['number']} 期</p><span class="go" aria-hidden="true">→</span></div></a></article>''')
-        serial = field == '摘要'
-        count = len(SERIAL_UNITS) if serial else len(posts)
-        noun = '套' if serial else '期'
-        search_label = '查找短系列' if serial else '查找一期'
-        toolbar = f'<div class="toolbar"><div class="search"><label for="search">{search_label}</label><input type="search" id="search" data-search data-count-unit="{noun}" placeholder="输入标题关键词或期号" autocomplete="off"></div><span class="meta" id="result-count" role="status">{count} / {count} {noun}</span></div>'
-        if field == '摘要':
-            for unit in SERIAL_UNITS:
-                series_page = folder / (unit['id'] + '.html')
-                series_posts = posts[unit['from'] - 1:unit['to']]
-                count = len(series_posts)
-                series_body = reading_rows(series_page, series_posts, unit['name'])
-                write_page(series_page, unit['name'], f'独立系列 · 共 {count} 篇', unit['description'], series_body,
-                           reading_link=reading_target(series_posts[0]), reading_label='开始互动阅读', kind='reading')
-                generated.append(series_page)
-            body = reading_library(page, folder, posts)
-        else:
-            body = toolbar + '<div class="grid">' + ''.join(cards) + '</div>'
-        if not serial:
-            body += '<p class="empty" id="empty-state" hidden>没有找到匹配内容，请换个关键词。</p>'
-        write_page(page, name, f'{len(posts)} 篇互动版 · 五套短系列 · 已完结' if serial else f'共 {len(posts)} 期', description, body, kind='reading' if serial else 'catalog', reading_link=reading_target(posts[0]) if serial else '', reading_label='开始互动阅读')
-        generated.append(page)
-        for i, post in enumerate(posts):
-            directory = post['directory']
-            page = directory / 'index.html'
-            body = ''
-            if field == '摘要':
-                unit = next(unit for unit in SERIAL_UNITS if unit['from'] <= int(post['number']) <= unit['to'])
-                series_page = folder / (unit['id'] + '.html')
-                local_number = i + 2 - unit['from']
-                body += '<p class="unit-description">' + link(page, series_page, '本系列目录 · ' + unit['name']) + '</p>'
-                body += '<div class="actions">' + link(page, reading_target(post), '打开互动版', 'button') + link(page, directory / '公众号_排版.html', '排版正文', 'button secondary') + link(page, directory / '正文.md', 'Markdown 原文', 'text-link') + '</div><p class="hint">阅读可直接打开互动版；需要发布时，再取用下面的文案、配图与封面。</p>'
-            body += '<div class="section-head"><h2>发布文案</h2><span class="meta">点击按钮复制纯文本</span></div><div class="copy-grid">'
-            body += copy_panel('标题', post['title'], 0) + copy_panel(field, post['fields'][field], 1) + '</div>'
-            if field == '正文':
-                pictures = sorted((directory / '发布图片').glob('*.png'))
-            else:
-                source = (directory / '正文.md').read_text(encoding='utf-8')
-                pictures = [directory / unquote(src) for src in re.findall(r'^!\[[^\]]*\]\(([^)]+)\)', source, re.M)]
-            body += f'<div class="section-head"><h2>正文配图</h2><span class="meta">{len(pictures)} 张，点击图片查看原图</span></div><div class="gallery">'
-            body += ''.join(figure(page, p, f'正文图 {n:02d}') for n, p in enumerate(pictures, 1)) + '</div>'
-            square = sorted(directory.glob('*1x1.png'))
-            if len(square) != 1:
-                raise ValueError(f'Expected one square cover: {directory}')
-            body += '<div class="section-head"><h2>封面</h2><span class="meta">横版主封面 / 方形分享封面</span></div><div class="covers">'
-            body += figure(page, post['cover'], '横版主封面') + figure(page, square[0], '方形分享封面') + '</div>'
-            body += '<aside class="note"><p>发布前核对本期文案和配图，按实际制作方式填写平台 AI 标识，并发送手机预览。</p></aside><nav class="pager" aria-label="期数导航">'
-            body += link(page, posts[i - 1]['directory'] / 'index.html', '← 上一期：' + posts[i - 1]['title']) if i and (field != '摘要' or i + 1 > unit['from']) else '<span></span>'
-            body += link(page, posts[i + 1]['directory'] / 'index.html', '下一期：' + posts[i + 1]['title'] + ' →') if i < len(posts) - 1 and (field != '摘要' or i + 1 < unit['to']) else link(page, series_page if field == '摘要' else folder / 'index.html', '返回系列目录 →')
-            body += '</nav>'
-            intro = '复制标题与描述，按顺序发布 5 张正文图。' if field == '正文' else '直接打开互动版阅读，或取用排版正文、文案与配图。'
-            episode_meta = link(page, folder / 'index.html', name) + f'<span>第 {post["number"]} 期</span>'
-            if field == '摘要':
-                episode_meta = link(page, series_page, unit['name']) + f'<span>第 {local_number} 篇 / 共 {unit["to"] - unit["from"] + 1} 篇 · 总索引 {post["number"]}</span>'
-            write_page(page, post['title'], episode_meta, intro, body, kind='episode')
-            generated.append(page)
+    for folder, name, description, field, _, posts in catalog:
+        generated.extend(series_catalog(folder, name, description, field, posts))
     return generated
 
 

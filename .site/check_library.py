@@ -13,11 +13,19 @@ class Links(HTMLParser):
         super().__init__()
         self.page = page
         self.links = {}
+        self.images = {}
+        self.downloads = []
+        self.numbers = []
         self.redirect = None
         self.feed(page.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if 'data-number' in attrs:
+            self.numbers.append(attrs['data-number'])
+        if tag == 'img' and attrs.get('src'):
+            src = self.page.parent / unquote(urlsplit(attrs['src']).path)
+            self.images[src] = attrs.get('alt')
         if tag == 'meta' and attrs.get('http-equiv', '').lower() == 'refresh':
             self.redirect = attrs.get('content', '').partition('url=')[2]
         if tag != 'a' or 'href' not in attrs:
@@ -26,15 +34,32 @@ class Links(HTMLParser):
         if value.scheme or value.netloc:
             return
         target = (self.page.parent / unquote(value.path)).resolve() if value.path else self.page.resolve()
+        if 'download' in attrs:
+            self.downloads.append(target)
         for cls in attrs.get('class', '').split():
             self.links.setdefault(cls, []).append(target)
 
 
 def check(page, stages):
-    links = Links(page).links
+    parsed = Links(page)
+    assert parsed.numbers == [p.parent.name[:2] for p in stages], f'篇号与实际目录不符：{page}'
+    links = parsed.links
     assert links.get('reading-title') == stages, f'互动标题未按顺序直达：{page}'
     assert links.get('reading-material') == [p.with_name('index.html') for p in stages], f'素材入口缺失：{page}'
     assert all(p.is_file() for p in stages), f'互动页面缺失：{page}'
+
+
+def check_observations():
+    folder = ROOT / '少年AI观察室'
+    alts = json.loads((ROOT / '.site/observation_alts.json').read_text(encoding='utf-8'))
+    numbers = [f'{i:02d}' for i in range(1, 17)]
+    assert Links(folder / 'index.html').numbers == numbers, '五图观察目录期号应为 01—16'
+    for number in numbers:
+        directory, = folder.glob(number + '_*')
+        page = Links(directory / 'index.html')
+        pictures = [directory / '发布图片' / f'{i:02d}.png' for i in range(1, 6)]
+        assert page.downloads[:5] == pictures and len(page.downloads) == 7, f'配图下载顺序或数量有误：{directory}'
+        assert [page.images[p] for p in pictures] == alts[number], f'配图替代文字未同步：{directory}'
 
 
 def main():
@@ -60,7 +85,8 @@ def main():
         assert Links(stage).links.get('reader-site') == [home, home], f'分镜与全文均应能直达全站总览：{stage}'
     for page in [ROOT / '少年AI观察室/index.html', ROOT / 'Python实现/index.html', ROOT / '.site/readmes/README.html']:
         assert Links(page).links.get('brand') == [home], f'品牌入口应返回全站总览：{page}'
-    print('阅读入口检查通过：默认互动阅读，全站总览展示三个项目，24 篇分镜与全文均可返回总览')
+    check_observations()
+    print('阅读入口检查通过：默认互动阅读，全站总览展示三个项目，24 篇分镜与全文均可返回总览，16 期五图顺序与替代文字完整')
 
 
 if __name__ == '__main__':
