@@ -86,6 +86,8 @@ npm run test:browser
 
 GitHub 仓库中的 README 提供三个项目的文件入口；HTML 网页由 GitHub Pages 展示。仓库 Settings → Pages 的发布源使用 **GitHub Actions**。推送到 `main` 后，[发布工作流](https://github.com/agischool/ai-toys/blob/main/.github/workflows/pages.yml) 会重新构建、运行测试、检查站内链接，再发布以根目录 `index.html` 为首页的完整站点；也可在 Actions 中手动运行 `Publish website`。互动实验位于 `Python实现/docs/`。
 
+发布包只收录三个项目内已纳入 Git 的公开文件及指定的生成物、运行资源。新增的配图和代码等源文件需先纳入 Git。可用 `python3 .site/package_pages.py /tmp/ai-toys-preview` 在本地验证发布包，目标请使用仓库外尚不存在的目录。该命令只在本地打包。
+
 工作流成功后访问 [在线首页](https://agischool.github.io/ai-toys/)；本地构建通过不代表公网部署已经完成。
 
 尚未选择开源许可证。公开可见或可下载不等于授予开放许可。

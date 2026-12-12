@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "python3 .site/build.py",
-    "test": "npm --prefix Python实现 test && python3 .site/check_articles.py && python3 .site/check_library.py && node .site/tests/stage-unit.cjs && python3 .site/check_stage.py && python3 -m unittest discover -s Python实现/source/campus_agent_lab -v",
+    "test": "npm --prefix Python实现 test && python3 -m unittest discover -s .site/tests -v && python3 .site/check_articles.py && python3 .site/check_library.py && node .site/tests/stage-unit.cjs && python3 .site/check_stage.py && python3 -m unittest discover -s Python实现/source/campus_agent_lab -v",
     "test:stage:browser": "node .site/tests/stage-browser.cjs",
     "test:stage:all": "node .site/tests/stage-browser.cjs --all --only=layout,contrast",
     "test:stage:shots": "node .site/tests/stage-shots.cjs",
