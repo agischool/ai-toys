@@ -49,8 +49,8 @@
 <td>T1 独立样章、数值夹具和测试</td>
 </tr>
 <tr>
-<td><a href="../../../Python%E5%AE%9E%E7%8E%B0/source/web">source/web/</a></td>
-<td>浏览器页面、交互控制器与数值引擎</td>
+<td><code>source/web/</code></td>
+<td>浏览器页面、交互控制器与数值引擎的源码。<a href="../../../Python%E5%AE%9E%E7%8E%B0/docs/chapters.html">运行构建后的实验</a></td>
 </tr>
 <tr>
 <td><a href="../../../Python%E5%AE%9E%E7%8E%B0/docs/chapters.html">docs/</a></td>
@@ -88,7 +88,7 @@ npm test
 npm run serve
 </code></pre>
 <p>打开 <a href="http://127.0.0.1:4173/chapters.html">http://127.0.0.1:4173/chapters.html</a>。互动实验使用 ES modules，需通过 HTTP 打开。也可从仓库根目录运行 <code>npm run serve</code>，在三个项目的首页进入实验。</p>
-<p>修改 <code>source/web/</code> 后重新构建，提交源码和 <code>docs/</code> 产物。本项目的 <code>npm run build</code> 生成实验站、下载包和项目校验清单；仓库根目录的构建还会更新三个项目的入口页与总校验清单。</p>
+<p>修改 <code>source/web/</code> 后重新构建，提交源码和 <code>docs/</code> 产物。构建使用 Git 已跟踪的源码、测试与脚本，新增文件需先用 <code>git add</code> 纳入清单。独立下载且没有 Git 元数据时，构建沿用随包的 <code>MANIFEST.sha256</code> 文件列表。本项目的 <code>npm run build</code> 生成实验站、下载包和项目校验清单；仓库根目录的构建还会更新三个项目的入口页与总校验清单。</p>
 <h2 id="下载与检查">下载与检查</h2>
 <ul>
 <li><a href="../../../Python%E5%AE%9E%E7%8E%B0/docs/ai-toys-python.zip">完整 Python 下载包</a></li>

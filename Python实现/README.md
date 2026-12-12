@@ -22,7 +22,7 @@ T1 线性回归、T2 逻辑回归、T3 多层网络、T4 CNN、T5 残差、T6 RN
 | [source/campus_agent_lab/](source/campus_agent_lab/README.md) | 连载 17—20 期共用的标准库校园助手规则演示、测试及执行记录；无模型调用 |
 | [source/continuation_mechanisms/](source/continuation_mechanisms/README.md) | 连载 21—23 期的回答区间损失、K/V 缓存与专家路由数值实验；不使用模型服务或 GPU |
 | [source/t1_python/](source/t1_python/README.md) | T1 独立样章、数值夹具和测试 |
-| [source/web/](source/web/) | 浏览器页面、交互控制器与数值引擎 |
+| `source/web/` | 浏览器页面、交互控制器与数值引擎的源码。[运行构建后的实验](docs/chapters.html) |
 | [docs/](docs/chapters.html) | 生成的互动实验站及两个 Python 下载包 |
 | [tests/](tests/README.md) | 数值、交互状态、科学边界、链接、下载完整性与浏览器检查 |
 | [scripts/build.py](scripts/build.py) | 本项目的独立构建脚本 |
@@ -58,7 +58,7 @@ npm run serve
 
 打开 <http://127.0.0.1:4173/chapters.html>。互动实验使用 ES modules，需通过 HTTP 打开。也可从仓库根目录运行 `npm run serve`，在三个项目的首页进入实验。
 
-修改 `source/web/` 后重新构建，提交源码和 `docs/` 产物。本项目的 `npm run build` 生成实验站、下载包和项目校验清单；仓库根目录的构建还会更新三个项目的入口页与总校验清单。
+修改 `source/web/` 后重新构建，提交源码和 `docs/` 产物。构建使用 Git 已跟踪的源码、测试与脚本，新增文件需先用 `git add` 纳入清单。独立下载且没有 Git 元数据时，构建沿用随包的 `MANIFEST.sha256` 文件列表。本项目的 `npm run build` 生成实验站、下载包和项目校验清单；仓库根目录的构建还会更新三个项目的入口页与总校验清单。
 
 ## 下载与检查
 
