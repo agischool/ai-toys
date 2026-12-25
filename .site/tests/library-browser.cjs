@@ -135,6 +135,8 @@ async function main() {
   assert.ok((await resume.getAttribute('href')).endsWith('?stage#b12'));
   await second.locator('.choice').first().click();
   await page.waitForSelector('#empty-state:visible');
+  await second.goto(links[22] + '?stage#b15');
+  await second.waitForFunction(() => !document.getElementById('practice').open && document.getElementById('seek').value === '15');
   await second.close();
   await page.locator('[data-clear]').click();
   page.once('dialog', d => d.dismiss());

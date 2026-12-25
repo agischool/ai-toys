@@ -661,6 +661,8 @@
   window.addEventListener('hashchange', function () {
     var i = parseBeatHash(location.hash, total);
     if (i < 0) return;
+    if (practice.open) practice.close();
+    if (toc.open) closeToc();
     if (mode() === 'stage') go(i);
     else jumpToText(i, false);
   });
