@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -415,7 +420,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:11.54%"></i><i style="left:34.62%"></i><i style="left:61.54%"></i></div>
 <input id="seek" type="range" min="1" max="27" value="1" aria-label="分镜进度">
@@ -487,6 +492,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"24","practice":{"section":2,"answer":2,"hint":"分别写出两种做法的总次数，再求差。","why":"重算要 1 ＋ 2 ＋ 3 ＋ 4 ＋ 5 ＝ 15 次，缓存后要 5 次，省了 10 次。新格与旧格的匹配仍要算。"},"total":27,"sectionCount":3,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(-140 -60) rotate(-6) scale(1)\">\u003crect x=\"-75\" y=\"-75\" width=\"150\" height=\"150\" rx=\"14\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">a\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(30 60) rotate(0) scale(1)\">\u003crect x=\"-75\" y=\"-75\" width=\"150\" height=\"150\" rx=\"14\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">K\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(170 -60) rotate(6) scale(1)\">\u003crect x=\"-75\" y=\"-75\" width=\"150\" height=\"150\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">½\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":1,"label":"遮住答案，第一分该打在哪里？","first":3,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":2,"label":"写到第四格，重复做了多少计算？","first":9,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-110\" y=\"-110\" width=\"220\" height=\"220\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"100\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">K\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":3,"label":"两个专家各出一个数，合起来是多少？","first":16,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-110\" y=\"-110\" width=\"220\" height=\"220\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"100\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">½\u003c/tspan>\u003c/text>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"predict":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"cache":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"merge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"lab":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"map":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"读懂 AI 原理之后，下一步怎样选？","kind":"title","chars":16,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"抄写四个字母，途中会碰到三种不同的问题：训练时给哪一步打分？接着写时，哪一笔计算可以省？几个计算模块给出了不同的数，又该怎样合起来？","kind":"text","chars":66,"section":0},{"scene":"open","step":1,"cam":"desk","html":"挑一道你想讲给同桌听的，拿张纸试一试。","kind":"text","chars":19,"section":0},{"scene":"predict","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>遮住答案，第一分该打在哪里？\u003c/span>","kind":"h2","chars":14,"section":1},{"scene":"predict","step":1,"cam":"desk","html":"把 &lt;abcd|abcd&gt; 写在纸上。竖线左边是题目，右边是要抄的答案，末尾的 &gt; 表示写完了。","kind":"text","chars":44,"section":1},{"scene":"predict","step":2,"cam":"desk","html":"用纸盖住竖线右边。刚读到竖线时，模型该猜哪个字母？","kind":"text","chars":25,"section":1},{"scene":"predict","step":3,"cam":"desk","html":"是第一个 a。先让它猜，再揭开纸核对；等它读到这个 a，下一猜就轮到 b 了。","kind":"text","chars":35,"section":1},{"scene":"predict","step":4,"cam":"desk","html":"只给回答计分时，要圈出五个目标：a b c d &gt;。最后一分留给“该停笔了”。","kind":"text","chars":35,"section":1},{"scene":"predict","step":5,"cam":"desk","html":"这是本系列第 1 篇里的训练办法。","kind":"text","chars":15,"section":1},{"scene":"cache","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>写到第四格，重复做了多少计算？\u003c/span>","kind":"h2","chars":15,"section":2},{"scene":"cache","step":1,"cam":"desk","html":"画第一格，在里面点一下，表示算出了这个位置的键（K），供后面的文字匹配。","kind":"text","chars":36,"section":2},{"scene":"cache","step":2,"cam":"desk","html":"再添一格。如果每添一格都从头算，两格时要点两下，三格时点三下。到第四格，一共点了几下？","kind":"text","chars":43,"section":2},{"scene":"cache","step":3,"cam":"desk","html":"1 ＋ 2 ＋ 3 ＋ 4 ＝ 10 下。再画一排，这回算过的 K 留着，每次只点新格，一共 4 下。","kind":"text","chars":38,"section":2},{"scene":"cache","step":4,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"cache","step":5,"cam":"desk","html":"本系列第 2 篇里的模型只能读取当前位置和前文，参数固定，旧文字和位置也没变，所以末尾添字不会改变旧格子的 K。","kind":"text","chars":53,"section":2},{"scene":"cache","step":6,"cam":"desk","html":"新格仍要跟旧格匹配，这笔账只数了算 K 的次数。","kind":"text","chars":22,"section":2},{"scene":"merge","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>两个专家各出一个数，合起来是多少？\u003c/span>","kind":"h2","chars":17,"section":3},{"scene":"merge","step":1,"cam":"desk","html":"沿用本系列第 3 篇的手算例子。两个被选中的计算模块分别给出 [2, 4] 和 [3, 6]。","kind":"text","chars":40,"section":3},{"scene":"merge","step":2,"cam":"desk","html":"现在让它们各占一半，先用手遮住右边那一列，只看 2 和 3。合起来的第一项会落在哪里？","kind":"text","chars":40,"section":3},{"scene":"merge","step":3,"cam":"desk","html":"2 和 3 各取一半，得到 2.5；再算另一列，4 和 6 各取一半，得到 5。","kind":"text","chars":32,"section":3},{"scene":"merge","step":4,"cam":"desk","html":"最后的结果是 [2.5, 5]。","kind":"text","chars":14,"section":3},{"scene":"merge","step":5,"cam":"desk","html":"把比重改回 0.6 和 0.4，第一项就成了 2 × 0.6 ＋ 3 × 0.4 ＝ 2.4。你能在动笔前猜到它会向 2 靠近吗？","kind":"text","chars":51,"section":3},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":3,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"图 1　把预测写下来再核对。哪一步算出的结果跟你想的不一样，就从那一步往回看。","kind":"caption","chars":37,"section":3,"reveal":true},{"scene":"lab","step":0,"cam":"desk","html":"想用程序再试一次，可以打开训练、缓存与专家路由实验，找刚才做过的那一题。","kind":"text","chars":36,"section":3},{"scene":"lab","step":1,"cam":"desk","html":"想换个问题，下面这张图可以帮你选下一套。","kind":"text","chars":20,"section":3},{"scene":"map","step":0,"cam":"desk","html":"图 2　认猫、读故事、查证据、找场地、练模型。每套都可以从自己的第 1 篇开始读。","kind":"caption","chars":37,"section":3}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -639,6 +683,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -777,7 +823,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -804,6 +856,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -971,6 +1024,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1079,6 +1133,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1095,6 +1150,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

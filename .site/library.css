@@ -291,8 +291,34 @@ html:has(.viewer[open]) { overflow: hidden }
 
 .practice-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 650; white-space: nowrap }
 .practice-link:hover { text-decoration: underline; text-underline-offset: 4px }
-@media (max-width: 560px) {
-  .reading-list li { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; padding-left: 32px }
-  .reading-title { grid-column: 1 / -1; margin-left: -32px; padding: 12px 0 0 }
+
+/* 阅读记录和练习结果互相独立，颜色以外保留文字和数量。 */
+.log-panel { border: 1px solid #bad7ce; border-radius: 16px; background: #edf7f2; padding: 20px 24px 12px; margin: 0 0 26px }
+.log-resume, .log-controls, .log-scores { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px }
+.log-resume, .log-controls { justify-content: space-between }
+.log-resume { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #cadfd8 }
+.log-panel strong { color: var(--accent-deep); font-size: 14px }
+.log-scores, .log-controls { font-size: 14px }
+.log-track { display: flex; flex: 1; min-width: 200px; gap: 4px }
+.log-track i { flex: 1; height: 10px; background: #c8dfd9; border-radius: 3px }
+.log-track [data-result="retry"] { background: #c9562a }
+.log-track [data-result="correct"] { background: #137a7f }
+.log-controls { margin-top: 12px; gap: 2px }
+.log-controls [role="group"] { display: flex; flex-wrap: wrap; gap: 2px }
+[data-filter] { min-height: 44px; padding: 0 14px; border-radius: 9px }
+[data-filter]:hover { text-decoration: underline; text-underline-offset: 4px }
+[data-filter][aria-pressed="true"] { background: var(--ink); color: white }
+#log-reset { color: var(--muted); font-size: 13px }
+.resume-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; white-space: nowrap }
+.resume-link:hover { text-decoration: underline }
+[data-result="retry"] .practice-link { color: #9e3d19 }
+@media (max-width: 760px) {
+  .reading-list li { display: grid; grid-template-columns: auto auto 1fr; padding-left: 32px; gap: 0 12px }
+  .reading-title { grid-column: 1 / -1; padding: 12px 0 0; margin-left: -32px }
   .reading-material { justify-self: start }
+  .log-panel { padding: 12px; margin-bottom: 16px }
+  .log-resume h3 { font-size: 17px }
+  [data-filter] { padding: 0 9px }
+  .log-track { flex-basis: 100%; gap: 3px }
+  .resume-link, .practice-link { font-size: 13px }
 }

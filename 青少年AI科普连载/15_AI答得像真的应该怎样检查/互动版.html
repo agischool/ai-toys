@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -416,7 +421,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:7.32%"></i><i style="left:34.15%"></i><i style="left:53.66%"></i><i style="left:73.17%"></i><i style="left:85.37%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="42" value="1" aria-label="分镜进度">
@@ -512,6 +517,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"15","practice":{"section":1,"answer":2,"hint":"分别圈出公告里的日期和具体时刻。","why":"公告能证明周六开放，没说几点开门。还要核对开放时间表，才能判断九点这个说法。"},"total":42,"sectionCount":5,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":1,"label":"沿着一句话找到证据","first":3,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-270\" y=\"-165\" width=\"540\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-235 -65 L235 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">公告\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"45\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">逐句核对\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":2,"label":"说得肯定不等于可靠","first":14,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":3,"label":"一个高分会遮住什么","first":22,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.6)\">\u003ccircle cx=\"-225\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"-225\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"-175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"-125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"-75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"-25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"25\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"75\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"125\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"175\" r=\"16\" fill=\"#def3ee\" stroke=\"#137a7f\" stroke-width=\"4\"/>\u003ccircle cx=\"-225\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"-175\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"-125\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"-75\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"-25\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"25\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"75\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"125\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"175\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003ccircle cx=\"225\" cy=\"225\" r=\"16\" fill=\"#ffe7df\" stroke=\"#d42c16\" stroke-width=\"4\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"给一段回答逐句找依据","first":30,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":5,"label":"核查也有隐私边界","first":35,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-270\" y=\"-165\" width=\"540\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-235 -65 L235 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">公开资料\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"45\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">只用必要信息\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":41,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"trace":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"confidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"scores":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"challenge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"privacy":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"AI 答得像真的，应该怎样检查？","kind":"title","chars":15,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"“图书馆周日开放，放心去吧。”AI 语气肯定，还给了一条公告链接。你点开一看，原文却写着“周日闭馆”。","kind":"text","chars":50,"section":0},{"scene":"open","step":1,"cam":"desk","html":"这个虚构例子里，答案有来源，来源却不支持答案。上一期我们改动摆放位置，检查关系题有没有答对；这一期面对文字回答，也要找出能与答案对照的材料。核查不能停在“有没有链接”，还得追到原文，看看它究竟说了什么。","kind":"text","chars":101,"section":0},{"scene":"trace","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>沿着一句话找到证据\u003c/span>","kind":"h2","chars":9,"section":1},{"scene":"trace","step":1,"cam":"desk","html":"先把要检查的那句话拆清楚：“这所学校的图书馆，本周日开放。”地点、时间、开放状态，缺一项都可能查偏。","kind":"text","chars":50,"section":1},{"scene":"trace","step":2,"cam":"desk","html":"另一所学校的公告，或者去年的安排，即使写着“周日开放”，也未必适用于眼前的问题。","kind":"text","chars":40,"section":1},{"scene":"trace","step":3,"cam":"desk","html":"假设找到的就是本校适用于本周的公告。它写“周日开放”，这句话得到支持；它写“周日闭馆”，就与回答相矛盾；它只列周一至周五的时刻表，则没有足够信息决定周日是否开放。","kind":"text","chars":81,"section":1},{"scene":"trace","step":4,"cam":"desk","html":"“没写闭馆”，为什么不能当作“开放”？因为材料根本没有交代周日的状态。","kind":"text","chars":35,"section":1},{"scene":"trace","step":5,"cam":"desk","html":"此时可以明确回答：“这份时刻表没有说明周日安排。”说明资料的缺口，比凭空补出一个确定答案更有用。","kind":"text","chars":48,"section":1},{"scene":"trace","step":6,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 来源的学校与适用时间已经核准，仍须检查原文是否支持对应主张。","kind":"caption","chars":32,"section":1},{"scene":"trace","step":7,"cam":"desk","html":"而且，一条引用未必能支持整段回答。公告写了周日开放，不等于也写了“开到晚上九点”或“无需预约”。每一个具体说法，都要找到对应依据；来源可靠，也不能省掉这一步。","kind":"text","chars":79,"section":1},{"scene":"trace","step":8,"cam":"desk","html":"研究者也把回答是否流畅、事实是否正确、引用是否充分有效分开评价。关于自动生成引用的研究表明，这些方面需要分别检查，不能由其中一项替其他项作保证。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":75,"section":1},{"scene":"trace","step":9,"cam":"desk","html":"实际查证还要留意来源本身：谁发布的，哪天发布的，适用到什么时候，有没有更新通知。","kind":"text","chars":40,"section":1},{"scene":"trace","step":10,"cam":"desk","html":"多个网站转抄同一段旧文字，未必等于多份独立证据。若原始材料相互冲突，应把冲突指出来，并向负责发布的人确认。","kind":"text","chars":53,"section":1},{"scene":"confidence","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>说得肯定不等于可靠\u003c/span>","kind":"h2","chars":9,"section":2},{"scene":"confidence","step":1,"cam":"desk","html":"让 AI“再确认一下”，有时能发现错误，也可能只得到一遍更坚定的重复。语言模型把文字接得顺，并不妨碍它把时间、人物或出处拼错。真正的核查，需要引入可独立对照的材料。","kind":"text","chars":81,"section":2},{"scene":"confidence","step":2,"cam":"desk","html":"数字也可能制造错觉。屏幕上出现“可信度90%”，究竟指什么？","kind":"text","chars":30,"section":2},{"scene":"confidence","step":3,"cam":"desk","html":"是模型内部的分数、另外一个程序的评分，还是生成出来的一句话？若没有说明计算和验证方式，就不能直接理解成“这次有九成概率正确”。","kind":"text","chars":63,"section":2},{"scene":"confidence","step":4,"cam":"desk","html":"对能够给出概率预测的分类模型，研究者会检查：许多被报为约90%把握的预测，实际是否约有90%正确。这类工作叫校准。","kind":"text","chars":57,"section":2},{"scene":"confidence","step":5,"cam":"desk","html":"所引论文研究的是图像、文档分类等任务，不能把它直接当作聊天答案已经校准的证据。","kind":"text","chars":39,"section":2},{"scene":"confidence","step":6,"cam":"desk","html":"校准讨论一批适当样本中的对应关系，不能替某一个答案免去核实；换了使用环境，这种对应还可能改变。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":50,"section":2},{"scene":"confidence","step":7,"cam":"desk","html":"“不知道”也可以回答得很清楚。例如：“只查到本学期安排，无法据此确定明年。”它指出了证据缺在哪里，读者才知道下一步该查什么；一句笼统的“仅供参考”做不到这一点。","kind":"text","chars":80,"section":2},{"scene":"scores","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>一个高分会遮住什么\u003c/span>","kind":"h2","chars":9,"section":3},{"scene":"scores","step":1,"cam":"desk","html":"再看一组人为设定的成绩。共有100个问题：A类是90个常规时刻表问题，全部答对；B类是10个临时变更问题，全部答错。总正确率为90÷100＝90%，看起来相当不错。","kind":"text","chars":82,"section":3},{"scene":"scores","step":2,"cam":"desk","html":"分开看，A类正确率是100%，B类却是0%。如果现在要问“今天检修还开不开”，90%的总分就帮不上太多忙。这组数量和成绩只是在演示平均数的盲点，并非真实产品测评。","kind":"text","chars":81,"section":3},{"scene":"scores","step":3,"cam":"desk","html":"\u003cb class=\"fig\">图2\u003c/b> 100个构造例子中，A类90题全对，B类10题全错；总正确率90%掩盖了B类的0%。","kind":"caption","chars":44,"section":3},{"scene":"scores","step":4,"cam":"desk","html":"分组之后，也别只盯着百分比。某组只有两三个例子，成绩可能因为偶然而大起大落。","kind":"text","chars":38,"section":3},{"scene":"scores","step":5,"cam":"desk","html":"应根据用途挑出重要情形，同时记录样本数，并检查错误可能造成的后果。","kind":"text","chars":33,"section":3},{"scene":"scores","step":6,"cam":"desk","html":"偏差还可能体现在不同人使用同一系统时，得到的帮助并不一样。例如某种表达方式在资料中很少出现，系统可能更常误解它。发现差异后，要调查数据、任务和使用方式，不能把低分直接归咎于使用者。","kind":"text","chars":90,"section":3},{"scene":"scores","step":7,"cam":"desk","html":"UNESCO 的2024年框架把批判判断、人的权利与责任放在 AI 能力的重要位置。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":42,"section":3},{"scene":"challenge","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>给一段回答逐句找依据\u003c/span>","kind":"h2","chars":10,"section":4},{"scene":"challenge","step":1,"cam":"desk","html":"假设本校适用于本周的公告只写「周日 12:00—18:00 开放」，助手回答「周日开放，晚上九点关门，无需预约」。试着给三个说法分别标记：得到支持、与材料矛盾，还是材料没有说明？","kind":"text","chars":87,"section":4},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":4,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"「周日开放」得到支持；「晚上九点关门」与 18:00 关闭的安排矛盾；「无需预约」则没有依据。","kind":"text","chars":45,"section":4,"reveal":true},{"scene":"challenge","step":2,"cam":"desk","html":"第三项不能因为没写预约要求就判为正确，也不能凭空判为一定要预约。核查的结果可以保留未知。","kind":"text","chars":44,"section":4},{"scene":"privacy","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>核查也有隐私边界\u003c/span>","kind":"h2","chars":8,"section":5},{"scene":"privacy","step":1,"cam":"desk","html":"核查时还有一件事容易顺手做错：为了补背景，上传太多个人资料。同学的姓名、家庭住址、健康信息，不应因为提问方便就全交给工具。查公开的开馆时间，通常并不需要这些信息。","kind":"text","chars":81,"section":5},{"scene":"privacy","step":2,"cam":"desk","html":"能用虚构材料说明问题时，就不必拿真实学生资料试验。确需处理个人信息，应先确认用途、权限和服务的数据处理安排，只提供必要内容。","kind":"text","chars":62,"section":5},{"scene":"privacy","step":3,"cam":"desk","html":"删掉姓名也未必足够匿名，班级、时间、地点等线索仍可能让人认出某个人。","kind":"text","chars":34,"section":5},{"scene":"privacy","step":4,"cam":"desk","html":"核查的投入应与后果相称。随手找个故事灵感，与据此作出有关健康、升学或处分的决定，显然不能用同一把尺子。后者需要可靠的正式来源和负有责任的人工复核，不能把最终责任交给一段机器文字。","kind":"text","chars":89,"section":5},{"scene":"privacy","step":5,"cam":"desk","html":"回到“周日开放”这句话，值得信任的依据应当是：适用的公告确实支持它。语气、链接、总分都可以提供线索，但每一条线索，都要放回来源、时间和适用范围里检查。","kind":"text","chars":75,"section":5},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -664,6 +708,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -802,7 +848,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -829,6 +881,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -996,6 +1049,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1104,6 +1158,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1120,6 +1175,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

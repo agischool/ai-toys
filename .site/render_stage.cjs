@@ -255,7 +255,7 @@ ${sceneSvgs}
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true">${data.sections.slice(1).map(s => `<i style="left:${(100 * s.first / (data.total - 1)).toFixed(2)}%"></i>`).join('')}</div>
 <input id="seek" type="range" min="1" max="${data.total}" value="1" aria-label="分镜进度">
@@ -299,6 +299,7 @@ ${readNext}
 </article>
 </main>
 <script type="application/json" id="stage-data">${json}</script>
+<script data-stage-source="progress.js">${fs.readFileSync(path.join(__dirname, 'progress.js'), 'utf8')}</script>
 <script data-stage-source="stage.js">${js}</script>
 </body>
 </html>

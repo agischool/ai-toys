@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -416,7 +421,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:7.84%"></i><i style="left:31.37%"></i><i style="left:52.94%"></i><i style="left:80.39%"></i><i style="left:86.27%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="52" value="1" aria-label="分镜进度">
@@ -515,6 +520,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"07","practice":{"section":4,"answer":1,"hint":"第二次减半要从第一次的结果开始。","why":"8 先变成 4，再变成 2。即使每步都能把状态往后传，早先的线索也可能逐渐变弱。"},"total":52,"sectionCount":5,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-150 0 A150 150 0 0 1 150 0 Q112 -35 75 0 Q38 -35 0 0 Q-38 -35 -75 0 Q-112 -35 -150 0Z\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M0 -150 Q-65 -85 -75 0 M0 -150 Q65 -85 75 0 M0 -150 V155 Q0 205 -50 205 Q-95 205 -95 165\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003c/g>\u003c/svg>"},{"num":1,"label":"先用一张便签看清问题","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003crect x=\"-185\" y=\"-130\" width=\"370\" height=\"260\" rx=\"12\" fill=\"#fff1d2\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-135 -70 L135 -70\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-100\" font-size=\"38\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">便签\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"25\" font-size=\"64\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">红\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":2,"label":"便签怎样换成数值状态","first":16,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-225\" y=\"-65\" width=\"150\" height=\"130\" rx=\"0\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-150\" y=\"0\" font-size=\"54\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-150\" dy=\"0\">0.2\u003c/tspan>\u003c/text>\u003crect x=\"-75\" y=\"-65\" width=\"150\" height=\"130\" rx=\"0\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"54\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">-0.7\u003c/tspan>\u003c/text>\u003crect x=\"75\" y=\"-65\" width=\"150\" height=\"130\" rx=\"0\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"150\" y=\"0\" font-size=\"54\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">0.4\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"190\" font-size=\"44\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">任意示意数值 · 非颜色编码\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"给状态通道装上可调的门","first":27,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"100\" fill=\"#ffcf62\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cpath d=\"M0 -18 L0 -82\" fill=\"none\" stroke=\"#203845\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#203845\"/>\u003c/svg>"},{"num":4,"label":"能传过去也可能慢慢变弱","first":41,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(90) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"100\" fill=\"#ffcf62\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cpath d=\"M0 -18 L0 -82\" fill=\"none\" stroke=\"#203845\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#203845\"/>\u003c/g>\u003c/svg>"},{"num":5,"label":"颜色变了，便签也该更新吗","first":44,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-150 0 A150 150 0 0 1 150 0 Q112 -35 75 0 Q38 -35 0 0 Q-38 -35 -75 0 Q-112 -35 -150 0Z\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M0 -150 Q-65 -85 -75 0 M0 -150 Q65 -85 75 0 M0 -150 V155 Q0 205 -50 205 Q-95 205 -95 165\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":51,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"notes":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"state":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"gates":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"fade":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"revised":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"读到故事结尾，AI 怎样记住开头的红伞？","kind":"title","chars":19,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"“小岚带着红伞出门。天渐渐阴下来，路上又刮起了风。”","kind":"text","chars":26,"section":0},{"scene":"open","step":1,"cam":"desk","html":"现在问：伞是什么颜色？虽然最后一句已经说到风，我们仍能从前文找到“红色”。","kind":"text","chars":37,"section":0},{"scene":"open","step":2,"cam":"desk","html":"假设你一次只能看一句，看完就要盖住，只准留一张便签。读到“风”的时候，纸上还得留着什么，才能回答刚才的问题？","kind":"text","chars":54,"section":0},{"scene":"notes","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>先用一张便签看清问题\u003c/span>","kind":"h2","chars":10,"section":1},{"scene":"notes","step":1,"cam":"desk","html":"先用便签作类比。我们人为规定两种记法，把故事分成三步，最后再问颜色；这段演示并没有训练神经网络。","kind":"text","chars":48,"section":1},{"scene":"notes","step":2,"cam":"desk","html":"第一步，读到“小岚带着红伞出门”，便签写下“红伞”。","kind":"text","chars":26,"section":1},{"scene":"notes","step":3,"cam":"desk","html":"第二步，读到“天渐渐阴下来”；第三步，读到“路上又刮起了风”。","kind":"text","chars":31,"section":1},{"scene":"notes","step":4,"cam":"desk","html":"如果规定每次都擦掉旧记录，只留下最新一句，第三步的便签就只剩风，颜色已经无处可查。","kind":"text","chars":41,"section":1},{"scene":"notes","step":5,"cam":"desk","html":"换一个规则：便签专门保留伞的颜色，遇到天气变化时不覆盖它。","kind":"text","chars":29,"section":1},{"scene":"notes","step":6,"cam":"desk","html":"第一步记下“红”，第二步仍是“红”，第三步也还是“红”。","kind":"text","chars":28,"section":1},{"scene":"notes","step":7,"cam":"desk","html":"第四步问“伞是什么颜色”，凭留下的记录便能回答“红”。","kind":"text","chars":27,"section":1},{"scene":"notes","step":8,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 便签类比中，天气覆盖旧记录会丢掉颜色；专门保留颜色的规则能在结尾回答红色。","kind":"caption","chars":39,"section":1},{"scene":"notes","step":9,"cam":"desk","html":"图1中，两条路线读到的故事完全一样。只留最新一句，就擦掉了颜色；把颜色保留下来，结尾才有依据回答。差别出在每次更新时留下了什么。","kind":"text","chars":64,"section":1},{"scene":"notes","step":10,"cam":"desk","html":"不过，“保留颜色”这条规则是人特意安排的：我们已经知道最后要问什么。它不能证明真实模型会自动保存所有重要信息。","kind":"text","chars":55,"section":1},{"scene":"notes","step":11,"cam":"desk","html":"若问题换成“路上有没有风”，只有一个“红”字的便签也帮不上忙。","kind":"text","chars":31,"section":1},{"scene":"state","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>便签怎样换成数值状态\u003c/span>","kind":"h2","chars":10,"section":2},{"scene":"state","step":1,"cam":"desk","html":"有一种处理先后顺序的模型叫循环神经网络。读到每一片新文字，它都带着上一步留下的一组数。这组数像那张便签，叫作状态向量。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":62,"section":2},{"scene":"state","step":2,"cam":"desk","html":"“红伞”并不真的写在某张便签上，也未必有一个数专管红色。相关信息可能分散在多个数及其组合中。","kind":"text","chars":46,"section":2},{"scene":"state","step":3,"cam":"desk","html":"每一步都用到当前输入和上一刻的状态。网络据此计算新状态，再把新状态交给下一步。","kind":"text","chars":39,"section":2},{"scene":"state","step":4,"cam":"desk","html":"怎样用新文字更新这组数，由网络的结构和一组可调的数决定。这些可调的数叫参数。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":41,"section":2},{"scene":"state","step":5,"cam":"desk","html":"把四步展开画，像是四个单元排成一列；实际上，它们用的是同一套规则和参数，每步变化的是输入与状态。","kind":"text","chars":48,"section":2},{"scene":"state","step":6,"cam":"desk","html":"训练要调整参数，使更新方式更适合任务；通常使用时参数不变，状态却会随着故事继续更新。","kind":"text","chars":42,"section":2},{"scene":"state","step":7,"cam":"desk","html":"就像同一个记事规则可以处理红伞故事，也可以处理蓝伞故事：读到不同内容，不需要先重新训练一遍，状态就可以不同。","kind":"text","chars":54,"section":2},{"scene":"state","step":8,"cam":"desk","html":"这样，模型即使只在当前一步接收新输入，也可能通过状态利用更早的内容。","kind":"text","chars":34,"section":2},{"scene":"state","step":9,"cam":"desk","html":"但线索要经过一次次更新。旧信息可能被削弱，或与新信息混在一起，最后难以利用。","kind":"text","chars":38,"section":2},{"scene":"state","step":10,"cam":"desk","html":"循环连接提供了传递路径，但不保证模型永远记得住。","kind":"text","chars":24,"section":2},{"scene":"gates","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>给状态通道装上可调的门\u003c/span>","kind":"h2","chars":11,"section":3},{"scene":"gates","step":1,"cam":"desk","html":"LSTM 是循环神经网络的一种，中文常译为“长短期记忆网络”。它设计了一条专门的状态通道，并用可调的“门”控制信息怎样经过。下面讲的是包含遗忘门的常见形式。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":80,"section":3},{"scene":"gates","step":2,"cam":"desk","html":"可以把“门”想成调节比例的旋钮，图2演示的正是这样的变化。遗忘门调节旧状态保留多少，输入门调节新内容写入多少，通常给出0到1之间的系数。","kind":"text","chars":68,"section":3},{"scene":"gates","step":3,"cam":"desk","html":"不同时间、状态中的不同数，都可以得到不同系数，并非只能全留或全删。","kind":"text","chars":33,"section":3},{"scene":"gates","step":4,"cam":"desk","html":"先把其中的乘加关系缩成一道示意算式，不还原完整 LSTM：旧状态是2，保留系数是0.5，本次新写入量设为1。","kind":"text","chars":53,"section":3},{"scene":"gates","step":5,"cam":"desk","html":"新状态＝旧状态×保留系数＋新写入量","kind":"text","chars":17,"section":3},{"scene":"gates","step":6,"cam":"desk","html":"代入之后，新状态＝2×0.5＋1＝2。","kind":"text","chars":19,"section":3},{"scene":"gates","step":7,"cam":"desk","html":"新的2里，有1来自保留下的旧状态，另1来自新写入。虽然前后数值一样，保留和写入却都发生了。","kind":"text","chars":45,"section":3},{"scene":"gates","step":8,"cam":"desk","html":"\u003cb class=\"fig\">图2\u003c/b> 简化乘加关系中，新旧结果都为2，也不代表没有更新。真实LSTM还包含其他计算。","kind":"caption","chars":41,"section":3},{"scene":"gates","step":9,"cam":"desk","html":"仍取旧状态2和新写入量1，把保留系数改成0.9，结果变为2×0.9＋1＝2.8。","kind":"text","chars":40,"section":3},{"scene":"gates","step":10,"cam":"desk","html":"只改这一项，旧状态的影响就从1变为1.8。这展示了连续调节的意思；数值均为作者设定，也不代表某个颜色的编码。","kind":"text","chars":54,"section":3},{"scene":"gates","step":11,"cam":"desk","html":"完整 LSTM 还要计算写入内容，并用输出门调节状态中哪些数值影响当前输出。保存下来的状态与当下传出去的结果，是相关但不同的东西。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":66,"section":3},{"scene":"gates","step":12,"cam":"desk","html":"门值由当前输入、先前状态和已学参数计算出来。训练调整相关参数，让网络有机会在合适的时候多保留、少写入。","kind":"text","chars":51,"section":3},{"scene":"gates","step":13,"cam":"desk","html":"“门”是对数值调节的比喻。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":16,"section":3},{"scene":"fade","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>能传过去也可能慢慢变弱\u003c/span>","kind":"h2","chars":11,"section":4},{"scene":"fade","step":1,"cam":"desk","html":"沿用刚才的简化规则，假设后续三步都没有新写入，每步只保留一半。从2开始，数值依次变为1、0.5、0.25。","kind":"text","chars":53,"section":4},{"scene":"fade","step":2,"cam":"desk","html":"信息的影响可以在反复更新中衰减。这里演示的只是数值变化，不能把这三个数直接换算成“还记得多少故事”。","kind":"text","chars":50,"section":4},{"scene":"revised","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>颜色变了，便签也该更新吗\u003c/span>","kind":"h2","chars":12,"section":5},{"scene":"revised","step":1,"cam":"desk","html":"回到人为设计的便签规则。在天气变化后，再添一句“小岚把红伞换成了蓝伞”，然后问“她现在带的伞是什么颜色”。","kind":"text","chars":53,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"如果便签永远保留第一次写下的“红”，还能答对吗？","kind":"text","chars":24,"section":5},{"scene":"exercise","step":1,"cam":"desk","html":"按这段故事，现在应记“蓝”。规则既要在天气变化时保留颜色，也要在换伞时更新颜色。“记得牢”不等于永不改写。","kind":"text","chars":53,"section":5,"reveal":true},{"scene":"revised","step":2,"cam":"desk","html":"这仍是便签练习，并不表示真实 LSTM 会把颜色存成一个字，或一定能判断哪一步该换。","kind":"text","chars":40,"section":5},{"scene":"revised","step":3,"cam":"desk","html":"LSTM 让保留与更新更容易分开控制，帮助模型处理相隔较远的线索，但它仍要靠训练学到合适的做法。状态大小、数据和任务都会限制效果，长故事里的细节仍可能丢失或混淆。","kind":"text","chars":80,"section":5},{"scene":"revised","step":4,"cam":"desk","html":"所以，这里的“记忆”是一份不断更新的数值状态，不是人的回忆体验。红伞能不能传到结尾，要看颜色线索经过多次更新后是否仍可利用。看懂每一步怎样保留和改写状态，就能更具体地理解模型为什么记得，或者为什么忘了。","kind":"text","chars":101,"section":5},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -667,6 +711,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -805,7 +851,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -832,6 +884,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -999,6 +1052,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1107,6 +1161,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1123,6 +1178,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

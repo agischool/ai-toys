@@ -150,6 +150,8 @@
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -288,7 +290,13 @@
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -315,6 +323,7 @@
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -482,6 +491,7 @@
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -590,6 +600,7 @@
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -606,6 +617,27 @@
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

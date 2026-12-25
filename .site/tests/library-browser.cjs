@@ -111,6 +111,40 @@ async function main() {
 
   await page.setViewportSize({ width: 320, height: 640 });
   const bank = require('../practice.json');
+  // 本轮浏览器使用全新上下文，保留一条无关记录检查清理边界。
+  await page.evaluate(() => localStorage.setItem('other-app', 'keep'));
+  await page.goto(links[22] + '?stage#b12');
+  await page.waitForSelector('#stage.ready');
+  await page.locator('.hud [data-action="read"]').click();
+  await page.locator('.read-bar .reader-site').click();
+  const resume = page.locator('.log-resume a');
+  assert.ok((await resume.getAttribute('href')).endsWith('?read#b12'));
+  await resume.click();
+  await page.waitForSelector('#stage.ready', { state: 'attached' });
+  await page.locator('.read-bar [data-action="stage"]').click();
+  assert.equal(await page.locator('#seek').inputValue(), '12');
+  await page.locator('.hud .reader-site').click();
+  const second = await ctx.newPage();
+  await second.goto(links[22] + '?stage&practice');
+  await second.locator('#practice[open] .choice').last().click();
+  await page.waitForSelector('li[data-number="23"][data-result="retry"]');
+  await page.locator('[data-filter="retry"]').click();
+  assert.equal(await page.locator('.reading-title:visible .index').innerText(), '23');
+  await page.locator('[data-search]').fill('专家');
+  assert.equal(await page.locator('.reading-title:visible').count(), 1);
+  assert.ok((await resume.getAttribute('href')).endsWith('?stage#b12'));
+  await second.locator('.choice').first().click();
+  await page.waitForSelector('#empty-state:visible');
+  await second.close();
+  await page.locator('[data-clear]').click();
+  page.once('dialog', d => d.dismiss());
+  await page.locator('#log-reset').click();
+  assert.ok(await resume.isVisible());
+  page.once('dialog', d => d.accept());
+  await page.locator('#log-reset').click();
+  assert.ok(await page.locator('.log-panel').isHidden());
+  assert.equal(await page.evaluate(() => localStorage.getItem('other-app')), 'keep');
+  console.log('✓ 全文与分镜续读、跨页错题更新、组合搜索、清除记录和取消均通过');
   const quizzes = await page.locator('.practice-link').evaluateAll(nodes => nodes.map(n => n.href));
   assert.equal(quizzes.length, links.length);
   for (const [i, href] of quizzes.entries()) {

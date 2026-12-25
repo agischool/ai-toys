@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -417,7 +422,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:9.30%"></i><i style="left:30.23%"></i><i style="left:48.84%"></i><i style="left:62.79%"></i><i style="left:81.40%"></i><i style="left:90.70%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="44" value="1" aria-label="分镜进度">
@@ -518,6 +523,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"08","practice":{"section":2,"answer":0,"hint":"看看哪条规则还给第二名留了机会。","why":"按概率抽样时，“雨”有 30% 的机会。这也意味着连抽十次未必恰好出现三次。"},"total":44,"sectionCount":6,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.58)\">\u003cg transform=\"translate(-170 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">我\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">读书\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(170 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">。\u003c/tspan>\u003c/text>\u003c/g>\u003cg fill=\"none\" stroke=\"#168f94\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M255 0 L315 0 L315 190 L-170 190 L-170 99\"/>\u003cpath d=\"M-178.63 105.8 L-170 90 L-161.37 105.8\"/>\u003c/g>\u003ctext x=\"0\" y=\"280\" font-size=\"50\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">接回已有文字\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":1,"label":"先把生成器缩到只有两条路","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-170 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">我\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">读书\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(170 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">。\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":2,"label":"换一种选法会得到什么","first":13,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.6)\">\u003ctext x=\"-265\" y=\"-135\" font-size=\"52\" fill=\"#203845\" text-anchor=\"start\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-265\" dy=\"0\">读书\u003c/tspan>\u003c/text>\u003crect x=\"-265\" y=\"-85\" width=\"530\" height=\"45\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003crect x=\"-265\" y=\"-85\" width=\"318\" height=\"45\" rx=\"0\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"0\" stroke-linejoin=\"round\"/>\u003ctext x=\"265\" y=\"-135\" font-size=\"56\" fill=\"#137a7f\" text-anchor=\"end\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"265\" dy=\"0\">0.6\u003c/tspan>\u003c/text>\u003ctext x=\"-265\" y=\"75\" font-size=\"52\" fill=\"#203845\" text-anchor=\"start\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-265\" dy=\"0\">画画\u003c/tspan>\u003c/text>\u003crect x=\"-265\" y=\"125\" width=\"530\" height=\"45\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003crect x=\"-265\" y=\"125\" width=\"212\" height=\"45\" rx=\"0\" fill=\"#ffe7df\" stroke=\"#203845\" stroke-width=\"0\" stroke-linejoin=\"round\"/>\u003ctext x=\"265\" y=\"75\" font-size=\"56\" fill=\"#137a7f\" text-anchor=\"end\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"265\" dy=\"0\">0.4\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"一片文字究竟有多大","first":21,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.8)\">\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">token\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":4,"label":"真实模型看得比一张卡片远","first":27,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.58)\">\u003cg transform=\"translate(-170 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">我\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">读书\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(170 0) rotate(0) scale(1)\">\u003crect x=\"-77.5\" y=\"-60\" width=\"155\" height=\"120\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">。\u003c/tspan>\u003c/text>\u003c/g>\u003cg fill=\"none\" stroke=\"#168f94\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M255 0 L315 0 L315 190 L-170 190 L-170 99\"/>\u003cpath d=\"M-178.63 105.8 L-170 90 L-161.37 105.8\"/>\u003c/g>\u003ctext x=\"0\" y=\"280\" font-size=\"50\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">接回已有文字\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":5,"label":"换个开头，检查规则有没有用上线索","first":35,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"85\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.56) rotate(0) scale(2.24)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":6,"label":"选得顺还要查得实","first":39,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M72 72 L162 162\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M72 72 L162 162\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"100\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-55.00000000000001 -10 C-45 -50 -15 -70 15 -68\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":43,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"toy":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"sample":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"tokens":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"context":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"quiz":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"evidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"一次接一片文字，AI 怎样写出一段话？","kind":"title","chars":18,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"屏幕上的文字一小段一小段出现，最后连成了一段完整回答。上一期，模型读到故事结尾时还要利用开头的红伞线索；现在换成自己往下写，每次只添一点，后面的句子怎样接上前文？","kind":"text","chars":81,"section":0},{"scene":"open","step":1,"cam":"desk","html":"常见的自回归语言模型，会根据已有文字计算下一片的候选概率，选出一片接到末尾，再继续计算。","kind":"text","chars":44,"section":0},{"scene":"open","step":2,"cam":"desk","html":"刚写出的内容，马上又成了下一步的依据。“自回归”说的就是这种把前面的结果接回来、继续往后算的方式。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":52,"section":0},{"scene":"toy","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>先把生成器缩到只有两条路\u003c/span>","kind":"h2","chars":12,"section":1},{"scene":"toy","step":1,"cam":"desk","html":"先做一个小到可以手算的生成器。它只使用“我”“读书”“画画”和句号，每次只查最后一个片段。规则和概率都由我们设定，不是真实模型的测量结果。","kind":"text","chars":69,"section":1},{"scene":"toy","step":2,"cam":"desk","html":"开头的“我”由我们给定。","kind":"text","chars":12,"section":1},{"scene":"toy","step":3,"cam":"desk","html":"规则只有三条：“我”后面接“读书”的概率为0.6，接“画画”的概率为0.4；“读书”后面只接句号；“画画”后面也只接句号。两处句号的概率都是1，生成句号后就停止。","kind":"text","chars":81,"section":1},{"scene":"toy","step":4,"cam":"desk","html":"先用一种最直接的选法：每步都选概率最高的候选，常叫贪心选择。","kind":"text","chars":30,"section":1},{"scene":"toy","step":5,"cam":"desk","html":"第一步，已有文字是“我”，比较0.6和0.4，选中“读书”，于是得到“我读书”。","kind":"text","chars":40,"section":1},{"scene":"toy","step":6,"cam":"desk","html":"第二步，依据刚添上的“读书”，选中概率为1的句号，结果是“我读书。”\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":37,"section":1},{"scene":"toy","step":7,"cam":"desk","html":"“我读书。”就这样分两步接出来了：先选活动，再补句号。程序没有事先取出一张写好整句话的卡片。","kind":"text","chars":46,"section":1},{"scene":"toy","step":8,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 贪心选择得到“我读书。”；采样也可能得到“我画画。”两条路线都先选择活动，再补句号。","kind":"caption","chars":44,"section":1},{"scene":"sample","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>换一种选法会得到什么\u003c/span>","kind":"h2","chars":10,"section":2},{"scene":"sample","step":1,"cam":"desk","html":"也可以按概率抽取候选，这叫采样。概率高的更容易被选中，概率低但大于0的，也有机会出现。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":46,"section":2},{"scene":"sample","step":2,"cam":"desk","html":"看图1下面的十张卡：1到6号写“读书”，7到10号写“画画”，每张被抽中的机会相同。这样，“读书”占六张，“画画”占四张。","kind":"text","chars":61,"section":2},{"scene":"sample","step":3,"cam":"desk","html":"假设这次抽到8号，就在“我”后面接“画画”，下一步再按规则补句号，得到“我画画。”","kind":"text","chars":41,"section":2},{"scene":"sample","step":4,"cam":"desk","html":"如果抽中3号，就会得到“我读书。”","kind":"text","chars":17,"section":2},{"scene":"sample","step":5,"cam":"desk","html":"因此，采样能走出两条路线，概率分别是0.6×1＝0.6和0.4×1＝0.4；贪心选择在这个例子里只走第一条。","kind":"text","chars":54,"section":2},{"scene":"sample","step":6,"cam":"desk","html":"但0.6不是“每生成十次，必须有六次读书”。即使每次重新按同样的概率抽，短短十次也可能出现七次，或只有四次。“六比四”描述机会大小，不是配额。","kind":"text","chars":71,"section":2},{"scene":"sample","step":7,"cam":"desk","html":"卡片只用来解释抽取规则。真正的程序不需要纸片，而是用数值计算实现采样。它也不是把所有词放进袋子里平等乱抽：候选的机会由当前概率分布决定，已有文字会影响这份分布。","kind":"text","chars":80,"section":2},{"scene":"tokens","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>一片文字究竟有多大\u003c/span>","kind":"h2","chars":9,"section":3},{"scene":"tokens","step":1,"cam":"desk","html":"真实模型使用的基本单位通常叫 token，中文常译为“词元”。","kind":"text","chars":30,"section":3},{"scene":"tokens","step":2,"cam":"desk","html":"它是分词器按一定规则得到的单位，可能对应一个字、一个词的一部分、一个完整词，或者标点；在一些编码方式中，一个汉字也可能分到多个 token。\u003cspan class=\"cite\">〔4〕\u003c/span>","kind":"text","chars":72,"section":3},{"scene":"tokens","step":3,"cam":"desk","html":"因此，把“读书”当成一片，只是本例词表的约定。","kind":"text","chars":23,"section":3},{"scene":"tokens","step":4,"cam":"desk","html":"真实分词器未必这样切，“100个 token”也不能直接换算为“100个汉字”。读者看到的文字，是这些单位经过解码、连接后的结果。","kind":"text","chars":64,"section":3},{"scene":"tokens","step":5,"cam":"desk","html":"句号也不天然等于生成结束。我们的玩具故意规定遇到句号就停；真实系统可以用专门的结束标记、长度上限等条件停止，一段回答里完全可以包含许多句号。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":73,"section":3},{"scene":"context","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>真实模型看得比一张卡片远\u003c/span>","kind":"h2","chars":12,"section":4},{"scene":"context","step":1,"cam":"desk","html":"给开头加一点情境，会不会改变结果？比如“打开书本，我”与“拿起画笔，我”。","kind":"text","chars":37,"section":4},{"scene":"context","step":2,"cam":"desk","html":"这个玩具仍只查最后的“我”，所以两次都沿用0.6和0.4，书本和画笔的线索完全不起作用。","kind":"text","chars":44,"section":4},{"scene":"context","step":3,"cam":"desk","html":"真实的大语言模型可以看得更远。交给它处理的问题、前文和已经生成的部分，都可以成为这一次的上下文，也就是计算时可利用的已有材料。训练让参数有机会利用词语、句式以及较长内容中的关联，远比一张“上一个词后面接什么”的表复杂。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":112,"section":4},{"scene":"context","step":4,"cam":"desk","html":"因此，“一步只生成一片”说的是这里介绍的生成方式：每次添上的文字很短，线索却可以来自一大段前文。屏幕如何分段显示，还受传输和界面影响，不一定与每次选出的一片一一对应。","kind":"text","chars":83,"section":4},{"scene":"context","step":5,"cam":"desk","html":"接出“读书”后，模型下一步看到的是“我读书”。前文多了一片，计算仍用训练时调好的那组参数。","kind":"text","chars":45,"section":4},{"scene":"context","step":6,"cam":"desk","html":"每接上一片，上下文都会变化，下一步的候选概率也可能变化。要让一段话前后连贯，前面已经说过的内容就必须持续影响后面的选择。不过，能够利用上下文，不等于每次都能用对；生成较长内容时仍可能重复、跑题或前后矛盾。","kind":"text","chars":102,"section":4},{"scene":"context","step":7,"cam":"desk","html":"\u003cb class=\"fig\">图2\u003c/b> 选中的文字接回已有内容。未满足停止条件时继续计算；达到停止条件则结束。","kind":"caption","chars":37,"section":4},{"scene":"quiz","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>换个开头，检查规则有没有用上线索\u003c/span>","kind":"h2","chars":16,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"先别看答案：把同一套玩具规则分别接在“打开书本，我”和“拿起画笔，我”后面，都采用贪心选择，会不会一个读书、一个画画？","kind":"text","chars":59,"section":5},{"scene":"exercise","step":1,"cam":"desk","html":"两次都会在“我”后接上“读书。”这个玩具只查最后的“我”，所以更早的线索没有进入选择。若回答不同，就已经悄悄加入了原规则没有的判断。","kind":"text","chars":66,"section":5,"reveal":true},{"scene":"quiz","step":1,"cam":"desk","html":"这个练习检查的是程序究竟使用了哪些信息，不能用来推断真实模型的回答。","kind":"text","chars":34,"section":5},{"scene":"evidence","step":0,"cam":"desk","html":"\u003cb class=\"no\">6\u003c/b>\u003cspan>选得顺还要查得实\u003c/span>","kind":"h2","chars":8,"section":6},{"scene":"evidence","step":1,"cam":"desk","html":"回到“我读书。”这句话在玩具规则下的概率是0.6，可它没有交代“我”是谁，也没有观察这个人是否正在读书。仅凭这组数字，无法判断现实中有没有这件事。","kind":"text","chars":73,"section":6},{"scene":"evidence","step":2,"cam":"desk","html":"同样，真实语言模型给某段续写较高概率，也不能把它当成事实核查的结论。生成规则回答的是“接什么文字”，可靠资料才有机会支持“事情是否如此”。选择最高分，或换一种采样方法，都不能自动补齐缺失的证据。","kind":"text","chars":97,"section":6},{"scene":"evidence","step":3,"cam":"desk","html":"每次只生成一片，并不妨碍模型利用前文，也不妨碍刚生成的内容继续影响下一步。这能帮助文字保持连贯；内容是否属实，则仍要另找证据核查。","kind":"text","chars":65,"section":6},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":7,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -670,6 +714,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -808,7 +854,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -835,6 +887,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -1002,6 +1055,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1110,6 +1164,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1126,6 +1181,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

@@ -13,6 +13,8 @@ const T = require('../stage/text.cjs');
 const sandbox = { module: { exports: {} } };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../stage/stage.js'), 'utf8'), sandbox, { filename: 'stage.js' });
 const S = sandbox.module.exports;
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../progress.js'), 'utf8'), sandbox);
+
 assert.ok(S.createWheelGate && S.swipeStep, 'stage.js 没有导出纯函数');
 
 let count = 0;
@@ -1266,5 +1268,40 @@ test('学习地图按五套真实系列配置链接已有目录，横竖屏保�
 });
 test('第24篇和末页浏览器检查接入后，前23篇生成物仍逐字节兼容',()=>{
   for(const name of fs.readdirSync(serialRoot).filter(n=>/^\d\d_/.test(n)&&Number(n.slice(0,2))<=23))assert.equal(require('../render_stage.cjs').compileOne(name).html,fs.readFileSync(path.join(serialRoot,name,'互动版.html'),'utf8'),name);
+});
+test('练习拒绝错误选项、越界章节和不存在的实验', () => {
+  const { validate } = require('../stage/practice.cjs');
+  const q = require('../practice.json')['24'];
+  for (const invalid of [{ choices: ['a', 'b', 'b'] }, { answer: 3 }, { section: 0 }, { lab: 11 }, { why: '' }]) {
+    assert.throws(() => validate({ ...q, ...invalid }, reviewData.sections, '24'), /第 24 篇/);
+  }
+});
+test('禁用存储、损坏数据或配额用尽时，阅读记录安全降级', () => {
+  const denied = sandbox.createReadingLog(() => { throw new Error('blocked'); });
+  assert.equal(denied.save('01', 3, 'read'), false);
+  assert.equal(denied.position('01', 10), null);
+  assert.equal(denied.result('01'), null);
+  assert.equal(denied.clear(['01']), false);
+  for (const raw of ['{', 'null', '[]', '{"beat":2,"mode":"bad","time":1}', '{"beat":11,"mode":"read","time":1}']) {
+    const log = sandbox.createReadingLog(() => ({ getItem: () => raw, setItem: () => { throw new Error('full'); } }));
+    assert.equal(log.position('01', 10), null);
+    assert.equal(log.answer('01', 'retry'), false);
+    assert.equal(log.result('01'), null);
+  }
+});
+test('重新打开封面和答题不覆盖书签，清除只处理指定篇号', () => {
+  const store = new Map();
+  const log = sandbox.createReadingLog(() => ({ getItem: k => store.get(k), setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) }));
+  log.save('02', 16, 'read');
+  log.save('02', 1, 'stage');
+  log.answer('02', 'retry');
+  log.answer('03', 'correct');
+  assert.equal(log.position('02', 20).beat, 16);
+  assert.equal(log.position('02', 20).mode, 'read');
+  assert.equal(log.result('02'), 'retry');
+  assert.equal(log.clear(['02']), true);
+  assert.equal(log.position('02', 20), null);
+  assert.equal(log.result('02'), null);
+  assert.equal(log.result('03'), 'correct');
 });
 console.log(`PASS: ${count} 项互动版检查（手势限流、触摸、镜头、哈希、切句、分镜覆盖、积木、像素、参数、滑窗、残差、状态、生成、加权、解码、存储、方案筛选、编码、关系、证据核对、校园流程、工具记录、多步场地路线、上下文卡片、任务验收、训练计分、缓存计数、专家路由算例与全24篇收尾检查）`);

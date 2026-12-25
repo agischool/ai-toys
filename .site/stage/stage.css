@@ -377,3 +377,8 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}

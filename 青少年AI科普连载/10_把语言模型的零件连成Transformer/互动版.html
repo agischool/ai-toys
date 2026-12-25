@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -415,7 +420,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:9.30%"></i><i style="left:25.58%"></i><i style="left:46.51%"></i><i style="left:72.09%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="44" value="1" aria-label="分镜进度">
@@ -516,6 +521,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"10","practice":{"section":3,"answer":1,"hint":"如果看到了待预测的那一片，任务还算预测吗？","why":"这一行可以读自己和前文。“带伞”留作这一步的核对目标，不能提前透露给它。"},"total":44,"sectionCount":4,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.8)\">\u003cg transform=\"translate(-90 0) rotate(0) scale(1)\">\u003crect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">今天\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(90 0) rotate(0) scale(1)\">\u003crect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">下雨\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":1,"label":"文字先取得数字表示","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.8)\">\u003cg transform=\"translate(-90 0) rotate(0) scale(1)\">\u003crect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">今天\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(90 0) rotate(0) scale(1)\">\u003crect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">下雨\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":2,"label":"一块里面有几种分工","first":11,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003crect x=\"-190\" y=\"-70\" width=\"380\" height=\"140\" rx=\"14\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">块内计算\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"为什么训练时也要遮住后文","first":20,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(-115 -105) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-25 0 L-5 25\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cpath d=\"M-5 25 L35 -30\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003cg transform=\"translate(0 -105) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#586e79\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003ctext x=\"0\" y=\"0\" font-size=\"64\" fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">×\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003cg transform=\"translate(115 -105) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#586e79\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003ctext x=\"0\" y=\"0\" font-size=\"64\" fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">×\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003cg transform=\"translate(-115 0) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-25 0 L-5 25\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cpath d=\"M-5 25 L35 -30\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-25 0 L-5 25\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cpath d=\"M-5 25 L35 -30\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003cg transform=\"translate(115 0) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#586e79\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003ctext x=\"0\" y=\"0\" font-size=\"64\" fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">×\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003cg transform=\"translate(-115 105) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-25 0 L-5 25\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cpath d=\"M-5 25 L35 -30\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003cg transform=\"translate(0 105) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-25 0 L-5 25\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cpath d=\"M-5 25 L35 -30\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003cg transform=\"translate(115 105) rotate(0) scale(1)\">\u003crect x=\"-48\" y=\"-42\" width=\"96\" height=\"84\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003cpath d=\"M-25 0 L-5 25\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cpath d=\"M-5 25 L35 -30\" fill=\"none\" stroke=\"#137a7f\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"num":4,"label":"走完一次生成","first":31,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.8)\">\u003cg transform=\"translate(-90 0) rotate(0) scale(1)\">\u003crect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"14\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">了\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(90 0) rotate(0) scale(1)\">\u003crect x=\"-80\" y=\"-60\" width=\"160\" height=\"120\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">。\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":43,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"representation":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"block":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"mask":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"generation":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"AI 接出下一片文字前，里面发生了什么？","kind":"title","chars":19,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"输入“今天下雨”，屏幕上接着出现“了”，然后是句号。只多了两个符号，模型内部却要做不少计算：把文字变成数字，联系前文，再决定接哪一片。","kind":"text","chars":67,"section":0},{"scene":"open","step":1,"cam":"desk","html":"本系列第 2 篇看过怎样一片片接文字，本系列第 3 篇看过怎样把前文信息加权组合。这次把这些步骤接在一起，走一遍生成型 Transformer 的简化流程：文字怎样变成计算材料，前文怎样影响当前结果，最后怎样得到下一片的候选概率。\u003cspan class=\"cite\">〔1,2〕\u003c/span>","kind":"text","chars":114,"section":0},{"scene":"open","step":2,"cam":"desk","html":"第一次读，可以在纸上写下“今天／下雨”，跟着它走到句号。第二遍再回来看，每一步用到了哪个位置的信息。","kind":"text","chars":50,"section":0},{"scene":"representation","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>文字先取得数字表示\u003c/span>","kind":"h2","chars":9,"section":1},{"scene":"representation","step":1,"cam":"desk","html":"先人为约定，把输入分成“今天／下雨”两个 token，也就是文字处理单元。真实分词器未必这样切分；一个字、一个词或词的一部分，都可能对应一个或多个 token。","kind":"text","chars":78,"section":1},{"scene":"representation","step":2,"cam":"desk","html":"token 先对应一个编号，再由编号查到一组表示它的数字。查找表示这一步叫嵌入，那组数字叫向量。编号只起索引作用，数字大不代表词义更强。","kind":"text","chars":67,"section":1},{"scene":"representation","step":3,"cam":"desk","html":"顺序也必须进入计算。“猫追狗”和“狗追猫”包含相同的字，意思却不同。","kind":"text","chars":34,"section":1},{"scene":"representation","step":4,"cam":"desk","html":"本例把位置表示加到词的表示中；实际架构也有其他引入位置的方法。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":34,"section":1},{"scene":"representation","step":5,"cam":"desk","html":"带着文字与位置信息的数字，接着进入多层 Transformer 块。一个“块”可以先理解为一组计算步骤，各层按类似结构处理信息，但通常拥有各自的参数。","kind":"text","chars":73,"section":1},{"scene":"representation","step":6,"cam":"desk","html":"图1把这条路线放在了一起。\u003cb class=\"fig\">图1\u003c/b> 简化的生成路线。每个块包含注意力、前馈、残差与归一化，展开的模块见下文。","kind":"text","chars":51,"section":1},{"scene":"block","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>一块里面有几种分工\u003c/span>","kind":"h2","chars":9,"section":2},{"scene":"block","step":1,"cam":"desk","html":"第一项分工是联系上下文。沿用本系列第 3 篇的加权方法，让一个位置组合自身及前面位置的信息，暂不读取后文，这叫因果自注意力。","kind":"text","chars":60,"section":2},{"scene":"block","step":2,"cam":"desk","html":"“自”表示信息来自同一条序列，“因果”在这里说的是可读取的位置，并不是证明现实中的因果关系。多头注意力会同时做多组组合，再合并结果。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":69,"section":2},{"scene":"block","step":3,"cam":"desk","html":"第二项分工是加工当前位置。前馈网络变换每个位置的向量，并加入非线性处理，让计算不限于简单的倍数关系。这个子层对各位置使用同一套参数，但不直接把不同位置混在一起。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":83,"section":2},{"scene":"block","step":4,"cam":"desk","html":"把一个位置上的计算缩成一个数来看。原来是 5，这一步算出要补 2，就把原来的 5 留下来，加上 2，得到 7。这条保留原值、再加上计算结果的路线叫残差连接。换成一组数，就把对应位置的数分别相加。","kind":"text","chars":91,"section":2},{"scene":"block","step":5,"cam":"desk","html":"这里的层归一化会根据当前位置一组数的均值和变化幅度调整数值，再作可学习的缩放与平移。它用于帮助训练更稳定，并不把这些数变成总和为 1 的候选概率；后面输出层的 softmax 才承担那项工作。\u003cspan class=\"cite\">〔1,3〕\u003c/span>","kind":"text","chars":97,"section":2},{"scene":"block","step":6,"cam":"desk","html":"这里采用的顺序是：注意力计算→残差相加→归一化，然后前馈计算→残差相加→归一化。其他变体可以把归一化放在不同位置。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":60,"section":2},{"scene":"block","step":7,"cam":"desk","html":"这些名字不必一次背完。沿图1走，先看谁负责联系上下文，谁负责加工当前位置，再看残差和归一化怎样配合。一个块的输出，会成为后续计算的材料。","kind":"text","chars":68,"section":2},{"scene":"block","step":8,"cam":"desk","html":"这条专门接着前文生成的路线，常称为“只用解码器”的结构。2017 年原始 Transformer 用于翻译，还包括处理原文的编码器；本篇选看其中一种生成路线，没有展开原论文的完整架构。\u003cspan class=\"cite\">〔1,2〕\u003c/span>","kind":"text","chars":94,"section":2},{"scene":"mask","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>为什么训练时也要遮住后文\u003c/span>","kind":"h2","chars":12,"section":3},{"scene":"mask","step":1,"cam":"desk","html":"训练时有个容易“作弊”的地方。假设手里已经有完整的“今天／下雨／了／。”，预测“下雨”时却把后面的内容也交给模型，就可能把答案漏进去。","kind":"text","chars":67,"section":3},{"scene":"mask","step":2,"cam":"desk","html":"正确的限制是：预测“下雨”只用“今天”，预测“了”只用“今天／下雨”。","kind":"text","chars":35,"section":3},{"scene":"mask","step":3,"cam":"desk","html":"因果遮罩负责阻断未来位置的信息。图2以输入位置为行、可读取的位置为列。每一行算出的结果，用来预测紧接在它后面的 token。\u003cspan class=\"cite\">〔1,2〕\u003c/span>","kind":"text","chars":66,"section":3},{"scene":"mask","step":3,"cam":"desk","html":"\u003cb class=\"fig\">图2\u003c/b> 每行只能读取自身及前面的输入，再预测下一token。灰色位置不可读。","kind":"caption","chars":36,"section":3},{"scene":"mask","step":4,"cam":"desk","html":"看图2的“下雨”这一行：它能读“今天”和“下雨”，而“了”所在的格子被锁住。计算注意力权重时，可以排除这些不允许的位置，使其权重为零。","kind":"text","chars":67,"section":3},{"scene":"mask","step":5,"cam":"desk","html":"前面各层也要遵守同样限制，避免未来答案沿其他计算路线漏回来。","kind":"text","chars":30,"section":3},{"scene":"mask","step":6,"cam":"desk","html":"训练时，正确句子已经给定，所以许多行可以在遮罩限制下同时计算，并分别与正确的下一 token 比较。并行计算没有取消“不能偷看后文”的规则。","kind":"text","chars":68,"section":3},{"scene":"exercise","step":0,"cam":"desk","html":"可以沿着图 2 自查：“预测『了』”对应哪一行？这一行能读取哪些 token？","kind":"text","chars":36,"section":3},{"scene":"exercise","step":1,"cam":"desk","html":"答案是“下雨”这一行，它能读取“今天”和“下雨”，不能把目标“了”提前读进来。","kind":"text","chars":39,"section":3,"reveal":true},{"scene":"mask","step":7,"cam":"desk","html":"注意“这一行输入了什么”与“这一行要预测什么”相差一格。训练时可以把正确答案放在比较结果的一侧，却不能放进该行可读取的输入。","kind":"text","chars":62,"section":3},{"scene":"generation","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>走完一次生成\u003c/span>","kind":"h2","chars":6,"section":4},{"scene":"generation","step":1,"cam":"desk","html":"回到输入“今天／下雨”。多层计算结束后，最后一个位置的表示进入输出层，得到词表中各候选的分数。分数通过 softmax 转成概率分布，再按设定的规则选出下一片文字。\u003cspan class=\"cite\">〔1,2〕\u003c/span>","kind":"text","chars":85,"section":4},{"scene":"generation","step":2,"cam":"desk","html":"假设第一轮的候选是：“了”占0.60，“吗”占0.25，“，”占0.15。","kind":"text","chars":37,"section":4},{"scene":"generation","step":3,"cam":"desk","html":"选择最高概率，就接上“了”。上下文变成“今天／下雨／了”。","kind":"text","chars":29,"section":4},{"scene":"generation","step":4,"cam":"desk","html":"第二轮假设“。”占0.80，“，”占0.20，最高概率选择得到句号。","kind":"text","chars":34,"section":4},{"scene":"generation","step":5,"cam":"desk","html":"本例约定遇到句号停止，于是输出“今天下雨了。”这些概率由作者设定，不是模型实测。","kind":"text","chars":40,"section":4},{"scene":"generation","step":6,"cam":"desk","html":"第二轮能用到“了”，是因为第一轮已经把它选了出来。","kind":"text","chars":25,"section":4},{"scene":"generation","step":7,"cam":"desk","html":"若先选“吗”，下一轮的上下文就不同；采用概率采样，也可能得到其他续写。","kind":"text","chars":35,"section":4},{"scene":"generation","step":8,"cam":"desk","html":"这个过程一直使用已有参数，接回新 token 不等于重新训练。","kind":"text","chars":29,"section":4},{"scene":"generation","step":9,"cam":"desk","html":"实际程序可以缓存已算好的部分结果，减少重复计算。它仍需处理这里介绍的前后依赖关系。","kind":"text","chars":41,"section":4},{"scene":"generation","step":10,"cam":"desk","html":"生成开头的“了”和句号时，文字先变成表示，经过多层受遮罩限制的计算，再形成候选概率，供程序选择下一片文字。","kind":"text","chars":53,"section":4},{"scene":"generation","step":11,"cam":"desk","html":"这解释了文字怎样接出来；今天究竟下没下雨，仍要靠外部证据。","kind":"text","chars":29,"section":4},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -668,6 +712,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -806,7 +852,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -833,6 +885,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -1000,6 +1053,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1108,6 +1162,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1124,6 +1179,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

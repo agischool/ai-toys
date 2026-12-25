@@ -54,6 +54,9 @@ def read_posts(folder):
 def write_page(page, title, meta, intro, body, kind='page', hero_html=''):
     css = url(page, ROOT / '.site/library.css')
     js = url(page, ROOT / '.site/library.js')
+    progress = ''
+    if kind in ('home', 'reading'):
+        progress = f'<script src="{url(page, ROOT / ".site/progress.js")}" defer></script>'
     destinations = [
         (ROOT / 'index.html', '互动阅读'), (ROOT / 'library.html', '全站总览'),
         (ROOT / '少年AI观察室/index.html', '五图观察'), (PYTHON / 'index.html', '代码实验'),
@@ -78,7 +81,7 @@ def write_page(page, title, meta, intro, body, kind='page', hero_html=''):
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffdf6">
 <title>{escape(title)} · 看得见的 AI</title><meta name="description" content="{escape(intro or title, quote=True)}">
-<link rel="stylesheet" href="{css}"><script src="{js}" defer></script></head>
+<link rel="stylesheet" href="{css}">{progress}<script src="{js}" defer></script></head>
 <body data-page="{kind}"><a class="skip" href="#main">跳到正文</a>
 <header><div class="header-inner">{brand}<nav aria-label="主导航">{nav}</nav></div></header>
 <main id="main">{hero}
@@ -149,11 +152,26 @@ def reading_rows(page, posts, unit_name):
         number = post['number']
         target = url(page, reading_target(post))
         material = url(page, post['directory'] / 'index.html')
-        rows.append(f'''<li {search_data(post, unit_name)}>
+        total = len(json.loads((post['directory'] / '分镜.json').read_text(encoding='utf-8'))['beats'])
+        rows.append(f'''<li {search_data(post, unit_name)} data-total="{total}">
 <a class="reading-title" href="{target}"><span class="index">{number}</span>{title}</a>
+<a class="resume-link" hidden></a>
 <a class="practice-link" href="{target}?stage&amp;practice" aria-label="第 {number} 篇随堂练习" hidden>练习</a>
 <a href="{material}" class="reading-material" aria-label="排版与素材，第 {number} 篇">排版与素材</a></li>''')
     return '<ol class="reading-list" role="list">' + '\n'.join(rows) + '</ol>'
+
+
+LOG_PANEL = '''<section class="log-panel" aria-label="我的学习记录" hidden>
+<div class="log-resume" hidden><div><strong>上次读到</strong><h3></h3></div><a class="button"></a></div>
+<div class="log-scores"><strong>随堂练习</strong><span id="practice-count"></span><div class="log-track" aria-hidden="true"></div></div>
+<div class="log-controls"><div role="group" aria-label="筛选学习记录">
+<button type="button" data-filter="all" aria-pressed="true">全部</button>
+<button type="button" data-filter="reading" aria-pressed="false">在读</button>
+<button type="button" data-filter="retry" aria-pressed="false">待复习</button>
+<button type="button" data-filter="new" aria-pressed="false">还没练</button></div>
+<button class="text-link" type="button" id="log-reset">清除本机记录</button></div>
+<p role="status" id="log-error" hidden>暂时无法清除记录，请检查浏览器存储设置。</p>
+</section>'''
 
 
 def reading_library(page, folder, posts):
@@ -171,7 +189,7 @@ def reading_library(page, folder, posts):
 {reading_rows(page, group, unit['name'])}</section>''')
     return f'''<section class="reading-library" id="interactive" aria-labelledby="library-heading">
 <div class="reading-library-head"><h2 id="library-heading">24 篇互动阅读</h2>{toolbar}</div>
-{nav}{''.join(sections)}{EMPTY}</section>'''
+{nav}{LOG_PANEL}{''.join(sections)}{EMPTY}</section>'''
 
 
 def overview(page, first_read):

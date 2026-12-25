@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -417,7 +422,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:9.30%"></i><i style="left:27.91%"></i><i style="left:44.19%"></i><i style="left:55.81%"></i><i style="left:69.77%"></i><i style="left:88.37%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="44" value="1" aria-label="分镜进度">
@@ -520,6 +525,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"22","practice":{"section":3,"answer":1,"hint":"从哪一格开始，模型看到的前缀变了？","why":"第一格看不到后面的改动。从第二格起，当前位置或前文发生了变化，不能保证旧缓存仍然适用。"},"total":44,"sectionCount":6,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":1,"label":"在末尾添一个字母，前面的计算会变吗","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":2,"label":"把前面算过的两组数留下","first":12,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-180\" y=\"-130\" width=\"360\" height=\"260\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"-70\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">留住 K / V\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"4.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">旧位置存下\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">新位置追加\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":3,"label":"留下来的数，还能不能接着用","first":19,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":4,"label":"用十二个位置算一笔账","first":24,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-180\" y=\"-130\" width=\"360\" height=\"260\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"-70\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">留住 K / V\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"4.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">旧位置存下\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">新位置追加\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":5,"label":"计算少重复，空间却要多留","first":30,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-180\" y=\"-130\" width=\"360\" height=\"260\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"-70\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">留住 K / V\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"4.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">旧位置存下\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">新位置追加\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":6,"label":"选读：配套程序具体比较了什么","first":38,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":43,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"prefix":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"cache":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"verify":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"counts":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"space":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"lab":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"接出下一片文字时，哪些计算可以复用？","kind":"title","chars":18,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"玩文字接龙时，新接上的字会成为下一步的线索。AI 逐片写回答，也会把刚选出的文字接回前文。开头明明没有改，每接一片，却要把前面的计算重做一遍吗？","kind":"text","chars":71,"section":0},{"scene":"open","step":1,"cam":"desk","html":"上一期，我们圈出了抄写题里哪些位置要打分。这次固定住模型的参数，看看它每接一个字母要做哪些计算。这里的一「片」仍指 token，在自然语言里不一定是一个汉字。","kind":"text","chars":78,"section":0},{"scene":"open","step":2,"cam":"desk","html":"想想草稿纸：上一轮的算式里，哪些结果可以圈起来，下一轮直接用？先跟着模型抄两个字母，再看能留下哪些数。","kind":"text","chars":51,"section":0},{"scene":"prefix","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>在末尾添一个字母，前面的计算会变吗\u003c/span>","kind":"h2","chars":17,"section":1},{"scene":"prefix","step":1,"cam":"desk","html":"想象一个极小的复制任务：给模型 &lt;abce|，让它接出 abce&gt;。这个例子把每个字符都当作一个 token，开头六个字符就是六个输入位置，不是自然语言中的通用分词规则。","kind":"text","chars":82,"section":1},{"scene":"prefix","step":2,"cam":"desk","html":"第一轮，模型处理这六个位置，给下一片文字算分。","kind":"text","chars":23,"section":1},{"scene":"prefix","step":3,"cam":"desk","html":"选出 a 以后，把它接回输入，第二轮面对七个位置；接着选出 b，第三轮面对八个位置。","kind":"text","chars":39,"section":1},{"scene":"prefix","step":4,"cam":"desk","html":"到目前为止已经有的这段文字，叫前缀。一种做法是每次都把完整前缀从头算一遍。这样算第二轮时，前六个位置就又处理了一次。","kind":"text","chars":58,"section":1},{"scene":"prefix","step":5,"cam":"desk","html":"这个小模型采用一种逐片生成的结构，叫因果 Transformer。里面的注意力计算负责从文字的不同位置取用信息，每个位置只能读取自己和更早的位置。所以，末尾多来一个 token，不会反过来改变旧位置的结果。","kind":"text","chars":101,"section":1},{"scene":"prefix","step":6,"cam":"desk","html":"这里要保持模型参数、前缀和位置规则不变，计算设置也要让相同输入能够重现相同数值。条件相同时，旧位置的结果才可以接着用。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":62,"section":1},{"scene":"prefix","step":7,"cam":"desk","html":"图 1  两条路线使用相同参数和前缀。缓存路线仍须让新位置读取历史信息，并非把旧文字从计算中删除。","kind":"caption","chars":46,"section":1},{"scene":"cache","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>把前面算过的两组数留下\u003c/span>","kind":"h2","chars":11,"section":2},{"scene":"cache","step":1,"cam":"desk","html":"看图 1 里的 K 和 V。模型为每个位置算出两组数：一组供别的位置来匹配，叫键（K）；另一组装着这个位置可供取用的信息，叫值（V）。新位置还会算出自己的查询（Q），拿它与各个键比较，决定从每份值里取多少。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":101,"section":2},{"scene":"cache","step":2,"cam":"desk","html":"把旧位置的键和值存下来供下一轮使用，就叫键值缓存（KV Cache）。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":37,"section":2},{"scene":"cache","step":3,"cam":"desk","html":"缓存路线先处理六个输入位置，把各位置的 K、V 存下来。","kind":"text","chars":26,"section":2},{"scene":"cache","step":4,"cam":"desk","html":"下一轮只接入新来的 a，计算这个新位置的 Q、K、V，再把新 K、V 追加到缓存。","kind":"text","chars":37,"section":2},{"scene":"cache","step":5,"cam":"desk","html":"新 Q 仍要与允许读取的历史 K 计算注意力分数，再用得到的权重组合 V。省下的是旧位置的一部分重复计算；跨位置读取仍然发生，而且可读取的历史会继续变长。","kind":"text","chars":72,"section":2},{"scene":"cache","step":6,"cam":"desk","html":"缓存名里只有 K、V，也是这个原因：下一轮要用新位置的 Q 重新查询前文，上一轮的注意力权重不能直接照搬。两条路线的候选分数要逐项比较；浮点计算可能有微小误差，检查时应先约定允许差多少。","kind":"text","chars":90,"section":2},{"scene":"verify","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>留下来的数，还能不能接着用\u003c/span>","kind":"h2","chars":13,"section":3},{"scene":"verify","step":1,"cam":"desk","html":"如果两条路线最终都选了 a，就说明缓存正确吗？还不够。即使候选分数已经不同，排在第一位的仍可能碰巧是 a。应该把同一前缀下各候选的分数拿来逐一比较。","kind":"text","chars":72,"section":3},{"scene":"verify","step":2,"cam":"desk","html":"本仓库用小 Transformer 实际作了这个比较：在相同参数、相同前缀和位置条件下，完整重算与缓存路线的候选分数之差，接近这次浮点计算的误差范围。这支持这版实现的复用方法，不是在证明它写得更好。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":100,"section":3},{"scene":"verify","step":3,"cam":"desk","html":"还有一个很容易漏掉的细节：新 token 的位置要接着排。六个位置已经用过，新位置就不能又从最初的位置编号开始。","kind":"text","chars":54,"section":3},{"scene":"verify","step":4,"cam":"desk","html":"配套实验故意把新位置编号重置，再作比较，两条路线的分数就明显不同了。旧缓存即使保存得好，位置错了，也不再代表同一次计算。模型换了参数、前缀被改写等情况下，也不能未经检查就接用原缓存。\u003cspan class=\"cite\">〔1〕〔3〕\u003c/span>","kind":"text","chars":97,"section":3},{"scene":"counts","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>用十二个位置算一笔账\u003c/span>","kind":"h2","chars":10,"section":4},{"scene":"counts","step":1,"cam":"desk","html":"来核对配套实验里的一个计数。它依次处理长度为 1、2、3，直到 12 的前缀。从一个位置的数字表示算出它的 K，叫作 K 投影。先只数 K 投影处理了多少次位置，V 投影另算一份。","kind":"text","chars":81,"section":4},{"scene":"counts","step":2,"cam":"desk","html":"完整前缀路线每次从头做 K 投影，处理的位置次数是：1＋2＋3＋……＋12＝78。","kind":"text","chars":39,"section":4},{"scene":"counts","step":3,"cam":"desk","html":"缓存路线每次只为新增的一个位置做 K 投影，合计 12 次。历史 K 留在缓存里，不重复投影。V 的计数也分别是 78 与 12。","kind":"text","chars":55,"section":4},{"scene":"counts","step":4,"cam":"desk","html":"历史位置的投影确实减少了。算出 78÷12＝6.5，却还不能说硬件快了 6.5 倍：我们只数了 K、V 各自处理的位置，没有数完整运算量。新位置仍要读取越来越长的历史，保存和读取缓存也有开销。本次实验没有测实际耗时。","kind":"text","chars":103,"section":4},{"scene":"counts","step":5,"cam":"desk","html":"图 2  位置计数与 K/V 数组空间的教学算例。它们不是总运算量或整机内存的测量。","kind":"caption","chars":37,"section":4},{"scene":"space","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>计算少重复，空间却要多留\u003c/span>","kind":"h2","chars":12,"section":5},{"scene":"space","step":1,"cam":"desk","html":"这次小模型是单层、单头，每个 K、V 都有 16 个数，采用每个数占 8 字节的 float64。每多保留一个位置，两组向量合计增加 2×16×8＝256 字节。","kind":"text","chars":72,"section":5},{"scene":"space","step":2,"cam":"desk","html":"增加到十二个位置，K/V 数组净占 12×256＝3,072 字节，与保存结果一致。这里只数 K、V 数组，没有加上参数、临时数组、程序对象或其他开销。真实模型的层数、向量尺寸、数值精度和缓存实现不同，空间也会不同。","kind":"text","chars":103,"section":5},{"scene":"space","step":3,"cam":"desk","html":"可以自己检查：如果只比较长度为 1 至 4 的前缀，K 投影两条路线各处理几次位置？","kind":"text","chars":37,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"答案是完整前缀 1＋2＋3＋4＝10，缓存 4 次；V 各有相同计数。最后缓存四个位置的 K/V，净占 4×256＝1,024 字节。注意，不能把「有 K、V 两组数组」忘掉。","kind":"text","chars":79,"section":5,"reveal":true},{"scene":"space","step":4,"cam":"desk","html":"最后，缓存也没有把这段话变成跨会话记忆。它是特定前缀、参数和位置条件下的中间计算结果；换一个任务想长期保存资料，仍需要另外设计存储与检索。","kind":"text","chars":69,"section":5},{"scene":"space","step":5,"cam":"desk","html":"这次我们看到一种取舍：留住一部分中间结果，少做重复计算，同时付出空间与读取开销。下一期再看另一种省计算的思路：同一片文字，是否一定要经过全部「专家」？","kind":"text","chars":75,"section":5},{"scene":"lab","step":0,"cam":"desk","html":"\u003cb class=\"no\">6\u003c/b>\u003cspan>选读：配套程序具体比较了什么\u003c/span>","kind":"h2","chars":14,"section":6},{"scene":"lab","step":1,"cam":"desk","html":"程序固定一段 12 个 token 的输入，依次比较长度为 1 至 12 的前缀。两个固定种子的随机模型，加一个随包历史模型，共有 36 组对照；每组的两条路线使用相同参数。","kind":"text","chars":77,"section":6},{"scene":"lab","step":2,"cam":"desk","html":"比较的是下一 token 的原始候选分数，也叫 logits，最大差约为 7.11×10⁻¹⁵。错误重置位置编号的负例，最大差约为 20.33。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":70,"section":6},{"scene":"lab","step":3,"cam":"desk","html":"这些检查没有测续写质量，也没有测设备上的实际耗时。输入、实现与保存结果可沿文末实验链接复查；它们支持本例的数值比较，不覆盖所有模型和缓存实现。","kind":"text","chars":71,"section":6},{"scene":"lab","step":4,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":7,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -672,6 +716,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -810,7 +856,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -837,6 +889,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -1004,6 +1057,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1112,6 +1166,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1128,6 +1183,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -416,7 +421,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:15.00%"></i><i style="left:35.00%"></i><i style="left:52.50%"></i><i style="left:72.50%"></i><i style="left:87.50%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="41" value="1" aria-label="分镜进度">
@@ -512,6 +517,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"13","practice":{"section":2,"answer":1,"hint":"收到账单时，别漏算三处例外。","why":"规则加例外要 4 ＋ 3 × 2 ＝ 10 格，比直接记多 1 格。规则本身短，整份记录仍可能更长。"},"total":41,"sectionCount":5,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003cg transform=\"translate(-142.5 0) rotate(0) scale(1)\">\u003crect x=\"-41.8\" y=\"-55\" width=\"83.6\" height=\"110\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">A\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(-47.5 0) rotate(0) scale(1)\">\u003crect x=\"-41.8\" y=\"-55\" width=\"83.6\" height=\"110\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">B\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(47.5 0) rotate(0) scale(1)\">\u003crect x=\"-41.8\" y=\"-55\" width=\"83.6\" height=\"110\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">A\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(142.5 0) rotate(0) scale(1)\">\u003crect x=\"-41.8\" y=\"-55\" width=\"83.6\" height=\"110\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"58\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">B\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":1,"label":"先约定每个字符怎样计费","first":6,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(1.1)\">\u003cg transform=\"translate(-65 0) rotate(0) scale(1)\">\u003crect x=\"-57.2\" y=\"-55\" width=\"114.4\" height=\"110\" rx=\"8\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">L\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(65 0) rotate(0) scale(1)\">\u003crect x=\"-57.2\" y=\"-55\" width=\"114.4\" height=\"110\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">R\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":2,"label":"多一个例外 要多写两个字符","first":14,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(1.1)\">\u003cg transform=\"translate(-65 0) rotate(0) scale(1)\">\u003crect x=\"-57.2\" y=\"-55\" width=\"114.4\" height=\"110\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">8\u003c/tspan>\u003c/text>\u003c/g>\u003cg transform=\"translate(65 0) rotate(0) scale(1)\">\u003crect x=\"-57.2\" y=\"-55\" width=\"114.4\" height=\"110\" rx=\"8\" fill=\"#ffe7df\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"72\" fill=\"#d42c16\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">C\u003c/tspan>\u003c/text>\u003c/g>\u003c/g>\u003c/svg>"},{"num":3,"label":"这和选择 AI 模型有什么关系","first":21,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-175\" y=\"-70\" width=\"350\" height=\"140\" rx=\"14\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"80\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">MDL\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":4,"label":"先解码，再算一遍","first":29,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.69) rotate(0) scale(2.76)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":5,"label":"选读 短规则不代表所有事情都更省","first":35,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.8)\">\u003crect x=\"-170\" y=\"-170\" width=\"340\" height=\"340\" rx=\"16\" fill=\"#fff1d2\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-110 -150 L-110 150\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-40\" font-size=\"50\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">专用字典\u003c/tspan>\u003c/text>\u003cpath d=\"M-60 40 L115 40\" fill=\"none\" stroke=\"#203845\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cpath d=\"M-60 95 L115 95\" fill=\"none\" stroke=\"#203845\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":40,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"modes":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exceptions":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"mdl":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"challenge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"limits":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"把八个字母写成四个，和 AI 有什么关系？","kind":"title","chars":19,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"要把ABABABAB准确告诉另一个人，可以逐个写下八个字母，也可以说：“把AB重复四次。”后一种抓住了规律，似乎更省。","kind":"text","chars":59,"section":0},{"scene":"open","step":1,"cam":"desk","html":"不过，描述规则本身也要用文字。如果最后一个B变成C，又得补一句说明。到底省了多少，不能凭感觉，得把规则和例外一起算进去。","kind":"text","chars":60,"section":0},{"scene":"open","step":2,"cam":"desk","html":"标题里的「四个」，指下文约定编码中的四个字符，并不是用四个普通字母就能让任何人读懂。","kind":"text","chars":42,"section":0},{"scene":"open","step":3,"cam":"desk","html":"上一期比较了答题成绩、时间与成本。这次换一把尺子，只量“把资料和规则交代清楚，需要写多长”。它不能代替耗时或费用，却能让我们检查：简短的说明有没有把必要的信息藏起来。","kind":"text","chars":83,"section":0},{"scene":"open","step":4,"cam":"desk","html":"阅读提示：先跟着算9、4、6这三笔小账，再看它怎样联系到模型选择。末尾的理论问题可以选读。","kind":"text","chars":45,"section":0},{"scene":"modes","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>先约定每个字符怎样计费\u003c/span>","kind":"h2","chars":11,"section":1},{"scene":"modes","step":1,"cam":"desk","html":"先约定同一种计费办法，免得拿中文句子和英文字母直接比长短。我们的编码只处理由A、B、C组成、长度不超过八的串，每个编码字符计一单位；整条消息在哪里结束，双方事先知道。","kind":"text","chars":83,"section":1},{"scene":"modes","step":2,"cam":"desk","html":"第一种写法叫直接模式：先写L，再照抄原串。ABABABAB就写成LABABABAB，一共九个字符，计九单位。","kind":"text","chars":54,"section":1},{"scene":"modes","step":3,"cam":"desk","html":"第二种叫重复模式：先写R，再写一位重复次数，最后写一个两字母块。次数只允许1到4。R4AB表示“把AB重复四次”，计四单位。","kind":"text","chars":62,"section":1},{"scene":"modes","step":4,"cam":"desk","html":"L和R就像读法提示：看到它，接收者才知道后面应该照抄还是展开。这些提示也占字符，不能漏算。","kind":"text","chars":45,"section":1},{"scene":"modes","step":5,"cam":"desk","html":"两种写法必须在同一套读法下比较，本文的单位也不是实际文件的字节数。","kind":"text","chars":33,"section":1},{"scene":"modes","step":6,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 在约定的读法下，照抄需要9单位，重复规则需要4单位，补一个例外后需要6单位。","kind":"caption","chars":40,"section":1},{"scene":"modes","step":7,"cam":"desk","html":"顺着图1倒着读，R4AB能展开成ABABABAB，八个位置都恢复出来。既省了五单位，又没丢掉原串，压缩才算成立。","kind":"text","chars":56,"section":1},{"scene":"exceptions","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>多一个例外 要多写两个字符\u003c/span>","kind":"h2","chars":12,"section":2},{"scene":"exceptions","step":1,"cam":"desk","html":"把末位改成C，得到ABABABAC。只写R4AB就不够了，因为展开后的末位仍是B。","kind":"text","chars":41,"section":2},{"scene":"exceptions","step":2,"cam":"desk","html":"我们给重复模式加一条规则：后面可以接“位置一位＋替换字母”。位置从1数到8，每个位置最多改一次。","kind":"text","chars":48,"section":2},{"scene":"exceptions","step":3,"cam":"desk","html":"R4AB8C就表示：先展开AB四次，再把第8位换成C。","kind":"text","chars":27,"section":2},{"scene":"exceptions","step":4,"cam":"desk","html":"原来的四单位，加上8和C，共六单位。直接写LABABABAC仍需九单位，所以这次省了三单位。","kind":"text","chars":46,"section":2},{"scene":"exceptions","step":5,"cam":"desk","html":"如果要记录三个替换，就得花4＋2×3＝10单位，反而比直接记录的九单位更长。在这些候选写法中，照抄更省。","kind":"text","chars":52,"section":2},{"scene":"exceptions","step":6,"cam":"desk","html":"在这个算例里，例外少时，重复规则更省；例外多了，补充说明可能比省下的还长。比较时要计入规则和所有例外。","kind":"text","chars":51,"section":2},{"scene":"mdl","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>这和选择 AI 模型有什么关系\u003c/span>","kind":"h2","chars":13,"section":3},{"scene":"mdl","step":1,"cam":"desk","html":"这与最小描述长度（简称 MDL）的模型选择思路有关。它的一个直观版本，把“描述模型需要的长度”和“知道模型后描述剩余数据需要的长度”加起来比较。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":74,"section":3},{"scene":"mdl","step":2,"cam":"desk","html":"在这里，重复规则像一个小模型，替换记录补上它没能解释的部分。省掉C，原串就错了；给每个位置都单写一条规定，又可能比照抄更费字。两部分必须一起看。","kind":"text","chars":72,"section":3},{"scene":"mdl","step":3,"cam":"desk","html":"神经网络研究也考虑过类似问题：除了预测误差，还会考虑，记录模型学到的那些参数要用多少信息。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":48,"section":3},{"scene":"mdl","step":4,"cam":"desk","html":"不过，这不是简单数参数，也不是说所有 AI 都按本文的编码训练。在统计模型中，剩余数据还可以用概率来编码，不必写成逐项纠错清单。","kind":"text","chars":62,"section":3},{"scene":"mdl","step":5,"cam":"desk","html":"还得防止把成本藏到别处。例如先约定“X代表整部书”，再宣布一字符存下全书，书的内容其实藏在字典里。若字典专为这份数据定制，描述字典的成本也应计入。","kind":"text","chars":73,"section":3},{"scene":"mdl","step":6,"cam":"desk","html":"因此，短规则的价值，在于用可重复的规律节省记录，同时如实交代例外和必要说明。","kind":"text","chars":38,"section":3},{"scene":"mdl","step":7,"cam":"desk","html":"它并不保证未来：AB交替出现四次，下一位也可能因为新条件而改变。模型是否适合新情况，还需要独立数据和具体用途来检验。","kind":"text","chars":58,"section":3},{"scene":"challenge","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>先解码，再算一遍\u003c/span>","kind":"h2","chars":8,"section":4},{"scene":"challenge","step":1,"cam":"desk","html":"按同一套读法，R3AB6C 表示什么？它和直接模式相比，哪一种更短？","kind":"text","chars":33,"section":4},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":4,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"先把 AB 重复三次，得到 ABABAB，再把第 6 位换成 C，得到 ABABAC。","kind":"text","chars":36,"section":4,"reveal":true},{"scene":"challenge","step":2,"cam":"desk","html":"R3AB6C 共 6 个编码字符；直接记录 LABABAC 共 7 个，前者只省 1 单位。","kind":"text","chars":37,"section":4},{"scene":"challenge","step":3,"cam":"desk","html":"能恢复出同一个原串，才能比较谁更省；不能只看到 R 就认定压缩效果很好。","kind":"text","chars":34,"section":4},{"scene":"limits","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>选读 短规则不代表所有事情都更省\u003c/span>","kind":"h2","chars":15,"section":5},{"scene":"limits","step":1,"cam":"desk","html":"本文把重复次数限制为一位。处理更长的串时，多位整数怎样分隔、特殊符号怎样写，都要规定并计费，不能把“一百亿次”塞进仍只收一单位的格子。","kind":"text","chars":67,"section":5},{"scene":"limits","step":2,"cam":"desk","html":"描述短，也不代表运行快。某段很短的程序可能要算很久，才能产生结果。","kind":"text","chars":33,"section":5},{"scene":"limits","step":3,"cam":"desk","html":"描述长度、运行时间，以及复杂系统研究中的结构复杂性指标，回答的是不同问题。","kind":"text","chars":37,"section":5},{"scene":"limits","step":4,"cam":"desk","html":"最后，在有限的候选写法中找到较短的一种，不等于找到了所有程序中最短的程序。理论上的最短程序长度存在严格的可计算性限制，不能靠本文两种写法解决。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":74,"section":5},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -664,6 +708,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -802,7 +848,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -829,6 +881,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -996,6 +1049,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1104,6 +1158,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1120,6 +1175,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

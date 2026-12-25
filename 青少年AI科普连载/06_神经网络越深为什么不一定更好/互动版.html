@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -415,7 +420,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:14.29%"></i><i style="left:26.19%"></i><i style="left:52.38%"></i><i style="left:73.81%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="43" value="1" aria-label="分镜进度">
@@ -509,6 +514,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"06","practice":{"section":2,"answer":2,"hint":"原值 7 已经沿直通路径送到了加法器。","why":"7 ＋（−1）＝ 6。要是想保留原值，修正量只需变成 0。"},"total":43,"sectionCount":4,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.62)\">\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-270 0 L-179 0\"/>\u003cpath d=\"M-185.8 -8.63 L-170 0 L-185.8 8.63\"/>\u003c/g>\u003ccircle cx=\"-170\" cy=\"0\" r=\"6\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"0\"/>\u003cg fill=\"none\" stroke=\"#168f94\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 0 L-170 -145 L170 -145 L170 -69\"/>\u003cpath d=\"M178.63 -75.8 L170 -60 L161.37 -75.8\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 0 L-119 0\"/>\u003cpath d=\"M-125.8 -8.63 L-110 0 L-125.8 8.63\"/>\u003c/g>\u003crect x=\"-90\" y=\"-65\" width=\"180\" height=\"130\" rx=\"24\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"68\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">F\u003c/tspan>\u003c/text>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M105 0 L109 0\"/>\u003cpath d=\"M104.47 -5.75 L115 0 L104.47 5.75\"/>\u003c/g>\u003cg transform=\"translate(170 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"40\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003cpath d=\"M-16.8 0 L16.8 0\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cpath d=\"M0 -16.8 L0 16.8\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M225 0 L281 0\"/>\u003cpath d=\"M274.2 -8.63 L290 0 L274.2 8.63\"/>\u003c/g>\u003ctext x=\"0\" y=\"-215\" font-size=\"48\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">保留原值\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"190\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">加上修正\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":1,"label":"多几层为什么会添麻烦","first":6,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#ffcf62\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cpath d=\"M0 -19.8 L0 -90.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"13.2\" fill=\"#203845\"/>\u003c/svg>"},{"num":2,"label":"留一条原路 再加上修正","first":11,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.62)\">\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-270 0 L-179 0\"/>\u003cpath d=\"M-185.8 -8.63 L-170 0 L-185.8 8.63\"/>\u003c/g>\u003ccircle cx=\"-170\" cy=\"0\" r=\"6\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"0\"/>\u003cg fill=\"none\" stroke=\"#168f94\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 0 L-170 -145 L170 -145 L170 -69\"/>\u003cpath d=\"M178.63 -75.8 L170 -60 L161.37 -75.8\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 0 L-119 0\"/>\u003cpath d=\"M-125.8 -8.63 L-110 0 L-125.8 8.63\"/>\u003c/g>\u003crect x=\"-90\" y=\"-65\" width=\"180\" height=\"130\" rx=\"24\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"68\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">F\u003c/tspan>\u003c/text>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M105 0 L109 0\"/>\u003cpath d=\"M104.47 -5.75 L115 0 L104.47 5.75\"/>\u003c/g>\u003cg transform=\"translate(170 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"40\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003cpath d=\"M-16.8 0 L16.8 0\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cpath d=\"M0 -16.8 L0 16.8\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M225 0 L281 0\"/>\u003cpath d=\"M274.2 -8.63 L290 0 L274.2 8.63\"/>\u003c/g>\u003ctext x=\"0\" y=\"-215\" font-size=\"48\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">保留原值\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"190\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">加上修正\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"有了直通路径 仍要检查结果","first":22,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003cpath d=\"M-39.9 0 L39.9 0\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cpath d=\"M0 -39.9 L0 39.9\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"选读 一点变化怎样沿两路传递","first":31,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.62)\">\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-270 0 L-179 0\"/>\u003cpath d=\"M-185.8 -8.63 L-170 0 L-185.8 8.63\"/>\u003c/g>\u003ccircle cx=\"-170\" cy=\"0\" r=\"6\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"0\"/>\u003cg fill=\"none\" stroke=\"#168f94\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 0 L-170 -145 L170 -145 L170 -69\"/>\u003cpath d=\"M178.63 -75.8 L170 -60 L161.37 -75.8\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 0 L-119 0\"/>\u003cpath d=\"M-125.8 -8.63 L-110 0 L-125.8 8.63\"/>\u003c/g>\u003crect x=\"-90\" y=\"-65\" width=\"180\" height=\"130\" rx=\"24\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"68\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">F\u003c/tspan>\u003c/text>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M105 0 L109 0\"/>\u003cpath d=\"M104.47 -5.75 L115 0 L104.47 5.75\"/>\u003c/g>\u003cg transform=\"translate(170 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"40\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003cpath d=\"M-16.8 0 L16.8 0\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cpath d=\"M0 -16.8 L0 16.8\" fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M225 0 L281 0\"/>\u003cpath d=\"M274.2 -8.63 L290 0 L274.2 8.63\"/>\u003c/g>\u003ctext x=\"0\" y=\"-215\" font-size=\"48\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">保留原值\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"190\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">加上修正\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":42,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"deep":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"residual":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"conditions":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"changes":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"神经网络越深，为什么不一定更好？","kind":"title","chars":16,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"上一期，小窗口留下了按位置排列的响应。真实网络会把一层处理出的结果，继续交给下一层。","kind":"text","chars":42,"section":0},{"scene":"open","step":1,"cam":"desk","html":"这里的“层”，就是对输入作一次变换的一组计算。既然多一层能多做一些变换，为什么不一直加层，让网络越来越强？","kind":"text","chars":53,"section":0},{"scene":"open","step":2,"cam":"desk","html":"难处在训练。即使结构能做更复杂的计算，训练程序也未必找得到更合适的参数。","kind":"text","chars":36,"section":0},{"scene":"open","step":3,"cam":"desk","html":"残差连接换了一个做法：把输入保留下来，再学一份需要补上的修正。","kind":"text","chars":31,"section":0},{"scene":"open","step":4,"cam":"desk","html":"阅读提示：先看懂“原值＋修正”即可。后面的选读部分会多走一步，解释这条路线怎样影响训练。","kind":"text","chars":44,"section":0},{"scene":"deep","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>多几层为什么会添麻烦\u003c/span>","kind":"h2","chars":10,"section":1},{"scene":"deep","step":1,"cam":"desk","html":"先想一个简单情形：原来的网络已经能完成任务，新加的几层最好什么也别改，把输入原样交出去。","kind":"text","chars":44,"section":1},{"scene":"deep","step":2,"cam":"desk","html":"这个要求听起来容易，但在普通逐层结构里，仍要找到合适的参数才能实现。","kind":"text","chars":34,"section":1},{"scene":"deep","step":3,"cam":"desk","html":"2015年提出的 ResNet 研究报告过：在论文的实验设置中，某些更深的普通网络，连训练数据上的错误率都高于较浅网络。","kind":"text","chars":58,"section":1},{"scene":"deep","step":4,"cam":"desk","html":"这与本系列第 2 篇讨论的泛化问题不同：它不只是“练习做得好，换题却失灵”，而是练习本身也没做好。论文把这种现象称为退化问题。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":64,"section":1},{"scene":"residual","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>留一条原路 再加上修正\u003c/span>","kind":"h2","chars":10,"section":2},{"scene":"residual","step":1,"cam":"desk","html":"用一个小任务看清区别：输入10、20、30，希望分别输出11、21、31。","kind":"text","chars":37,"section":2},{"scene":"residual","step":2,"cam":"desk","html":"直接变换时，一段计算负责把10变成11。","kind":"text","chars":20,"section":2},{"scene":"residual","step":3,"cam":"desk","html":"残差结构把工作拆成两路：一路带着原值10直接通过，另一路交给可学习的计算F，最后把两路结果相加。20和30也走同样的路线。","kind":"text","chars":61,"section":2},{"scene":"residual","step":4,"cam":"desk","html":"输出＝输入＋F（输入）","kind":"text","chars":11,"section":2},{"scene":"residual","step":5,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 原值沿直通路径保留，F分支提供修正，两路相加得到输出。","kind":"caption","chars":29,"section":2},{"scene":"residual","step":6,"cam":"desk","html":"沿图1的两条线看，F这段计算只要对三个样本都输出1，就分别得到10＋1＝11、20＋1＝21、30＋1＝31。","kind":"text","chars":55,"section":2},{"scene":"residual","step":7,"cam":"desk","html":"F不是一个固定数字，它仍是一段需要学习参数的计算。","kind":"text","chars":25,"section":2},{"scene":"residual","step":8,"cam":"desk","html":"如果F输出0，原值便不改变。在这个相加结构中，要表达“这一步保持原样”，只需让修正为0。","kind":"text","chars":44,"section":2},{"scene":"residual","step":9,"cam":"desk","html":"这里容易混淆两个词：“残差”说的是目标变换相对输入需要补上的差别；“损失”则用来评价预测错得多远。F参与产生输出，训练再依据损失调整它的参数。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":74,"section":2},{"scene":"residual","step":10,"cam":"desk","html":"这个例子只比较两条计算路线。我们已经知道答案，不代表训练也会立刻找到它，更不能由此证明哪条路线训练更快。","kind":"text","chars":52,"section":2},{"scene":"conditions","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>有了直通路径 仍要检查结果\u003c/span>","kind":"h2","chars":12,"section":3},{"scene":"conditions","step":1,"cam":"desk","html":"图里的绕行路线，也解释了为什么残差连接属于跳跃连接的一种。但箭头绕过F，不表示程序临时决定“不算F了”。两条路都参与计算，F分支照常执行，也照常接受训练。","kind":"text","chars":77,"section":3},{"scene":"conditions","step":2,"cam":"desk","html":"真实输入往往是一组数或多张特征图。相加时，要把对应位置的数字加起来，所以两路的形状必须匹配。","kind":"text","chars":46,"section":3},{"scene":"conditions","step":3,"cam":"desk","html":"通道数或尺寸改变时，需要相应的匹配办法，旁路也未必还是简单的原样传递。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":38,"section":3},{"scene":"conditions","step":4,"cam":"desk","html":"ResNet 论文通过实际实验，展示了残差结构在指定条件下改善训练与识别表现的效果。","kind":"text","chars":41,"section":3},{"scene":"conditions","step":5,"cam":"desk","html":"网络深度、宽度、数据、参数初始值、更新方法和计算预算，仍会影响结果。加上残差，并不保证所有任务都更好。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":54,"section":3},{"scene":"exercise","step":0,"cam":"desk","html":"可以先遮住前面的答案，检查两个目标：输入仍是 10、20、30，如果输出应保持原样，F 应分别给出多少？如果希望输出都比输入少 1，F 又应给出多少？","kind":"text","chars":71,"section":3},{"scene":"exercise","step":1,"cam":"desk","html":"核对时只用“输入＋修正”：第一种目标都需要 0，第二种都需要 −1。两种目标都不需要删掉 F 分支；改变的是它要学的修正。","kind":"text","chars":57,"section":3,"reveal":true},{"scene":"conditions","step":6,"cam":"desk","html":"这也提醒我们，残差中的“修正”可以为正、为负或为 0。选读部分会继续解释，直通路径怎样参与训练中的信息传递。","kind":"text","chars":53,"section":3},{"scene":"changes","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>选读 一点变化怎样沿两路传递\u003c/span>","kind":"h2","chars":13,"section":4},{"scene":"changes","step":1,"cam":"desk","html":"把F设为“输入乘以0.5”。输入2时，F输出1，两路相加为3。","kind":"text","chars":31,"section":4},{"scene":"changes","step":2,"cam":"desk","html":"把输入调到2.1，F输出1.05，总输出变成3.15。","kind":"text","chars":27,"section":4},{"scene":"changes","step":3,"cam":"desk","html":"\u003cb class=\"fig\">图2\u003c/b> 输入增加0.1，两路分别贡献0.1和0.05，总输出增加0.15。","kind":"caption","chars":35,"section":4},{"scene":"changes","step":4,"cam":"desk","html":"图2把增加的0.15拆开了：0.1沿直通路径传来，0.05来自F。","kind":"text","chars":33,"section":4},{"scene":"changes","step":5,"cam":"desk","html":"在这个线性例子中，输入每增加1，两路分别贡献1和0.5，合计1.5。用导数来描述，就是两条路径的变化率相加。","kind":"text","chars":54,"section":4},{"scene":"changes","step":6,"cam":"desk","html":"训练要从损失往前计算：参数变化会怎样影响结果？这种影响由梯度描述。","kind":"text","chars":33,"section":4},{"scene":"changes","step":7,"cam":"desk","html":"反向计算经过相加处时，也会计入直通路径的贡献。“恒等路径”就是原样传递输入的路径。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":44,"section":4},{"scene":"changes","step":8,"cam":"desk","html":"这条路径不能保证梯度永远合适。","kind":"text","chars":15,"section":4},{"scene":"changes","step":9,"cam":"desk","html":"若F改为“输入乘以−1”，两路正好抵消，总输出始终为0。","kind":"text","chars":28,"section":4},{"scene":"changes","step":10,"cam":"desk","html":"深层训练可能遇到梯度过小或过大的困难，但前面提到的退化问题，不能统统归为梯度消失；原论文也区分了这两件事。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":56,"section":4},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -661,6 +705,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -799,7 +845,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -826,6 +878,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -993,6 +1046,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1101,6 +1155,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1117,6 +1172,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

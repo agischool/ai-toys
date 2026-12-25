@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -417,7 +422,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:9.30%"></i><i style="left:23.26%"></i><i style="left:34.88%"></i><i style="left:60.47%"></i><i style="left:72.09%"></i><i style="left:86.05%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="44" value="1" aria-label="分镜进度">
@@ -518,6 +523,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"21","practice":{"section":3,"answer":2,"hint":"题目可以作为输入。圈出回答里的每个字母和停笔信号。","why":"依次预测回答里的 x、y 和结束符，共三个目标。题目的两个字母仍在输入中。"},"total":44,"sectionCount":6,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":1,"label":"从文本里取得下一片的目标","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":2,"label":"换成「要求＋示范回答」","first":10,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-275\" y=\"-165\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-240 -65 L240 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">复制练习\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"14.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">要求：抄写 abcd\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">示范：abcd\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"哪些位置直接计入损失","first":15,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"用同一条练习，再算一次损失","first":26,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-275\" y=\"-165\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-240 -65 L240 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">复制练习\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"14.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">要求：抄写 abcd\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">示范：abcd\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":5,"label":"遮掉的是成绩，还是输入","first":31,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":6,"label":"选读：这次小实验怎样留下记录","first":37,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":43,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"predict":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"demos":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"mask":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"update":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"challenge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"lab":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"从续写到按要求回答，中间训练了什么？","kind":"title","chars":18,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"「请把 abcd 原样抄写出来。」","kind":"text","chars":15,"section":0},{"scene":"open","step":1,"cam":"desk","html":"假如 AI 接着写「抄写要保持字迹工整」，这句话读得通，可你纸上要的四个字母一个也没拿到。抄写题的好处是，照着原文就能核对。","kind":"text","chars":60,"section":0},{"scene":"open","step":2,"cam":"desk","html":"这里用的语言模型会根据已有文字，一片一片往下接。现在换个座位，来给它出练习题。要让它学着按要求回答，你会把哪段文字给它看，又给它写的哪几片打分？","kind":"text","chars":72,"section":0},{"scene":"predict","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>从文本里取得下一片的目标\u003c/span>","kind":"h2","chars":12,"section":1},{"scene":"predict","step":1,"cam":"desk","html":"出第一道题，只要一句现成的话。先盖住后半句，让模型给接下来可能出现的文字片段（token）各算一个概率。揭开下一片，就有了核对的答案。","kind":"text","chars":67,"section":1},{"scene":"predict","step":2,"cam":"desk","html":"例如，文本是「今天／下雨／了／。」把它向后错开一格，就有「今天」后预测「下雨」、「今天／下雨」后预测「了」等练习。","kind":"text","chars":57,"section":1},{"scene":"predict","step":3,"cam":"desk","html":"假如原文的下一片是「了」，模型却只给它很小的概率，这一题就要多扣分。训练时用一个数来衡量这种偏差，叫损失。程序根据损失，调整模型里用来算预测的一些数；这些可调的数叫参数。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":88,"section":1},{"scene":"predict","step":4,"cam":"desk","html":"在这条路线里，先用大量文本做这样的学习，叫作预训练。","kind":"text","chars":26,"section":1},{"scene":"predict","step":5,"cam":"desk","html":"练习材料里有问答，有故事，也有错误的说法。模型从中学到词句和格式的规律，有时也能照要求回答。不过，遇到「请把 abcd 原样抄写出来」，接一段关于抄写的议论，在文字上也说得通。怎样让它多练一练我们期待的答法？","kind":"text","chars":102,"section":1},{"scene":"demos","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>换成「要求＋示范回答」\u003c/span>","kind":"h2","chars":11,"section":2},{"scene":"demos","step":1,"cam":"desk","html":"另一种数据组织方式，把指令与希望出现的回答配成一组。例如：要求「请把 abcd 原样抄写出来」，示范回答「abcd」。再加入翻译、概括、按指定格式填写等不同任务的示范，展示在这些条件下应怎样回答。","kind":"text","chars":96,"section":2},{"scene":"demos","step":2,"cam":"desk","html":"在预训练模型上，用这样的示范继续训练，是监督微调的一种用法，常缩写为 SFT。InstructGPT 研究就先收集人写的示范，再用它们继续训练模型。\u003cspan class=\"cite\">〔2〕\u003c/span>关键不只是把指令放在前面，还要给出希望模型学着生成的回答。","kind":"text","chars":104,"section":2},{"scene":"demos","step":3,"cam":"desk","html":"图 1  两种样本都能采用下一 token 预测。指令样本明确区分给定要求与示范回答，不等于更换了全部模型结构。","kind":"caption","chars":51,"section":2},{"scene":"demos","step":4,"cam":"desk","html":"回答示范还需要质量检查。若示范把「原样抄写」答成「dcba」，训练程序不会仅凭降低模仿损失，就自动知道这违反了要求。数据和目标怎样设计，会影响模型被推动着学习什么。","kind":"text","chars":82,"section":2},{"scene":"mask","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>哪些位置直接计入损失\u003c/span>","kind":"h2","chars":10,"section":3},{"scene":"mask","step":1,"cam":"desk","html":"一种常见设置，只给回答 token 的预测计损失。指令照常交给模型，但不要求它也学着生成用户说的每一句话。有些实现会给整个序列计分，所以「SFT 永远只算回答」并不准确。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":85,"section":3},{"scene":"mask","step":2,"cam":"desk","html":"用配套程序的一条小序列看清位置：&lt;abcd|abcd&gt;。在这个教学词表里，每个符号各占一个 token，&lt; 是开头，| 分开给定部分与回答，&gt; 是结束。它表示一条复制练习，不是任何真实聊天产品的统一格式。","kind":"text","chars":98,"section":3},{"scene":"mask","step":3,"cam":"desk","html":"如果把全部下一片预测都计分，一共有 10 个目标：a b c d | a b c d &gt;。","kind":"text","chars":34,"section":3},{"scene":"mask","step":4,"cam":"desk","html":"如果只计回答区间，则计后面的 a b c d &gt;，共 5 项，包括学会结束的标记。","kind":"text","chars":34,"section":3},{"scene":"mask","step":5,"cam":"desk","html":"用纸盖住竖线右边的 abcd&gt;。模型刚读到 |，就得猜下一片。","kind":"text","chars":29,"section":3},{"scene":"mask","step":6,"cam":"desk","html":"揭开第一个 a，这时才有答案给刚才那一猜打分。","kind":"text","chars":22,"section":3},{"scene":"mask","step":7,"cam":"desk","html":"等模型读到这个 a，它要猜的已经是 b 了。","kind":"text","chars":19,"section":3},{"scene":"mask","step":4,"cam":"desk","html":"图 2  十个预测位置的计分开关为 0、0、0、0、0、1、1、1、1、1。0 表示该项不直接计入损失，1 表示计入；这不是注意力遮罩。","kind":"caption","chars":62,"section":3},{"scene":"mask","step":8,"cam":"desk","html":"这些开关叫损失掩码，可以理解为「哪些预测列入这次成绩」。刚才盖住后文的纸管的是“能看哪里”，模型里起这个作用的叫因果遮罩。图里的计分开关管的是“哪一猜算成绩”。","kind":"text","chars":80,"section":3},{"scene":"mask","step":9,"cam":"desk","html":"不为指令侧的预测计分，指令仍然要读。模型可以通过注意力利用它来回答，回答的损失也可能沿着这些计算影响参数。如果直接删掉指令，模型收到的问题就变了。","kind":"text","chars":73,"section":3},{"scene":"update","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>用同一条练习，再算一次损失\u003c/span>","kind":"h2","chars":13,"section":4},{"scene":"update","step":1,"cam":"desk","html":"现在用同一道抄写题做两遍。第一遍算完损失，程序按这次结果调整参数。再把原题交给它，按原来的五个位置计分。这样就能看见，改了参数以后，同一道题的成绩变了多少。","kind":"text","chars":78,"section":4},{"scene":"update","step":2,"cam":"desk","html":"配套小程序实际做了一次这样的更新。同一条复制练习的回答区间损失，从约 2.017 降到 2.010。变的是参与计算的参数，没有人把目标「abcd」偷偷改成模型第一次给出的结果。","kind":"text","chars":85,"section":4},{"scene":"update","step":3,"cam":"desk","html":"这次更新只让同一条练习的计分结果改善了一点，还看不出模型能否完成新指令。这个小网络没有经历完整的预训练和指令微调；我们用它看清哪些位置计分、参数怎样更新。新任务做得怎样，还得另出题检查。","kind":"text","chars":93,"section":4},{"scene":"update","step":4,"cam":"desk","html":"与之相对，只把提问改得更清楚，或在输入里放几组示范，而不运行参数更新，属于改变提示与上下文。它可以改变这一次的输出，但不能把这项操作称为已经微调了模型。","kind":"text","chars":76,"section":4},{"scene":"challenge","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>遮掉的是成绩，还是输入\u003c/span>","kind":"h2","chars":11,"section":5},{"scene":"challenge","step":1,"cam":"desk","html":"请检查三个判断：「指令侧不计损失，所以可以把指令删掉」「改了提示词，就完成了 SFT」「这条复制样本损失下降，说明新问题都能答对」。","kind":"text","chars":65,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"三个判断都越过了证据。第一句混淆计分和读取；第二句没有发生参数训练；第三句把单条训练样本的变化外推到了新任务。能指出差别，比只记住一个 SFT 缩写更有用。","kind":"text","chars":76,"section":5,"reveal":true},{"scene":"challenge","step":2,"cam":"desk","html":"监督微调可以引导模型学习示范中的回答方式，却不会让一段回答自动获得现实证据。示范不完整、事实过时或换一种问法，都仍需要检查。后续还可以学习人类偏好等训练方法，常见的 RLHF 就属于这类延伸；本篇没有运行它。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":105,"section":5},{"scene":"challenge","step":3,"cam":"desk","html":"从续写到按要求回答，改变的是训练资料如何组织、目标怎样选择，以及参数怎样据此调整。看懂这几步之后，下一期再问一个运行问题：已经学好的模型每接一片文字，有哪些计算可以复用？","kind":"text","chars":85,"section":5},{"scene":"lab","step":0,"cam":"desk","html":"\u003cb class=\"no\">6\u003c/b>\u003cspan>选读：这次小实验怎样留下记录\u003c/span>","kind":"h2","chars":14,"section":6},{"scene":"lab","step":1,"cam":"desk","html":"固定样本为 &lt;abcd|abcd&gt;，十个下一 token 预测位置从 0 起编号，只选索引 5—9 计损失。","kind":"text","chars":47,"section":6},{"scene":"lab","step":2,"cam":"desk","html":"程序用学习率 0.01 更新一次参数，损失由 2.0167406472189926 变为 2.010323355708571；上文只保留三位小数。","kind":"text","chars":68,"section":6},{"scene":"lab","step":3,"cam":"desk","html":"被遮掉的预测分数没有直接损失梯度，输入仍可通过注意力影响回答计算。","kind":"text","chars":33,"section":6},{"scene":"lab","step":4,"cam":"desk","html":"实现与固定结果见训练、缓存与专家路由实验说明。","kind":"text","chars":23,"section":6},{"scene":"lab","step":5,"cam":"desk","html":"它不是完整大模型训练，也没有测新指令的完成率。InstructGPT 原研究在监督微调之后还进行了回答比较、奖励建模及强化学习，这些阶段没有在本实验中实现，原研究整条路线的结果也不能都归给 SFT。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":100,"section":6},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":7,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -670,6 +714,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -808,7 +854,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -835,6 +887,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -1002,6 +1055,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1110,6 +1164,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1126,6 +1181,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

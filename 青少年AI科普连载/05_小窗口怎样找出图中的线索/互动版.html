@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -415,7 +420,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:9.62%"></i><i style="left:36.54%"></i><i style="left:61.54%"></i><i style="left:82.69%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="53" value="1" aria-label="分镜进度">
@@ -510,6 +515,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"05","practice":{"section":2,"answer":0,"hint":"窗口移动时，模板里的权重有没有换？","why":"两次用同一套权重，输入也逐格相同，所以分数相同。它们在特征图上占的位置不同。"},"total":53,"sectionCount":4,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-135\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-135\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-135\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003c/svg>"},{"num":1,"label":"先让九个格子算一次分","first":5,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-135\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-90\" y=\"-90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"-90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">1\u003c/tspan>\u003c/text>\u003crect x=\"45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"90\" y=\"-90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-135\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-90\" y=\"0\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">1\u003c/tspan>\u003c/text>\u003crect x=\"45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"90\" y=\"0\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-135\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-90\" y=\"90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">1\u003c/tspan>\u003c/text>\u003crect x=\"45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"90\" y=\"90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":2,"label":"把同一个模板挪过去","first":19,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-175\" y=\"-105\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-105\" y=\"-105\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-35\" y=\"-105\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"35\" y=\"-105\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"105\" y=\"-105\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-175\" y=\"-35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-105\" y=\"-35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-35\" y=\"-35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"35\" y=\"-35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"105\" y=\"-35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-175\" y=\"35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-105\" y=\"35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-35\" y=\"35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"35\" y=\"35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"105\" y=\"35\" width=\"70\" height=\"70\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-171\" y=\"-101\" width=\"202\" height=\"202\" rx=\"0\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"10\" stroke-linejoin=\"round\"/>\u003c/svg>"},{"num":3,"label":"模板里的数字从哪里来","first":32,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-135\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-90\" y=\"-90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"-90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">0.5\u003c/tspan>\u003c/text>\u003crect x=\"45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"90\" y=\"-90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-135\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-90\" y=\"0\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">0.5\u003c/tspan>\u003c/text>\u003crect x=\"45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"90\" y=\"0\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-135\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"-90\" y=\"90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003crect x=\"-45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">0.5\u003c/tspan>\u003c/text>\u003crect x=\"45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003ctext x=\"90\" y=\"90\" font-size=\"46.800000000000004\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"90\" dy=\"0\">0\u003c/tspan>\u003c/text>\u003c/svg>"},{"num":4,"label":"小窗口也有看不到的地方","first":43,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"-135\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"45\" y=\"-135\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-135\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"45\" y=\"-45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-135\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"-45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003crect x=\"45\" y=\"45\" width=\"90\" height=\"90\" rx=\"0\" fill=\"#203845\" stroke=\"#203845\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\u003cg transform=\"translate(165 -100) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"50\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.33) rotate(0) scale(1.32)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":52,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"score":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"scan":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"learn":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"bounds":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"一个小窗口，怎样找出图里的线索？","kind":"title","chars":16,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"一条竖线从图片左边挪到右边，我们通常仍认得它。可在电脑收到的数值表里，黑格的位置已经变了。","kind":"text","chars":45,"section":0},{"scene":"open","step":1,"cam":"desk","html":"怎样让它无论出现在左边还是右边，都能被同一种办法检查？","kind":"text","chars":27,"section":0},{"scene":"open","step":2,"cam":"desk","html":"卷积神经网络，简称 CNN，用到的一项办法是：拿同一小组数，反复处理不同区域。这涉及两个概念——局部计算和权重共享。","kind":"text","chars":57,"section":0},{"scene":"open","step":3,"cam":"desk","html":"先让一个小窗口算几次分，它们就容易理解了。","kind":"text","chars":21,"section":0},{"scene":"score","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>先让九个格子算一次分\u003c/span>","kind":"h2","chars":10,"section":1},{"scene":"score","step":1,"cam":"desk","html":"约定黑格记1、白格记0。","kind":"text","chars":12,"section":1},{"scene":"score","step":2,"cam":"desk","html":"再做一张3×3的模板：中间一列全是1，其余六格为0。","kind":"text","chars":26,"section":1},{"scene":"score","step":3,"cam":"desk","html":"模板里的这些数叫权重，决定各个位置怎样参与计算。","kind":"text","chars":24,"section":1},{"scene":"score","step":4,"cam":"desk","html":"把模板盖在同样大小的图块上，对应位置相乘，最后把九个乘积相加，得到一个响应分数。","kind":"text","chars":40,"section":1},{"scene":"score","step":5,"cam":"desk","html":"若图块正好是一条居中的竖线，模板中间的三个1分别乘到三个黑格，得到1、1、1；另外六格都乘以0。总分便是3。","kind":"text","chars":54,"section":1},{"scene":"score","step":6,"cam":"desk","html":"换成只有中心一个黑点的图块，中间三个位置的乘积变成0、1、0，总分为1。","kind":"text","chars":36,"section":1},{"scene":"score","step":7,"cam":"desk","html":"再换成一条居中的横线，与模板重合的也只有中心，总分仍为1。","kind":"text","chars":29,"section":1},{"scene":"score","step":8,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 中间一列为1的模板，分别与四种图块逐格相乘再求和。全黑图块也得3分。","kind":"caption","chars":36,"section":1},{"scene":"score","step":9,"cam":"desk","html":"先别把3分当成“认出了竖线”。","kind":"text","chars":15,"section":1},{"scene":"score","step":10,"cam":"desk","html":"看看图1的全黑图块：中间一列也全是1，照样得3分。","kind":"text","chars":25,"section":1},{"scene":"score","step":11,"cam":"desk","html":"这个模板能检查中间是否竖着排满黑格，却没检查两边是不是空白，更判断不了线条属于字母、窗框还是别的东西。","kind":"text","chars":51,"section":1},{"scene":"score","step":12,"cam":"desk","html":"卷积层也用到这种“先乘再加”的计算。","kind":"text","chars":18,"section":1},{"scene":"score","step":13,"cam":"desk","html":"严格按数学名称，深度学习中常用的是不翻转模板的互相关；许多软件仍把它称作卷积。本文沿用这个常见叫法。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":53,"section":1},{"scene":"scan","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>把同一个模板挪过去\u003c/span>","kind":"h2","chars":9,"section":2},{"scene":"scan","step":1,"cam":"desk","html":"现在把画面加宽，变成3行5列。每一行都写成0、1、0、0、0，也就是第2列有一条完整竖线。","kind":"text","chars":45,"section":2},{"scene":"scan","step":2,"cam":"desk","html":"模板先盖住第1至3列。窗口中心对准竖线，得3分。","kind":"text","chars":24,"section":2},{"scene":"scan","step":3,"cam":"desk","html":"向右移一格，盖第2至4列；此时竖线落在模板的左列，那一列权重全为0，得0分。","kind":"text","chars":38,"section":2},{"scene":"scan","step":4,"cam":"desk","html":"再右移一格，盖第3至5列，窗口内全白，仍得0分。","kind":"text","chars":24,"section":2},{"scene":"scan","step":5,"cam":"desk","html":"把三次结果按窗口的位置排好，就得到一行特征图：3、0、0。它除了留下分数，还留下了“高分出现在什么位置”。","kind":"text","chars":53,"section":2},{"scene":"scan","step":6,"cam":"desk","html":"\u003cb class=\"fig\">图2\u003c/b> 窗口依次覆盖第1至3、2至4、3至5列。步长为1、不补边；原图平移后，特征图的高分位置相应移动。","kind":"caption","chars":50,"section":2},{"scene":"scan","step":7,"cam":"desk","html":"接着，把竖线从原图第2列移到第3列，其他规则不变。三个窗口的分数依次成为0、3、0。","kind":"text","chars":42,"section":2},{"scene":"scan","step":8,"cam":"desk","html":"高分也右移了一格。原图改变后，特征图跟着改变，位置关系仍然对应。","kind":"text","chars":32,"section":2},{"scene":"scan","step":9,"cam":"desk","html":"这里每次移动一格，叫步长为1；只让窗口待在图内，没有往边缘外补格子，所以横向恰好能放三次。","kind":"text","chars":45,"section":2},{"scene":"scan","step":10,"cam":"desk","html":"这些都是计算规则的一部分。步长变大、边缘补上不同数值，得到的特征图就可能不同。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":42,"section":2},{"scene":"scan","step":11,"cam":"desk","html":"每到一个新位置，模板里的数都不用另换一套。左边、中间、右边重复使用相同的九个权重，这就叫权重共享。","kind":"text","chars":49,"section":2},{"scene":"scan","step":12,"cam":"desk","html":"对于这里单通道、3×3的计算，检查的位置更多，也不需要为每个位置另存九个权重。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":42,"section":2},{"scene":"learn","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>模板里的数字从哪里来\u003c/span>","kind":"h2","chars":10,"section":3},{"scene":"learn","step":1,"cam":"desk","html":"不过，目前的模板是人手工填好的，程序还没有学习。要走到会学习的 CNN，得把模板里的数交给训练来调整。","kind":"text","chars":50,"section":3},{"scene":"learn","step":2,"cam":"desk","html":"真实 CNN 中，这类小模板通常叫滤波器，里面的权重可以交给训练调整。","kind":"text","chars":33,"section":3},{"scene":"learn","step":3,"cam":"desk","html":"本系列第 4 篇只调一个b，这里要调整模板中的一组数：网络对样本作出预测，用损失衡量与目标的差距，再更新权重。","kind":"text","chars":53,"section":3},{"scene":"learn","step":4,"cam":"desk","html":"原来是0或1的位置，可以变成其他数，也可以为负；同一滤波器在不同位置的使用，共同影响它的更新。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":50,"section":3},{"scene":"learn","step":5,"cam":"desk","html":"这些权重也不只是简单的“算进去”或“不算进去”。正权重可以增加某种响应，负权重可以抵消响应。","kind":"text","chars":46,"section":3},{"scene":"learn","step":6,"cam":"desk","html":"例如，只把原模板的三个1都改成0.5，完整竖线便得到1.5分，中心黑点得到0.5分。","kind":"text","chars":42,"section":3},{"scene":"learn","step":7,"cam":"desk","html":"分数大小随着权重变化，不能直接比较不同模板的分数，把较大的数当成更可靠的判断。","kind":"text","chars":39,"section":3},{"scene":"learn","step":8,"cam":"desk","html":"真实的卷积层往往不止一个滤波器。各个滤波器产生自己的特征图，后续层再组合这些响应。这样，局部的变化才有机会成为判断更复杂形状的材料。","kind":"text","chars":66,"section":3},{"scene":"learn","step":9,"cam":"desk","html":"这些组合并没有一份固定的“先找胡须、再找耳朵、最后认猫”清单。不同训练数据、结构与任务会产生不同表示；也不能随意给每个滤波器起一个人能理解的名字。","kind":"text","chars":73,"section":3},{"scene":"learn","step":10,"cam":"desk","html":"2012年的AlexNet研究展示了多层卷积网络在大规模图像分类中的效果，所用模型远比这里的一张模板复杂。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":56,"section":3},{"scene":"bounds","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>小窗口也有看不到的地方\u003c/span>","kind":"h2","chars":11,"section":4},{"scene":"bounds","step":1,"cam":"desk","html":"图1中“全黑”和“竖线”同得3分，是一个值得记住的提醒：一次局部计算可能分不开不同情况。","kind":"text","chars":44,"section":4},{"scene":"bounds","step":2,"cam":"desk","html":"增加其他滤波器、组合更大范围的信息，可能有帮助，但能否区分仍要看训练和测试。","kind":"text","chars":38,"section":4},{"scene":"exercise","step":0,"cam":"desk","html":"也可以手动改一张模板，看看“检查两边”会带来什么。保留中间一列的三个1，把两侧六个0都改成－1。","kind":"text","chars":48,"section":4},{"scene":"exercise","step":1,"cam":"desk","html":"居中竖线的两侧是白格0，新分数仍为3；全黑图块的两侧也有黑格，分数便是3－6＝－3。这张新模板分开了刚才那两个图块，但仍是人设计的算例，不能据此说训练已经成功，也不能保证它能处理所有线条。","kind":"text","chars":94,"section":4,"reveal":true},{"scene":"bounds","step":3,"cam":"desk","html":"移动也有边界。如果竖线被移出画面，输入已经丢掉它的一部分；若移动后恰好避开较大步长采到的位置，响应也会改变。","kind":"text","chars":54,"section":4},{"scene":"bounds","step":4,"cam":"desk","html":"旋转、缩放、噪声更不是简单的平移。因此，不能由“权重共享”直接推出“怎么移动都认得对”。","kind":"text","chars":44,"section":4},{"scene":"bounds","step":5,"cam":"desk","html":"回头看整个过程：小窗口在各处重复计算，特征图按位置记下响应，训练调整窗口里的权重。","kind":"text","chars":41,"section":4},{"scene":"bounds","step":6,"cam":"desk","html":"以后再听到“AI 在图里找线索”，就可以顺着这三步，看看它究竟算了什么。","kind":"text","chars":35,"section":4},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -662,6 +706,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -800,7 +846,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -827,6 +879,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -994,6 +1047,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1102,6 +1156,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1118,6 +1173,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

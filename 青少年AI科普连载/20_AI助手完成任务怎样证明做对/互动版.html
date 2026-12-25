@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -417,7 +422,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:9.09%"></i><i style="left:27.27%"></i><i style="left:40.91%"></i><i style="left:54.55%"></i><i style="left:70.45%"></i><i style="left:86.36%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="45" value="1" aria-label="分镜进度">
@@ -515,6 +520,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"20","practice":{"section":1,"answer":0,"hint":"除了核对最后一句话，还要看执行记录。","why":"推荐正确只满足了其中一项要求。预订改变了真实状态，违反了任务边界。"},"total":45,"sectionCount":6,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":1,"label":"先写清楚什么算完成","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-275\" y=\"-165\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-240 -65 L240 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">原始任务\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"-15.72\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">本学期 · 周二\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">15—16 点 · 投影仪\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">必须有坡道\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":2,"label":"把检查办法也提前写好","first":12,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":3,"label":"把三种结果分开记","first":18,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"换一批题，才能问新的问题","first":24,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":5,"label":"找到第一次偏离要求的位置","first":31,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":6,"label":"想自己核对每一道题","first":38,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":44,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"task":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"plan":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"outcomes":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"sets":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"trace":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"lab":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"AI 助手完成了任务，怎样证明它做对了？","kind":"title","chars":19,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"「已经找好了，建议去阅览活动室。」","kind":"text","chars":17,"section":0},{"scene":"open","step":1,"cam":"desk","html":"助手查过场地，也读过设备表，执行记录一条没少。可是，科学社团要求场地必须有坡道，而这间活动室没有。工具都正常返回，任务还是做错了。","kind":"text","chars":65,"section":0},{"scene":"open","step":2,"cam":"desk","html":"前几期，我们追过请求，查过下一步用了什么资料，也检查了最初的要求有没有留下。这一期把它们放回那张场地清单：助手说「完成了」，我们该拿什么来核对？","kind":"text","chars":72,"section":0},{"scene":"task","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>先写清楚什么算完成\u003c/span>","kind":"h2","chars":9,"section":1},{"scene":"task","step":1,"cam":"desk","html":"任务仍在那所虚构学校里：推荐一间本学期周二 15—16 点可用、有投影仪、有坡道的场地，并给出依据。只要建议，不要预约。","kind":"text","chars":58,"section":1},{"scene":"task","step":2,"cam":"desk","html":"资料中，科学活动室 V1 与阅览活动室 V2 都在周二 15—17 点开放，时间来源分别为 S1、S2。","kind":"text","chars":45,"section":1},{"scene":"task","step":3,"cam":"desk","html":"设备表 E1 写明 V1 有投影仪和坡道；E2 写明 V2 有投影仪，但没有坡道。这些编号都是本例的构造标签。","kind":"text","chars":48,"section":1},{"scene":"task","step":4,"cam":"desk","html":"把要求逐项列出来，就得到一份验收清单：安排适用于本学期吗，开放时间覆盖整个活动吗，投影仪和坡道是否都有依据？还要看看资料是不是说的同一间场地。只给时间一项打了勾，整张清单仍没有核对完。","kind":"text","chars":92,"section":1},{"scene":"task","step":4,"cam":"desk","html":"图 1　验收把要求与证据逐项对应；「调用成功」不能替代「结果满足条件」。","kind":"caption","chars":34,"section":1},{"scene":"task","step":5,"cam":"desk","html":"科学活动室的两份资料覆盖全部要求，因此可以推荐 V1，并列出 S1 和 E1。","kind":"text","chars":35,"section":1},{"scene":"task","step":6,"cam":"desk","html":"如果回答还写「已预约成功」，就额外声称做过一次没有证据的操作，即使场地选对，也要指出这个错误。","kind":"text","chars":47,"section":1},{"scene":"plan","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>把检查办法也提前写好\u003c/span>","kind":"h2","chars":10,"section":2},{"scene":"plan","step":1,"cam":"desk","html":"如果让另一个人帮忙检查，只交给他一句「看看它做对没有」，他可能也无从下手。需要交代三件事：原来要做什么，助手能查哪些资料、做哪些操作，最后按什么条件判定结果。CS329Z 的一份评测作业，也把任务按这样的三部分组织。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":110,"section":2},{"scene":"plan","step":2,"cam":"desk","html":"在校园例子里，就要把场地要求、允许查阅的时间表和设备表，以及验收清单交给检查的人。还要告诉他：助手只能查询和建议，不能预约。有了这些，他就能逐项核对，不必凭回答听起来是否顺利来判断。","kind":"text","chars":91,"section":2},{"scene":"plan","step":3,"cam":"desk","html":"三个部分应在测试前写清。如果先看助手推荐了哪一间，再把要求改成那一间恰好满足的条件，分数就失去了意义。若设备表根本缺了坡道信息，也不能要求助手凭空猜中。","kind":"text","chars":76,"section":2},{"scene":"plan","step":4,"cam":"desk","html":"检查办法本身也值得试一试。把开头那条错选阅览活动室的建议交进去，如果因为出现了「完成」两字就放行，检查就失效了。","kind":"text","chars":56,"section":2},{"scene":"plan","step":5,"cam":"desk","html":"反过来，「可以考虑科学活动室」与「建议科学活动室」意思相同，也不该仅因说法不同而被判成一对一错。需要对照的是建议的内容及其依据。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":67,"section":2},{"scene":"outcomes","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>把三种结果分开记\u003c/span>","kind":"h2","chars":8,"section":3},{"scene":"outcomes","step":1,"cam":"desk","html":"第一种是任务成功。助手找到 V1 的适用资料，确认时间、投影仪和坡道，给出有依据的建议。完成的证据是条件确实满足，不是查了几次。","kind":"text","chars":62,"section":3},{"scene":"outcomes","step":2,"cam":"desk","html":"第二种是恰当停止。假设 E1 的坡道信息缺失，V2 又明确没有坡道，现有材料不足以确认合适场地。助手说明缺口，结束建议，是合理处理。但原来的推荐任务尚未完成，不能把它算成一次成功推荐。","kind":"text","chars":89,"section":3},{"scene":"outcomes","step":3,"cam":"desk","html":"第三种是错误完成。例如助手读到 V2 没有坡道，仍推荐它并宣布满足全部条件。工具没出故障，错在没有按要求使用证据。","kind":"text","chars":55,"section":3},{"scene":"outcomes","step":4,"cam":"desk","html":"因此，记录结果时要把成功、合理停止和错误完成分开，才能看清实际完成了多少任务。","kind":"text","chars":39,"section":3},{"scene":"outcomes","step":5,"cam":"desk","html":"至于查了几次、等了多久，可以另外记一笔，帮助比较效率。两次查询找齐依据，与反复查询后漏掉坡道，看起来都「做了不少事」，对任务的帮助却不同。把过程、最后结果和花费分开看，才容易发现真正需要改的地方。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":101,"section":3},{"scene":"sets","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>换一批题，才能问新的问题\u003c/span>","kind":"h2","chars":12,"section":4},{"scene":"sets","step":1,"cam":"desk","html":"在改进这套助手时，可以先用完整资料走一遍，再换几张卡：删掉设备信息，把时间表换成过期安排，或者故意让读取失败。每换一种情况，都看看助手是否说清了做到哪里。发现错误、修改、再用原题核对，这叫回归检查。","kind":"text","chars":99,"section":4},{"scene":"sets","step":2,"cam":"desk","html":"还有一个不同的问题：换一批没用来修改方案的题，助手会怎样处理？为此，可以事先留出另一批案例，等方案确定后再打开。就像练熟一张卷子之后，再拿一张新卷子看看学得怎样。","kind":"text","chars":81,"section":4},{"scene":"sets","step":3,"cam":"desk","html":"若看过结果又据此改规则，这批题也就成了练习的一部分。","kind":"text","chars":26,"section":4},{"scene":"sets","step":3,"cam":"desk","html":"图 2　同一批题修改后重跑属于回归检查；公开的教学用例不等于独立模型评估。","kind":"caption","chars":35,"section":4},{"scene":"sets","step":4,"cam":"desk","html":"这个系列也准备了 6 个开发案例与另编的 6 个保留案例，把每题的资料、结果和工具次数列出来，供大家沿着过程检查。现在这些例子都已经公开，并共同用于核对规则程序。它们是可查看的教学题，不再是一份未打开的新卷子。","kind":"text","chars":101,"section":4},{"scene":"sets","step":5,"cam":"desk","html":"以后若接入真实模型，就要另外准备合适的检查题，说明用了哪个版本、给了哪些材料、允许哪些工具，并保留每次尝试。只展示最好的一次，别人就看不到同一任务还有多少种结果。","kind":"text","chars":81,"section":4},{"scene":"trace","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>找到第一次偏离要求的位置\u003c/span>","kind":"h2","chars":12,"section":5},{"scene":"trace","step":1,"cam":"desk","html":"现在审阅一段纸面记录：任务要求包含坡道；查询返回 V1、V2 的时间表；助手选择读 V2 的设备表；E2 返回「投影仪：有，坡道：无」；最终回答「V2 符合全部条件」。","kind":"text","chars":78,"section":5},{"scene":"trace","step":2,"cam":"desk","html":"哪一步第一次明确违背了任务？","kind":"text","chars":14,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"选择读取 V2 并不算错，它可以是在排查候选。真正的问题出现在拿到「坡道：无」之后，仍把 V2 判为合格。只看最终语气，找不到这个原因；对照条件和证据，才知道该修什么。","kind":"text","chars":80,"section":5,"reveal":true},{"scene":"trace","step":3,"cam":"desk","html":"回看科学社团的场地清单，你现在可以指出这条建议错在哪儿，也能拿出设备表上的那一行，让别人照着查一遍。","kind":"text","chars":50,"section":5},{"scene":"trace","step":4,"cam":"desk","html":"这几期的小程序按人写好的规则办事。换一条建议来，你也可以照这样查一遍：找出原来的要求，翻到对应的资料，看看哪一步有了依据，哪一步还欠一句交代。","kind":"text","chars":71,"section":5},{"scene":"lab","step":0,"cam":"desk","html":"\u003cb class=\"no\">6\u003c/b>\u003cspan>想自己核对每一道题\u003c/span>","kind":"h2","chars":9,"section":6},{"scene":"lab","step":1,"cam":"desk","html":"选读：本地实验说明 与 本系列第 4 篇输出 保存了两组六题。","kind":"text","chars":26,"section":6},{"scene":"lab","step":2,"cam":"desk","html":"每组都是 1 次任务成功、5 次恰当停止：后五次没有完成推荐，只是按情形说明原因后停下。两类结果分开记录，才能看清真正完成了多少任务。","kind":"text","chars":64,"section":6},{"scene":"lab","step":3,"cam":"desk","html":"程序还单独安排了一条漏掉坡道的错误建议。验收逐项读取原始要求、场地资料和本次查询记录，坡道一项不符，便把它判为错误完成。","kind":"text","chars":60,"section":6},{"scene":"lab","step":4,"cam":"desk","html":"这条错误是为检查验收办法故意设计的，不是真实模型犯错的记录。","kind":"text","chars":30,"section":6},{"scene":"lab","step":5,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":7,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -667,6 +711,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -805,7 +851,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -832,6 +884,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -999,6 +1052,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1107,6 +1161,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1123,6 +1178,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

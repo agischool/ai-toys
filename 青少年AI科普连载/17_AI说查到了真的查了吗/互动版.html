@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -418,7 +423,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:5.00%"></i><i style="left:20.00%"></i><i style="left:32.50%"></i><i style="left:45.00%"></i><i style="left:62.50%"></i><i style="left:75.00%"></i><i style="left:90.00%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="41" value="1" aria-label="分镜进度">
@@ -521,6 +526,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"17","practice":{"section":5,"answer":0,"hint":"计划写好后，工具有可能没运行，也有可能查错时间。","why":"先看工具有没有成功执行，再对照日期、时段和场地。记录里的空闲状态才是核对回答的依据。"},"total":41,"sectionCount":7,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":1,"label":"一句回答，还不是一次查找","first":2,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":2,"label":"把「帮我查一下」写成请求卡","first":8,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-275\" y=\"-165\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-240 -65 L240 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">Q1 · 查公告\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"14.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">设施：图书馆\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">适用期：本学期\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"先检查卡片，再执行","first":13,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"正常返回，也有不同结果","first":18,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-275\" y=\"-165\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-240 -65 L240 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">D1 · 本学期\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"14.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">工作日 12:00—18:00\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">周末闭馆\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":5,"label":"有调用记录，也要检查回答","first":25,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":6,"label":"用三张卡做一次判断","first":30,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.72) rotate(0) scale(2.89)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":7,"label":"想看程序怎样留下记录","first":36,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003crect x=\"-275\" y=\"-165\" width=\"550\" height=\"330\" rx=\"12\" fill=\"#ffffff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-240 -65 L240 -65\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ctext x=\"0\" y=\"-115\" font-size=\"44\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">Q1 · 查公告\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"14.64\" font-size=\"46\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">设施：图书馆\u003c/tspan>\u003ctspan x=\"0\" dy=\"60.72\">适用期：本学期\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":40,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M79.2 79.2 L178.2 178.2\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"110\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-60.50000000000001 -11 C-49.5 -55 -16.5 -77 16.5 -74.80000000000001\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"roles":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"request":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"gate":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"returns":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"check":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"challenge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"lab":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"AI 说「查到了」，真的查了吗？","kind":"title","chars":15,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"「我查到了，图书馆周二下午开放。」把这句回答遮住，翻开这次查找的记录。让一个本地程序去查校园公告，看看它带回了什么。","kind":"text","chars":58,"section":0},{"scene":"roles","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>一句回答，还不是一次查找\u003c/span>","kind":"h2","chars":12,"section":1},{"scene":"roles","step":1,"cam":"desk","html":"假设学校有一份公告 D1：「本学期图书馆工作日 12:00—18:00 开放，周末闭馆。」我们问本学期一个普通周二下午三点，按常规安排开不开门。","kind":"text","chars":69,"section":1},{"scene":"roles","step":2,"cam":"desk","html":"两名同学都答「开放」。一名刚读过 D1，另一名记得上学期周二这个时候开过门。光看答案，你分不出谁核对了本学期的安排。","kind":"text","chars":57,"section":1},{"scene":"roles","step":3,"cam":"desk","html":"把查找过程分开看。你问“周二下午开门吗”；负责组织语言的模型可以提出“请查本学期的图书馆公告”；执行程序检查这项请求，再让专门查公告的小程序去翻资料。这个能被程序叫来做事的小程序，就是这里的“工具”。","kind":"text","chars":100,"section":1},{"scene":"roles","step":4,"cam":"desk","html":"下面用同一份公告演示。请求和回答由人写好的规则产生，代演模型的角色。检查请求、查找公告这两步由程序实际执行，所以我们能翻开记录，看看它收到了什么、又交回了什么。","kind":"text","chars":80,"section":1},{"scene":"roles","step":3,"cam":"desk","html":"图 1　四个角色的分工。配套实验用预设请求代替模型的选择，其余校验、查找和返回由本地程序执行。","kind":"caption","chars":45,"section":1},{"scene":"request","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>把「帮我查一下」写成请求卡\u003c/span>","kind":"h2","chars":13,"section":2},{"scene":"request","step":1,"cam":"desk","html":"在我们的设计里，公告工具叫「查公告」。就像去服务台查一份安排，要先说清查哪处设施、哪个时期，它也需要收到这两个条件。","kind":"text","chars":58,"section":2},{"scene":"request","step":2,"cam":"desk","html":"这一次请求可以写成一张卡：请求编号 Q1，工具「查公告」，设施「图书馆」，适用期「本学期」。回来一份材料时，再看它对应哪张请求卡，就能把前后连起来。Q1 是本例安排的编号。","kind":"text","chars":84,"section":2},{"scene":"request","step":3,"cam":"desk","html":"为了让程序认出这张卡，工具名称和条件都要放在约定的位置。程序才能读出「查公告」「图书馆」「本学期」，不用从一大段聊天文字里猜模型想做什么。","kind":"text","chars":69,"section":2},{"scene":"request","step":4,"cam":"desk","html":"这样的分工也见于 CS329Z 的一份教学作业：学生要设计工具请求的格式，再让程序读取和检查。实际系统可以采用不同格式；共同要解决的，是把模型提出的动作交给程序处理。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":84,"section":2},{"scene":"gate","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>先检查卡片，再执行\u003c/span>","kind":"h2","chars":9,"section":3},{"scene":"gate","step":1,"cam":"desk","html":"执行程序拿到请求，先检查两件事：有没有这个工具，请求卡上的查找条件（工具参数）有没有按约定填好。","kind":"text","chars":48,"section":3},{"scene":"gate","step":2,"cam":"desk","html":"例如，模型把工具写成不存在的「查全部资料」，程序应返回工具未知。如果把必须填写的设施漏掉，就返回参数无效。这两种情况下，公告查找都不该发生。","kind":"text","chars":70,"section":3},{"scene":"gate","step":3,"cam":"desk","html":"通过检查后，程序才调用公告工具。工具可能正常返回，也可能在读取资料时出错。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":40,"section":3},{"scene":"gate","step":4,"cam":"desk","html":"请求写错了，要改请求；读取失败了，要处理工具故障。一律说成「没查到」，就藏起了问题发生在哪一步。","kind":"text","chars":48,"section":3},{"scene":"returns","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>正常返回，也有不同结果\u003c/span>","kind":"h2","chars":11,"section":4},{"scene":"returns","step":1,"cam":"desk","html":"沿着 Q1 看配套程序的结果：工具正常返回，给出公告 D1 的标题、适用期和原文。规则程序据此填入的回答是：「按 D1 的本学期常规安排，周二 15 点开放。」","kind":"text","chars":72,"section":4},{"scene":"returns","step":2,"cam":"desk","html":"这时我们能检查一条完整路线：问题中的设施和时期进入请求；请求经过校验；工具返回适用公告；回答使用公告里的时间。","kind":"text","chars":55,"section":4},{"scene":"returns","step":3,"cam":"desk","html":"再把问题换成「明年周二开放吗」。假设资料库没有明年的公告，工具也可以正常完成查询，却返回零条匹配。这里的「正常」指查找操作结束，不代表找到了答案。","kind":"text","chars":73,"section":4},{"scene":"returns","step":4,"cam":"desk","html":"合理回答应说明现有资料没有明年安排。拿本学期公告补出明年的结论，仍然越过了证据范围。","kind":"text","chars":42,"section":4},{"scene":"returns","step":5,"cam":"desk","html":"第三种情形是工具读取失败。助手应说明查询没有完成，而不能说「已经确认没有公告」。没能查完，与查完后没有匹配，是两件不同的事。","kind":"text","chars":62,"section":4},{"scene":"returns","step":6,"cam":"desk","html":"图 2　查找操作正常结束与是否有适用资料，需要分别判断。请求参数错误则会在查找之前被拦下。","kind":"caption","chars":43,"section":4},{"scene":"check","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>有调用记录，也要检查回答\u003c/span>","kind":"h2","chars":12,"section":5},{"scene":"check","step":1,"cam":"desk","html":"现在再加一个条件：「今天临时检修，周二 15 点还开放吗？」即使 Q1 成功取回 D1，也只能确认常规安排。D1 没有写检修期间如何处理，助手就不该用工作日开放时间保证现场一定开放。","kind":"text","chars":85,"section":5},{"scene":"check","step":2,"cam":"desk","html":"这时，调用记录告诉我们「取回了 D1」，问题还要求我们判断「D1 能回答检修安排吗」。查找和使用资料，是前后相接的两件事。","kind":"text","chars":59,"section":5},{"scene":"check","step":3,"cam":"desk","html":"可以按三个问题依次检查：有没有有效请求和执行结果？工具返回的材料是否覆盖问题中的条件？最后的每项事实能否从材料里得到支持？","kind":"text","chars":61,"section":5},{"scene":"check","step":4,"cam":"desk","html":"前两步都正常，最后一步仍可能出错。例如，公告写的是 18 点闭馆，回答却写成了 19 点。工具成功，不会把错误回答变成正确答案。","kind":"text","chars":60,"section":5},{"scene":"challenge","step":0,"cam":"desk","html":"\u003cb class=\"no\">6\u003c/b>\u003cspan>用三张卡做一次判断\u003c/span>","kind":"h2","chars":9,"section":6},{"scene":"challenge","step":1,"cam":"desk","html":"现在桌上有三张卡。第一张只有一句「我马上查」，第二张是通过格式检查的 Q1，第三张把 Q1 与返回的 D1 连起来。哪张能证明有了查找意图，哪张说明请求可以处理，哪张才让我们看到返回的材料？","kind":"text","chars":90,"section":6},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"依次看这三张卡，就能发现证据一步步增加：承诺之后要有请求，请求之后要有执行结果，材料取回之后还要检查它是否支持回答。","kind":"text","chars":58,"section":6,"reveal":true},{"scene":"challenge","step":2,"cam":"desk","html":"再把第三张卡换成「零条匹配」或「读取失败」，试着各写一句回答。前者可以说「这次查询没有找到匹配公告」，后者应说「查询没有完成」。若把后者也写成「没有公告」，就把尚未查明的事说成了已经确认。","kind":"text","chars":94,"section":6},{"scene":"challenge","step":3,"cam":"desk","html":"下一期，问题还会复杂一点：查到场地开放时间后，设备条件仍然未知。助手怎样接着查，又怎样知道该停下来？","kind":"text","chars":50,"section":6},{"scene":"lab","step":0,"cam":"desk","html":"\u003cb class=\"no\">7\u003c/b>\u003cspan>想看程序怎样留下记录\u003c/span>","kind":"h2","chars":10,"section":7},{"scene":"lab","step":1,"cam":"desk","html":"选读：配套输出中，Q1 正常返回 D1；Q2 正常查完但列表为空；Q3 漏填设施，未执行工具；Q4 遇到人为安排的读取故障。这些记录依次使用 ok、ok、invalid_args、tool_error 状态。故障用于检查分支，不是学校真实发生的故障。","kind":"text","chars":118,"section":7},{"scene":"lab","step":2,"cam":"desk","html":"代码里的「查公告」叫 search_announcements，设施与适用期叫 facility、period。","kind":"text","chars":54,"section":7},{"scene":"lab","step":3,"cam":"desk","html":"名称可以在 本地实验说明 和 保存的输出 中对照；运行方法也放在那里，不影响正文阅读。","kind":"text","chars":39,"section":7},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":8,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -673,6 +717,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -811,7 +857,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -838,6 +890,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -1005,6 +1058,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1113,6 +1167,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1129,6 +1184,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {

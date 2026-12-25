@@ -386,6 +386,11 @@ html:has(#practice[open]) { overflow: hidden }
 #prompt[data-result] { padding: 10px 14px; border-radius: 10px }
 #practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
 #revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+
+#resume { color: #085257; border-color: #80a9a7; background: var(--art-mint) }
+@media (max-width: 600px) {
+  #resume:not([hidden]) + .timeline:not(:focus-within), .foot:has(#seek:focus) #resume { display: none }
+}
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -416,7 +421,7 @@ html:has(#practice[open]) { overflow: hidden }
 </header>
 <div class="cap" id="capcard" role="status" aria-live="polite" aria-atomic="true"><p id="cap"></p></div>
 <footer class="foot">
-<p id="hint"></p>
+<p id="hint"></p><a class="pill" id="resume" hidden></a>
 <div class="timeline">
 <div class="track" aria-hidden="true"><i style="left:13.51%"></i><i style="left:27.03%"></i><i style="left:62.16%"></i><i style="left:81.08%"></i><i style="left:100.00%"></i></div>
 <input id="seek" type="range" min="1" max="38" value="1" aria-label="分镜进度">
@@ -517,6 +522,45 @@ html:has(#practice[open]) { overflow: hidden }
 </article>
 </main>
 <script type="application/json" id="stage-data">{"number":"09","practice":{"section":2,"answer":2,"hint":"先算每个数各自贡献了多少，再把两份贡献相加。","why":"2 × 0.75 ＋ 10 × 0.25 ＝ 1.5 ＋ 2.5 ＝ 4。权重更大的 2 把结果拉向了自己。"},"total":38,"sectionCount":4,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-145 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#ffcf62\" stroke=\"#137a7f\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(150 0) rotate(0) scale(1)\">\u003crect x=\"-85\" y=\"-85\" width=\"170\" height=\"170\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-85 -85 L85 85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cpath d=\"M-85 85 L85 -85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/g>\u003ctext x=\"-145\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-145\" dy=\"0\">小球\u003c/tspan>\u003c/text>\u003ctext x=\"150\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">盒子\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":1,"label":"一句话不能只看附近的词","first":5,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-145 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#ffcf62\" stroke=\"#137a7f\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(150 0) rotate(0) scale(1)\">\u003crect x=\"-85\" y=\"-85\" width=\"170\" height=\"170\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-85 -85 L85 85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cpath d=\"M-85 85 L85 -85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/g>\u003ctext x=\"-145\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-145\" dy=\"0\">小球\u003c/tspan>\u003c/text>\u003ctext x=\"150\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">盒子\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":2,"label":"先看一次已经算完的组合","first":10,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003ctext x=\"-170\" y=\"-80\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-170\" dy=\"0\">2 × 0.75\u003c/tspan>\u003c/text>\u003ctext x=\"170\" y=\"-80\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"170\" dy=\"0\">10 × 0.25\u003c/tspan>\u003c/text>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 -20 L-170 60 L-58.05 115.98\"/>\u003cpath d=\"M-60.27 105.22 L-50 120 L-67.99 120.65\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M170 -20 L170 60 L58.05 115.98\"/>\u003cpath d=\"M67.99 120.65 L50 120 L60.27 105.22\"/>\u003c/g>\u003ccircle cx=\"0\" cy=\"185\" r=\"72\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003ctext x=\"0\" y=\"185\" font-size=\"70\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">4\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"权重究竟从哪里来","first":23,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(1.1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"100\" fill=\"#ffcf62\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cpath d=\"M0 -18 L0 -82\" fill=\"none\" stroke=\"#203845\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#203845\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"顺着句子再走一步","first":30,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003crect x=\"-190\" y=\"-65\" width=\"380\" height=\"130\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">可用位置\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":37,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"context":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"weights":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"qkv":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"scope":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"evidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"这句话里的“它”，到底指谁？","kind":"title","chars":14,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"“小球没放进盒子，因为它太大了。”这里的“它”，通常指小球。","kind":"text","chars":30,"section":0},{"scene":"open","step":1,"cam":"desk","html":"把“大”换成“小”，读成“因为它太小了”，我们通常又会想到盒子。物品没换，只改一个字，指代理解就变了。","kind":"text","chars":51,"section":0},{"scene":"open","step":2,"cam":"desk","html":"模型也需要把散落在句子里的线索联系起来。注意力机制提供了一种办法：计算不同位置应占多少比重，再按这些权重组合信息。","kind":"text","chars":57,"section":0},{"scene":"open","step":3,"cam":"desk","html":"阅读提示：本篇只需要乘法和加法。先看懂两次加权计算，再认识查询、键和值。","kind":"text","chars":36,"section":0},{"scene":"context","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>一句话不能只看附近的词\u003c/span>","kind":"h2","chars":11,"section":1},{"scene":"context","step":1,"cam":"desk","html":"在上面的日常情境中，小球太大，或者盒子太小，都能解释“放不进去”。若只按距离，把“它”一律接到最近的“盒子”，第一句话就很容易解释错。","kind":"text","chars":67,"section":1},{"scene":"context","step":2,"cam":"desk","html":"这些句子展示的是通常的理解，不是永远只有一个答案的逻辑题。“大”和“小”在与什么比较，有没有额外背景，都可能影响解释。我们依靠的是整个情境，而不只是离“它”最近的词。","kind":"text","chars":83,"section":1},{"scene":"context","step":3,"cam":"desk","html":"图1并排展示这两种通常的句意理解。\u003cb class=\"fig\">图1\u003c/b> 一字之差改变通常的指代，图中仅展示句意分析。","kind":"text","chars":41,"section":1},{"scene":"context","step":4,"cam":"desk","html":"计算机处理词句时，会先把它们表示成一组组数字，也就是向量，再让一个位置的表示结合其他位置的信息。注意力负责其中的一种组合。早期的神经机器翻译研究，就用它让译文生成过程利用原句不同位置的表示。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":98,"section":1},{"scene":"weights","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>先看一次已经算完的组合\u003c/span>","kind":"h2","chars":11,"section":2},{"scene":"weights","step":1,"cam":"desk","html":"暂时放下句子，把两份待组合的信息缩成两个数：2和10。","kind":"text","chars":27,"section":2},{"scene":"weights","step":2,"cam":"desk","html":"假设给2分配0.75的权重，给10分配0.25。两份权重相加为1，组合结果就是：","kind":"text","chars":40,"section":2},{"scene":"weights","step":3,"cam":"desk","html":"2×0.75＋10×0.25＝1.5＋2.5＝4","kind":"text","chars":24,"section":2},{"scene":"weights","step":4,"cam":"desk","html":"现在信息仍是2和10，只交换权重。给2的权重变成0.25，给10的权重变成0.75，得到：2×0.25＋10×0.75＝0.5＋7.5＝8","kind":"text","chars":69,"section":2},{"scene":"weights","step":5,"cam":"desk","html":"两次都用了2和10，结果却从4变成8，因为第二次给10的比重更大。4和8都落在2与10之间：这里的权重非负、加起来等于1，加权结果就有这样的性质。\u003cb class=\"fig\">图2\u003c/b> 对2和10交换权重，组合结果由4变为8。","kind":"text","chars":95,"section":2},{"scene":"weights","step":6,"cam":"desk","html":"先分清这两个例子的分工：小球和盒子说明“为什么需要上下文”，2和10说明“怎样加权组合”。这些数不是小球、盒子的编码，4或8也不是指代答案，两者没有拼成一次真实模型实验。","kind":"text","chars":85,"section":2},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"试着把两个权重都改成 0.5，先算一次再核对：2×0.5＋10×0.5＝6。","kind":"text","chars":37,"section":2,"reveal":true},{"scene":"weights","step":10,"cam":"desk","html":"它落在 4 与 8 之间，因为两份信息获得了相同比重。只看这个结果，仍然无法回答“它”指谁；数值组合与指代理解之间，还隔着我们没有在玩具里实现的计算。","kind":"text","chars":71,"section":2},{"scene":"weights","step":7,"cam":"desk","html":"真实模型的每份信息通常包含许多数字。加权组合会对相应位置的数字逐项计算。","kind":"text","chars":36,"section":2},{"scene":"weights","step":8,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"weights","step":9,"cam":"desk","html":"得到的也是一组数字，它还要进入后续模块，才能参与生成文字或其他输出。注意力并不会在做完一次乘加后，直接交出一句“它指的是小球”。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":67,"section":2},{"scene":"qkv","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>权重究竟从哪里来\u003c/span>","kind":"h2","chars":8,"section":3},{"scene":"qkv","step":1,"cam":"desk","html":"真实模型里的权重，不需要人遇到一句话就手填一次。注意力层使用训练学到的参数，根据当前输入计算权重。输入或上下文变了，算出的权重也可能变。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":71,"section":3},{"scene":"qkv","step":2,"cam":"desk","html":"先想清三种分工：当前位置需要找什么信息，其他位置拿什么来参与匹配，匹配之后实际取用什么内容。在 Transformer 的一种标准做法里，每个位置的表示会分别变换成三类向量，叫查询、键和值，对应这三种计算分工。","kind":"text","chars":103,"section":3},{"scene":"qkv","step":3,"cam":"desk","html":"查询与各位置的键一起计算，得到匹配分数；再把分数转成非负、总和为1的权重，这一步叫 softmax。最后用权重把各位置的值组合起来。前面的 0.75 和 0.25 是人为给定的比重，这里才补上真实模型计算比重的一种方法。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":108,"section":3},{"scene":"qkv","step":4,"cam":"desk","html":"这里的 0.75 表示组合时分配的比重，不能直接读成“有 75% 的把握，代词指向这里”。它与本系列第 2 篇词表里下一 token 的候选概率，所在的位置和用途都不同。","kind":"text","chars":77,"section":3},{"scene":"qkv","step":5,"cam":"desk","html":"可以把过程记成“算匹配分数，再分配比重，最后组合信息”。“查询”和“注意力”在这里都是计算名称，不代表人的发问、专注或意识。","kind":"text","chars":62,"section":3},{"scene":"qkv","step":6,"cam":"desk","html":"同一个位置可以同时采用多组这样的计算，各自产生结果，再合在一起。这叫多头注意力。“多头”指多组可训练的变换，并不是给模型装了几个脑袋，也不保证每一组都能用“找主语”“找代词”这样清晰的标签命名。","kind":"text","chars":97,"section":3},{"scene":"scope","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>顺着句子再走一步\u003c/span>","kind":"h2","chars":8,"section":4},{"scene":"scope","step":1,"cam":"desk","html":"开头的“太大”和“太小”位于“它”的后面。","kind":"text","chars":21,"section":4},{"scene":"scope","step":2,"cam":"desk","html":"若模型能同时处理整句，这些后文也可以成为判断指代的线索；若模型正在从左往右续写，到“它”时后文还没出现，就不能提前使用。可以利用哪些位置，取决于具体模型和任务的限制。","kind":"text","chars":83,"section":4},{"scene":"scope","step":3,"cam":"desk","html":"因此，同一句话在不同任务中，信息可用的范围可能不同。“联系上下文”从来不等于“每个位置都随时看到整篇文字”。下一篇会把限制未来信息的遮罩放进完整的生成流程。","kind":"text","chars":78,"section":4},{"scene":"evidence","step":0,"cam":"desk","html":"不过，权重图展示的不是决策的全部原因。最后的答案还取决于取来的数值有多大、怎样组合，以及组合结果接下来经过了哪些计算。研究者也曾在多种语言任务中找到差别很大的注意力分布，却得到接近的预测。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":97,"section":4},{"scene":"evidence","step":1,"cam":"desk","html":"权重图可以帮助观察某一步怎样组合信息，但若想断言某个词造成了最终答案，还需要另外设计检验。仅凭一幅热力图，说“模型就是这样想的”，超出了图本身能支持的范围。","kind":"text","chars":78,"section":4},{"scene":"evidence","step":2,"cam":"desk","html":"注意力这个名字听起来很像人的专注，它在这里指的是一项具体计算：为允许使用的信息算出权重，再加权组合。组合之后能否解释对句子，还取决于其他模块、层与层的连接，以及整个模型的实际表现。","kind":"text","chars":90,"section":4},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true}]}</script>
+<script data-stage-source="progress.js">/* 目录与独立互动页共用。只存篇号、位置、阅读模式、时间和最近答题结果。 */
+function createReadingLog(getStorage) {
+  'use strict';
+  const prefix = 'ai-toys:v1:';
+  const key = (id, field) => prefix + id + ':' + field;
+  function read(id, field) {
+    try { return JSON.parse(getStorage().getItem(key(id, field))); }
+    catch (_) { return null; }
+  }
+  function write(id, field, value) {
+    try { getStorage().setItem(key(id, field), JSON.stringify(value)); return true; }
+    catch (_) { return false; }
+  }
+  function position(id, total) {
+    const item = read(id, 'position');
+    if (!item || !Number.isInteger(item.beat) || item.beat < 2 || item.beat > total ||
+        !['stage', 'read'].includes(item.mode) || !Number.isSafeInteger(item.time)) return null;
+    return item;
+  }
+  function result(id) {
+    const value = read(id, 'result');
+    return ['correct', 'retry'].includes(value) ? value : null;
+  }
+  function save(id, beat, mode) {
+    // 打开封面、从练习入口进入、回到开头都不应抹掉书签。
+    return beat > 1 && write(id, 'position', { beat, mode, time: Date.now() });
+  }
+  function clear(ids) {
+    try {
+      for (const id of ids) {
+        getStorage().removeItem(key(id, 'position'));
+        getStorage().removeItem(key(id, 'result'));
+      }
+      return true;
+    } catch (_) { return false; }
+  }
+  return { position, result, save, clear, prefix, answer: (id, value) => write(id, 'result', value) };
+}
+</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -669,6 +713,8 @@ html:has(#practice[open]) { overflow: hidden }
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
+  var log = createReadingLog(function () { return window.localStorage; });
+  var resume = $('#resume');
   var cur = -1;
   var playing = false;
   var timer = 0;
@@ -807,7 +853,13 @@ html:has(#practice[open]) { overflow: hidden }
     onward.hidden = !last;
     if (last && focused === btnNext) onward.focus({ preventScroll: true });
     if (!last && focused === onward) btnNext.focus({ preventScroll: true });
-    hint.hidden = i !== 0;
+    var saved = i === 0 && log.position(data.number, total);
+    resume.hidden = !saved;
+    if (saved) {
+      resume.href = '?' + saved.mode + formatBeatHash(saved.beat - 1);
+      resume.textContent = '续读第 ' + saved.beat + ' 拍';
+    }
+    hint.hidden = i !== 0 || !!saved;
     fullTextLinks.forEach(function (a) {
       a.href = '?read' + formatBeatHash(i);
     });
@@ -834,6 +886,7 @@ html:has(#practice[open]) { overflow: hidden }
     applyCamera(i, opts.instant || changed);
     applyHud(i);
     syncUrl(i);
+    queuePosition();
     schedule();
   }
 
@@ -1001,6 +1054,7 @@ html:has(#practice[open]) { overflow: hidden }
       if (button.hasAttribute('aria-disabled')) return;
       var correct = i === data.practice.answer;
       var result = correct ? 'correct' : 'retry';
+      log.answer(data.number, result);
       button.dataset.result = prompt.dataset.result = result;
       choices.forEach(function (option) {
         if (correct || option === button) option.setAttribute('aria-disabled', 'true');
@@ -1109,6 +1163,7 @@ html:has(#practice[open]) { overflow: hidden }
     else marker.scrollIntoView({ block: 'start' });
     textBeat = index;
     textOffset = window.scrollY;
+    queuePosition();
   }
 
   // 未滚动时原拍返回，同段的多拍不会丢失。滚动后从顶部可见的段落接着看。
@@ -1125,6 +1180,27 @@ html:has(#practice[open]) { overflow: hidden }
     }
     return index;
   }
+
+  // 只在位置变化时写入。离开前冲刷最后一次拖动，空闲的旧标签页不抢回书签。
+  var positionTimer = 0;
+  function queuePosition() {
+    clearTimeout(positionTimer);
+    positionTimer = setTimeout(flushPosition, 200);
+  }
+  function flushPosition() {
+    if (!positionTimer) return;
+    clearTimeout(positionTimer);
+    positionTimer = 0;
+    var index = mode() === 'read' ? currentTextBeat() : cur;
+    log.save(data.number, index + 1, mode());
+  }
+  window.addEventListener('scroll', function () {
+    if (mode() === 'read') queuePosition();
+  }, { passive: true });
+  window.addEventListener('pagehide', flushPosition);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) flushPosition();
+  });
 
   $$('[data-action]').forEach(function (el) {
     el.addEventListener('click', function (e) {
