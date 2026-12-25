@@ -11,6 +11,7 @@
     "test:stage:shots": "node .site/tests/stage-shots.cjs",
     "test:library:browser": "node .site/tests/library-browser.cjs",
     "test:continuation": "uv run --python 3.13 --with numpy==2.5.4 --with matplotlib==3.11.2 python -m unittest discover -s Python实现/source/continuation_mechanisms/tests -v",
+    "preview": "python3 .site/preview.py",
     "serve": "python3 -m http.server 4174 --bind 127.0.0.1 --directory .",
     "serve:experiments": "npm --prefix Python实现 run serve",
     "test:browser": "npm --prefix Python实现 run test:browser"

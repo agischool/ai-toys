@@ -59,10 +59,10 @@
 <p>学习记录只存在当前浏览器中。可在总览点击「清除本机记录」并确认。浏览器禁用存储时，阅读与练习仍可用。双击本地文件时，各页可能无法共享记录，建议使用下方的本地服务。</p>
 <p>顶部「全站」进入<a href="../../library.html">全站总览</a>。互动文章支持按篇号、标题和主题搜索，可用空格组合关键词，标题和主题没有匹配时会继续搜索摘要。<a href="../../%E5%B0%91%E5%B9%B4AI%E8%A7%82%E5%AF%9F%E5%AE%A4/index.html">五图观察</a>可按期号查找。点击图片放大，用左右方向键切图，按 Esc 退出。</p>
 <p>每篇旁的「排版与素材」提供正文、原图、封面与文案复制。若浏览器限制自动复制，按提示手动复制已选中的文本。</p>
-<p>要动手修改实验参数，先在仓库根目录启动 HTTP 服务。</p>
-<pre><code class="language-sh">npm run serve
+<p>要动手修改实验参数，先在仓库根目录启动 HTTP 服务。预览命令会校验并复制当前发布文件，只在本机提供这个副本，公众号回执、排期和 Git 目录不会随之提供。</p>
+<pre><code class="language-sh">npm run preview
 </code></pre>
-<p>打开 <a href="http://127.0.0.1:4174/">http://127.0.0.1:4174/</a>。Python 环境、独立运行、测试和输出保存方法见 <a href="Python%E5%AE%9E%E7%8E%B0/README.html">Python 项目说明</a>；公众号发布步骤见各系列 README。</p>
+<p>打开 <a href="http://127.0.0.1:4174/">http://127.0.0.1:4174/</a>。修改源文件后，重新构建并重启预览即可看到更新。开发时也可用 <code>npm run serve</code> 直接查看工作区，其中包括本地私有文件。Python 环境、独立运行、测试和输出保存方法见 <a href="Python%E5%AE%9E%E7%8E%B0/README.html">Python 项目说明</a>；公众号发布步骤见各系列 README。</p>
 <h2 id="修改与构建">修改与构建</h2>
 <p>在 Git 工作区使用 Python 3.11+ 和 Node.js 18+ 即可执行以下命令，无需安装 npm 依赖。</p>
 <pre><code class="language-sh">npm run build
