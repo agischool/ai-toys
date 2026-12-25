@@ -288,3 +288,11 @@ html:has(.viewer[open]) { overflow: hidden }
   .search::after { left: 21px }
   .toolbar { gap: 8px }
 }
+
+.practice-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 650; white-space: nowrap }
+.practice-link:hover { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 560px) {
+  .reading-list li { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; padding-left: 32px }
+  .reading-title { grid-column: 1 / -1; margin-left: -32px; padding: 12px 0 0 }
+  .reading-material { justify-self: start }
+}

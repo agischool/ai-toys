@@ -109,6 +109,30 @@ async function main() {
   }
   console.log('✓ 搜索目录中 24 篇标题唯一、全部直达可读取的互动 HTML，素材入口保留');
 
+  await page.setViewportSize({ width: 320, height: 640 });
+  const bank = require('../practice.json');
+  const quizzes = await page.locator('.practice-link').evaluateAll(nodes => nodes.map(n => n.href));
+  assert.equal(quizzes.length, links.length);
+  for (const [i, href] of quizzes.entries()) {
+    const q = bank[String(i + 1).padStart(2, '0')];
+    await page.goto(href);
+    const dialog = page.locator('#practice[open]');
+    assert.equal(await dialog.locator('#question').innerText(), q.question);
+    assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#seek').inputValue(), '1');
+    const choices = dialog.locator('.choice');
+    await choices.nth((q.answer + 1) % 3).click();
+    assert.ok((await dialog.locator('#prompt').innerText()).includes(q.hint));
+    await choices.nth(q.answer).click();
+    assert.ok((await dialog.locator('#prompt').innerText()).includes(q.why));
+    await dialog.locator('#revisit').click();
+    const expected = await page.evaluate(s => JSON.parse(document.getElementById('stage-data').textContent).sections[s].first, q.section);
+    assert.equal(Number(await page.locator('#seek').inputValue()), expected + 1);
+  }
+  console.log('✓ 全部 24 道随堂练习均可直接打开、提示、解释并回到对应章节');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(base + '/library.html');
   const search = page.locator('[data-search]');
   for (const [query, count] of [['专家', 1], ['语言', 4], ['前文', 5], ['不存在的关键词xyz', 0], ['', 24]]) {
     await search.fill(query);

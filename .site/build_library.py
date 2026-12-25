@@ -151,6 +151,7 @@ def reading_rows(page, posts, unit_name):
         material = url(page, post['directory'] / 'index.html')
         rows.append(f'''<li {search_data(post, unit_name)}>
 <a class="reading-title" href="{target}"><span class="index">{number}</span>{title}</a>
+<a class="practice-link" href="{target}?stage&amp;practice" aria-label="第 {number} 篇随堂练习" hidden>练习</a>
 <a href="{material}" class="reading-material" aria-label="排版与素材，第 {number} 篇">排版与素材</a></li>''')
     return '<ol class="reading-list" role="list">' + '\n'.join(rows) + '</ol>'
 
@@ -324,7 +325,7 @@ def build():
     page = PYTHON / 'index.html'
     body = '<div class="actions">' + link(page, PYTHON / 'docs/chapters.html', '打开互动实验', 'button') + link(page, PYTHON / 'source/series_python/README.md', '阅读完整实现说明', 'button secondary') + link(page, PYTHON / 'docs/ai-toys-python.zip', '下载 Python 实现', 'button secondary') + '</div>'
     body += '<div class="section-head"><h2>十个机制，十个实验</h2></div><div class="lab-links">'
-    for n, title in enumerate(['线性回归', '逻辑回归', '多层网络', '卷积神经网络', '残差连接', '循环神经网络', '注意力', '微型 Transformer', '外部记忆', '最小描述长度'], 1):
+    for n, title in enumerate(json.loads((ROOT / '.site/labs.json').read_text(encoding='utf-8')), 1):
         filename = 'index.html' if n == 1 else f't{n}.html'
         body += f'''<a href="{url(page, PYTHON / 'docs' / filename)}"><span class="index">T{n}</span>{title}<span class="lab-open">打开实验</span></a>'''
     body += '</div><aside class="note"><h2>代码与浏览器实验</h2><p>完整 Python 实现包含训练、测试与历史实测输出。浏览器实验使用简化模型、固定参数或单个算子，具体范围见各章说明。</p><p>互动实验需要通过 HTTP 打开。项目 README 提供本地运行方法。</p></aside>'

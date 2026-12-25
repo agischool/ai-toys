@@ -345,6 +345,47 @@ html:has(#toc[open]) { overflow: hidden }
   .scene, .cam, .s, .flip .front, .flip .back, .pill, .toc-card, .skip { transition: none }
   .cap p.in { animation: none }
 }
+
+/* 随堂练习沿用本节图解。小屏保留五个操作，收起章节名。 */
+[data-practice] { background: var(--art-cream); border-color: #d3b05c }
+.practice-end { margin-top: 28px }
+@media (max-width: 375px) {
+  .hud .sec { display: none }
+  .read-bar .pill { padding-inline: 6px }
+  .read-bar svg { display: none }
+}
+#practice {
+  width: min(560px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 32px);
+  border: 2px solid var(--art-ink); border-radius: 22px; padding: 0;
+  color: var(--art-ink); background: var(--art-paper); overscroll-behavior: contain;
+  --inset: clamp(16px, 4vw, 28px);
+}
+#practice::backdrop { background: rgba(32,56,69,.52) }
+html:has(#practice[open]) { overflow: hidden }
+.practice-head {
+  position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+  background: var(--art-cream); border-bottom: 1px solid #e7d09b; padding: 10px var(--inset);
+}
+.practice-body { padding: 16px var(--inset) 12px }
+.practice-topic { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--art-teal-ink); font-weight: 650 }
+#question { margin: 8px 0 18px; font-size: clamp(18px, 3vw, 21px); line-height: 1.55; text-wrap: pretty }
+.choices { display: grid; gap: 9px }
+.choice {
+  cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 10px 14px; line-height: 1.55;
+  border: 1.5px solid #92abae; background: white; border-radius: 12px; text-align: left; scroll-margin-top: 80px;
+}
+.choice b { flex: none; width: 28px; border-radius: 50%; text-align: center; line-height: 28px; background: #eef3f3 }
+.choice:not([aria-disabled]):hover { border-color: var(--art-teal-ink); background: var(--art-mint) }
+.choice[aria-disabled] { cursor: default }
+.choice[data-result]::after { margin-left: auto; font-size: 20px; font-weight: bold }
+[data-result="correct"] { color: #085257; background: var(--art-mint); border-color: var(--art-teal-ink) }
+.choice[data-result="correct"]::after { content: '✓' }
+[data-result="retry"] { color: #913316; background: var(--art-peach); border-color: #b84423 }
+.choice[data-result="retry"]::after { content: '×' }
+#prompt { font-size: 15px; margin: 16px 0 0; scroll-margin-bottom: 10px }
+#prompt[data-result] { padding: 10px 14px; border-radius: 10px }
+#practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
+#revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -368,6 +409,7 @@ html:has(#toc[open]) { overflow: hidden }
 </div>
 <div class="hud-r">
 <a class="pill reader-site" href="../../library.html" aria-label="全站总览" title="全站总览：互动阅读、五图观察与代码实验"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10Q10 -2 19 10Q10 22 1 10Z" stroke-width="1.8"/><circle cx="10" cy="10" r="3" fill="#137a7f" stroke="none"/></svg>全站<span class="wide">总览</span></a>
+<button class="pill" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>练习</button>
 <button class="pill" id="btn-play" type="button" data-playing="false">播放</button>
 <a class="pill" href="?read" data-action="read"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q7 2 2 4V16Q7 14 10 17Q13 14 18 16V4Q13 2 10 5V17" stroke-width="1.7"/></svg>全文</a>
 </div>
@@ -387,6 +429,19 @@ html:has(#toc[open]) { overflow: hidden }
 </div>
 </footer>
 </main>
+<dialog id="practice" aria-labelledby="question" aria-describedby="prompt">
+  <div class="practice-head">
+    <strong>第 09 篇　随堂练习</strong><button class="pill" id="practice-close" type="button">关闭</button>
+  </div>
+  <div class="practice-body">
+    <div class="practice-topic"><svg class="toc-thumb" viewBox="-230 -190 460 380" aria-hidden="true" focusable="false"><g transform="translate(0 0) rotate(0) scale(0.65)"><text x="-170" y="-80" font-size="48" fill="#203845" text-anchor="middle" font-weight="700" dominant-baseline="central"><tspan x="-170" dy="0">2 × 0.75</tspan></text><text x="170" y="-80" font-size="48" fill="#203845" text-anchor="middle" font-weight="700" dominant-baseline="central"><tspan x="170" dy="0">10 × 0.25</tspan></text><g fill="none" stroke="#203845" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-170 -20 L-170 60 L-58.05 115.98"/><path d="M-60.27 105.22 L-50 120 L-67.99 120.65"/></g><g fill="none" stroke="#203845" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M170 -20 L170 60 L58.05 115.98"/><path d="M67.99 120.65 L50 120 L60.27 105.22"/></g><circle cx="0" cy="185" r="72" fill="#def3ee" stroke="#203845" stroke-width="6"/><text x="0" y="185" font-size="70" fill="#137a7f" text-anchor="middle" font-weight="700" dominant-baseline="central"><tspan x="0" dy="0">4</tspan></text></g></svg><span>先看一次已经算完的组合</span></div>
+    <h2 id="question">一次注意力计算要组合 2 和 10。给 2 的权重是 0.75，给 10 的权重是 0.25，结果是多少？</h2>
+    <div class="choices"><button type="button" class="choice"><b>A</b>6</button><button type="button" class="choice"><b>B</b>8</button><button type="button" class="choice"><b>C</b>4</button></div>
+    <p role="status" id="prompt">选一个答案，看看理由。</p>
+    <button type="button" id="revisit">回看第 2 节</button>
+    <nav aria-label="配套学习材料"><a href="../../少年AI观察室/09_%E5%AE%83%E5%88%B0%E5%BA%95%E6%8C%87%E8%B0%81/index.html#pictures">五图观察 · 它到底指谁</a><a class="experiment" href="../../Python实现/docs/t7.html">实验 T7 · 注意力</a><a href="../../library.html#interactive">全部练习</a></nav>
+  </div>
+</dialog>
 <dialog id="toc" aria-labelledby="toc-title">
 <div class="toc-head"><h2 id="toc-title"><span class="tl">这句话里的“它”，</span><span class="tl">到底指谁？</span></h2><button class="pill" id="toc-close" type="button">关闭</button></div>
 <div class="toc-body">
@@ -404,6 +459,7 @@ html:has(#toc[open]) { overflow: hidden }
 <button type="button" class="pill" id="read-toc" aria-controls="toc" aria-haspopup="dialog" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>目录</button>
 <a class="pill" href="?stage" data-action="stage">看分镜版</a>
 <a class="pill reader-site" href="../../library.html">全站<span class="wide">总览</span></a>
+<button class="pill" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>练习</button>
 <a class="pill" href="index.html"><span class="wide">本篇</span>素材</a>
 </nav>
 <article id="read" lang="zh-CN">
@@ -454,12 +510,13 @@ html:has(#toc[open]) { overflow: hidden }
 <p><span class="cite">〔3〕</span> Jain、Wallace，2019，Attention is not Explanation，NAACL-HLT。DOI:10.18653/v1/N19-1357。</p>
 <p><a href="https://aclanthology.org/N19-1357/" rel="noopener noreferrer">https://aclanthology.org/N19-1357/</a></p>
 </div>
+<button class="pill practice-end" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>做一道随堂练习</button>
 <a class="read-next" href="../10_%E6%8A%8A%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E9%9B%B6%E4%BB%B6%E8%BF%9E%E6%88%90Transformer/%E4%BA%92%E5%8A%A8%E7%89%88.html?read"><small>下一篇</small><strong>AI 接出下一片文字前，里面发生了什么？</strong><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
 <div class="read-end"><a class="pill" href="?stage" data-action="restart">从头看分镜</a><a class="pill" href="正文.md">查看正文 Markdown</a></div>
 <p class="read-note">机器人角色为 AI 辅助制作，场景与图解由代码绘制。</p>
 </article>
 </main>
-<script type="application/json" id="stage-data">{"total":38,"sectionCount":4,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-145 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#ffcf62\" stroke=\"#137a7f\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(150 0) rotate(0) scale(1)\">\u003crect x=\"-85\" y=\"-85\" width=\"170\" height=\"170\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-85 -85 L85 85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cpath d=\"M-85 85 L85 -85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/g>\u003ctext x=\"-145\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-145\" dy=\"0\">小球\u003c/tspan>\u003c/text>\u003ctext x=\"150\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">盒子\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":1,"label":"一句话不能只看附近的词","first":5,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-145 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#ffcf62\" stroke=\"#137a7f\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(150 0) rotate(0) scale(1)\">\u003crect x=\"-85\" y=\"-85\" width=\"170\" height=\"170\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-85 -85 L85 85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cpath d=\"M-85 85 L85 -85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/g>\u003ctext x=\"-145\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-145\" dy=\"0\">小球\u003c/tspan>\u003c/text>\u003ctext x=\"150\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">盒子\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":2,"label":"先看一次已经算完的组合","first":10,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003ctext x=\"-170\" y=\"-80\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-170\" dy=\"0\">2 × 0.75\u003c/tspan>\u003c/text>\u003ctext x=\"170\" y=\"-80\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"170\" dy=\"0\">10 × 0.25\u003c/tspan>\u003c/text>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 -20 L-170 60 L-58.05 115.98\"/>\u003cpath d=\"M-60.27 105.22 L-50 120 L-67.99 120.65\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M170 -20 L170 60 L58.05 115.98\"/>\u003cpath d=\"M67.99 120.65 L50 120 L60.27 105.22\"/>\u003c/g>\u003ccircle cx=\"0\" cy=\"185\" r=\"72\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003ctext x=\"0\" y=\"185\" font-size=\"70\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">4\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"权重究竟从哪里来","first":23,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(1.1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"100\" fill=\"#ffcf62\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cpath d=\"M0 -18 L0 -82\" fill=\"none\" stroke=\"#203845\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#203845\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"顺着句子再走一步","first":30,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003crect x=\"-190\" y=\"-65\" width=\"380\" height=\"130\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">可用位置\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":37,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"context":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"weights":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"qkv":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"scope":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"evidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"这句话里的“它”，到底指谁？","kind":"title","chars":14,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"“小球没放进盒子，因为它太大了。”这里的“它”，通常指小球。","kind":"text","chars":30,"section":0},{"scene":"open","step":1,"cam":"desk","html":"把“大”换成“小”，读成“因为它太小了”，我们通常又会想到盒子。物品没换，只改一个字，指代理解就变了。","kind":"text","chars":51,"section":0},{"scene":"open","step":2,"cam":"desk","html":"模型也需要把散落在句子里的线索联系起来。注意力机制提供了一种办法：计算不同位置应占多少比重，再按这些权重组合信息。","kind":"text","chars":57,"section":0},{"scene":"open","step":3,"cam":"desk","html":"阅读提示：本篇只需要乘法和加法。先看懂两次加权计算，再认识查询、键和值。","kind":"text","chars":36,"section":0},{"scene":"context","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>一句话不能只看附近的词\u003c/span>","kind":"h2","chars":11,"section":1},{"scene":"context","step":1,"cam":"desk","html":"在上面的日常情境中，小球太大，或者盒子太小，都能解释“放不进去”。若只按距离，把“它”一律接到最近的“盒子”，第一句话就很容易解释错。","kind":"text","chars":67,"section":1},{"scene":"context","step":2,"cam":"desk","html":"这些句子展示的是通常的理解，不是永远只有一个答案的逻辑题。“大”和“小”在与什么比较，有没有额外背景，都可能影响解释。我们依靠的是整个情境，而不只是离“它”最近的词。","kind":"text","chars":83,"section":1},{"scene":"context","step":3,"cam":"desk","html":"图1并排展示这两种通常的句意理解。\u003cb class=\"fig\">图1\u003c/b> 一字之差改变通常的指代，图中仅展示句意分析。","kind":"text","chars":41,"section":1},{"scene":"context","step":4,"cam":"desk","html":"计算机处理词句时，会先把它们表示成一组组数字，也就是向量，再让一个位置的表示结合其他位置的信息。注意力负责其中的一种组合。早期的神经机器翻译研究，就用它让译文生成过程利用原句不同位置的表示。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":98,"section":1},{"scene":"weights","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>先看一次已经算完的组合\u003c/span>","kind":"h2","chars":11,"section":2},{"scene":"weights","step":1,"cam":"desk","html":"暂时放下句子，把两份待组合的信息缩成两个数：2和10。","kind":"text","chars":27,"section":2},{"scene":"weights","step":2,"cam":"desk","html":"假设给2分配0.75的权重，给10分配0.25。两份权重相加为1，组合结果就是：","kind":"text","chars":40,"section":2},{"scene":"weights","step":3,"cam":"desk","html":"2×0.75＋10×0.25＝1.5＋2.5＝4","kind":"text","chars":24,"section":2},{"scene":"weights","step":4,"cam":"desk","html":"现在信息仍是2和10，只交换权重。给2的权重变成0.25，给10的权重变成0.75，得到：2×0.25＋10×0.75＝0.5＋7.5＝8","kind":"text","chars":69,"section":2},{"scene":"weights","step":5,"cam":"desk","html":"两次都用了2和10，结果却从4变成8，因为第二次给10的比重更大。4和8都落在2与10之间：这里的权重非负、加起来等于1，加权结果就有这样的性质。\u003cb class=\"fig\">图2\u003c/b> 对2和10交换权重，组合结果由4变为8。","kind":"text","chars":95,"section":2},{"scene":"weights","step":6,"cam":"desk","html":"先分清这两个例子的分工：小球和盒子说明“为什么需要上下文”，2和10说明“怎样加权组合”。这些数不是小球、盒子的编码，4或8也不是指代答案，两者没有拼成一次真实模型实验。","kind":"text","chars":85,"section":2},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"试着把两个权重都改成 0.5，先算一次再核对：2×0.5＋10×0.5＝6。","kind":"text","chars":37,"section":2,"reveal":true},{"scene":"weights","step":10,"cam":"desk","html":"它落在 4 与 8 之间，因为两份信息获得了相同比重。只看这个结果，仍然无法回答“它”指谁；数值组合与指代理解之间，还隔着我们没有在玩具里实现的计算。","kind":"text","chars":71,"section":2},{"scene":"weights","step":7,"cam":"desk","html":"真实模型的每份信息通常包含许多数字。加权组合会对相应位置的数字逐项计算。","kind":"text","chars":36,"section":2},{"scene":"weights","step":8,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"weights","step":9,"cam":"desk","html":"得到的也是一组数字，它还要进入后续模块，才能参与生成文字或其他输出。注意力并不会在做完一次乘加后，直接交出一句“它指的是小球”。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":67,"section":2},{"scene":"qkv","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>权重究竟从哪里来\u003c/span>","kind":"h2","chars":8,"section":3},{"scene":"qkv","step":1,"cam":"desk","html":"真实模型里的权重，不需要人遇到一句话就手填一次。注意力层使用训练学到的参数，根据当前输入计算权重。输入或上下文变了，算出的权重也可能变。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":71,"section":3},{"scene":"qkv","step":2,"cam":"desk","html":"先想清三种分工：当前位置需要找什么信息，其他位置拿什么来参与匹配，匹配之后实际取用什么内容。在 Transformer 的一种标准做法里，每个位置的表示会分别变换成三类向量，叫查询、键和值，对应这三种计算分工。","kind":"text","chars":103,"section":3},{"scene":"qkv","step":3,"cam":"desk","html":"查询与各位置的键一起计算，得到匹配分数；再把分数转成非负、总和为1的权重，这一步叫 softmax。最后用权重把各位置的值组合起来。前面的 0.75 和 0.25 是人为给定的比重，这里才补上真实模型计算比重的一种方法。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":108,"section":3},{"scene":"qkv","step":4,"cam":"desk","html":"这里的 0.75 表示组合时分配的比重，不能直接读成“有 75% 的把握，代词指向这里”。它与本系列第 2 篇词表里下一 token 的候选概率，所在的位置和用途都不同。","kind":"text","chars":77,"section":3},{"scene":"qkv","step":5,"cam":"desk","html":"可以把过程记成“算匹配分数，再分配比重，最后组合信息”。“查询”和“注意力”在这里都是计算名称，不代表人的发问、专注或意识。","kind":"text","chars":62,"section":3},{"scene":"qkv","step":6,"cam":"desk","html":"同一个位置可以同时采用多组这样的计算，各自产生结果，再合在一起。这叫多头注意力。“多头”指多组可训练的变换，并不是给模型装了几个脑袋，也不保证每一组都能用“找主语”“找代词”这样清晰的标签命名。","kind":"text","chars":97,"section":3},{"scene":"scope","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>顺着句子再走一步\u003c/span>","kind":"h2","chars":8,"section":4},{"scene":"scope","step":1,"cam":"desk","html":"开头的“太大”和“太小”位于“它”的后面。","kind":"text","chars":21,"section":4},{"scene":"scope","step":2,"cam":"desk","html":"若模型能同时处理整句，这些后文也可以成为判断指代的线索；若模型正在从左往右续写，到“它”时后文还没出现，就不能提前使用。可以利用哪些位置，取决于具体模型和任务的限制。","kind":"text","chars":83,"section":4},{"scene":"scope","step":3,"cam":"desk","html":"因此，同一句话在不同任务中，信息可用的范围可能不同。“联系上下文”从来不等于“每个位置都随时看到整篇文字”。下一篇会把限制未来信息的遮罩放进完整的生成流程。","kind":"text","chars":78,"section":4},{"scene":"evidence","step":0,"cam":"desk","html":"不过，权重图展示的不是决策的全部原因。最后的答案还取决于取来的数值有多大、怎样组合，以及组合结果接下来经过了哪些计算。研究者也曾在多种语言任务中找到差别很大的注意力分布，却得到接近的预测。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":97,"section":4},{"scene":"evidence","step":1,"cam":"desk","html":"权重图可以帮助观察某一步怎样组合信息，但若想断言某个词造成了最终答案，还需要另外设计检验。仅凭一幅热力图，说“模型就是这样想的”，超出了图本身能支持的范围。","kind":"text","chars":78,"section":4},{"scene":"evidence","step":2,"cam":"desk","html":"注意力这个名字听起来很像人的专注，它在这里指的是一项具体计算：为允许使用的信息算出权重，再加权组合。组合之后能否解释对句子，还取决于其他模块、层与层的连接，以及整个模型的实际表现。","kind":"text","chars":90,"section":4},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true}]}</script>
+<script type="application/json" id="stage-data">{"number":"09","practice":{"section":2,"answer":2,"hint":"先算每个数各自贡献了多少，再把两份贡献相加。","why":"2 × 0.75 ＋ 10 × 0.25 ＝ 1.5 ＋ 2.5 ＝ 4。权重更大的 2 把结果拉向了自己。"},"total":38,"sectionCount":4,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-145 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#ffcf62\" stroke=\"#137a7f\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(150 0) rotate(0) scale(1)\">\u003crect x=\"-85\" y=\"-85\" width=\"170\" height=\"170\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-85 -85 L85 85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cpath d=\"M-85 85 L85 -85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/g>\u003ctext x=\"-145\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-145\" dy=\"0\">小球\u003c/tspan>\u003c/text>\u003ctext x=\"150\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">盒子\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":1,"label":"一句话不能只看附近的词","first":5,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.7)\">\u003cg transform=\"translate(-145 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"95\" fill=\"#ffcf62\" stroke=\"#137a7f\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(150 0) rotate(0) scale(1)\">\u003crect x=\"-85\" y=\"-85\" width=\"170\" height=\"170\" rx=\"8\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003cpath d=\"M-85 -85 L85 85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cpath d=\"M-85 85 L85 -85\" fill=\"none\" stroke=\"#203845\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/g>\u003ctext x=\"-145\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-145\" dy=\"0\">小球\u003c/tspan>\u003c/text>\u003ctext x=\"150\" y=\"150\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"150\" dy=\"0\">盒子\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":2,"label":"先看一次已经算完的组合","first":10,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.65)\">\u003ctext x=\"-170\" y=\"-80\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-170\" dy=\"0\">2 × 0.75\u003c/tspan>\u003c/text>\u003ctext x=\"170\" y=\"-80\" font-size=\"48\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"170\" dy=\"0\">10 × 0.25\u003c/tspan>\u003c/text>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-170 -20 L-170 60 L-58.05 115.98\"/>\u003cpath d=\"M-60.27 105.22 L-50 120 L-67.99 120.65\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#203845\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M170 -20 L170 60 L58.05 115.98\"/>\u003cpath d=\"M67.99 120.65 L50 120 L60.27 105.22\"/>\u003c/g>\u003ccircle cx=\"0\" cy=\"185\" r=\"72\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\"/>\u003ctext x=\"0\" y=\"185\" font-size=\"70\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">4\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"权重究竟从哪里来","first":23,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(1.1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"100\" fill=\"#ffcf62\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cpath d=\"M0 -18 L0 -82\" fill=\"none\" stroke=\"#203845\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#203845\"/>\u003c/g>\u003c/svg>"},{"num":4,"label":"顺着句子再走一步","first":30,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003crect x=\"-190\" y=\"-65\" width=\"380\" height=\"130\" rx=\"16\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003ctext x=\"0\" y=\"0\" font-size=\"52\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">可用位置\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":37,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"context":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"weights":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"qkv":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"scope":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"evidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"这句话里的“它”，到底指谁？","kind":"title","chars":14,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"“小球没放进盒子，因为它太大了。”这里的“它”，通常指小球。","kind":"text","chars":30,"section":0},{"scene":"open","step":1,"cam":"desk","html":"把“大”换成“小”，读成“因为它太小了”，我们通常又会想到盒子。物品没换，只改一个字，指代理解就变了。","kind":"text","chars":51,"section":0},{"scene":"open","step":2,"cam":"desk","html":"模型也需要把散落在句子里的线索联系起来。注意力机制提供了一种办法：计算不同位置应占多少比重，再按这些权重组合信息。","kind":"text","chars":57,"section":0},{"scene":"open","step":3,"cam":"desk","html":"阅读提示：本篇只需要乘法和加法。先看懂两次加权计算，再认识查询、键和值。","kind":"text","chars":36,"section":0},{"scene":"context","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>一句话不能只看附近的词\u003c/span>","kind":"h2","chars":11,"section":1},{"scene":"context","step":1,"cam":"desk","html":"在上面的日常情境中，小球太大，或者盒子太小，都能解释“放不进去”。若只按距离，把“它”一律接到最近的“盒子”，第一句话就很容易解释错。","kind":"text","chars":67,"section":1},{"scene":"context","step":2,"cam":"desk","html":"这些句子展示的是通常的理解，不是永远只有一个答案的逻辑题。“大”和“小”在与什么比较，有没有额外背景，都可能影响解释。我们依靠的是整个情境，而不只是离“它”最近的词。","kind":"text","chars":83,"section":1},{"scene":"context","step":3,"cam":"desk","html":"图1并排展示这两种通常的句意理解。\u003cb class=\"fig\">图1\u003c/b> 一字之差改变通常的指代，图中仅展示句意分析。","kind":"text","chars":41,"section":1},{"scene":"context","step":4,"cam":"desk","html":"计算机处理词句时，会先把它们表示成一组组数字，也就是向量，再让一个位置的表示结合其他位置的信息。注意力负责其中的一种组合。早期的神经机器翻译研究，就用它让译文生成过程利用原句不同位置的表示。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":98,"section":1},{"scene":"weights","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>先看一次已经算完的组合\u003c/span>","kind":"h2","chars":11,"section":2},{"scene":"weights","step":1,"cam":"desk","html":"暂时放下句子，把两份待组合的信息缩成两个数：2和10。","kind":"text","chars":27,"section":2},{"scene":"weights","step":2,"cam":"desk","html":"假设给2分配0.75的权重，给10分配0.25。两份权重相加为1，组合结果就是：","kind":"text","chars":40,"section":2},{"scene":"weights","step":3,"cam":"desk","html":"2×0.75＋10×0.25＝1.5＋2.5＝4","kind":"text","chars":24,"section":2},{"scene":"weights","step":4,"cam":"desk","html":"现在信息仍是2和10，只交换权重。给2的权重变成0.25，给10的权重变成0.75，得到：2×0.25＋10×0.75＝0.5＋7.5＝8","kind":"text","chars":69,"section":2},{"scene":"weights","step":5,"cam":"desk","html":"两次都用了2和10，结果却从4变成8，因为第二次给10的比重更大。4和8都落在2与10之间：这里的权重非负、加起来等于1，加权结果就有这样的性质。\u003cb class=\"fig\">图2\u003c/b> 对2和10交换权重，组合结果由4变为8。","kind":"text","chars":95,"section":2},{"scene":"weights","step":6,"cam":"desk","html":"先分清这两个例子的分工：小球和盒子说明“为什么需要上下文”，2和10说明“怎样加权组合”。这些数不是小球、盒子的编码，4或8也不是指代答案，两者没有拼成一次真实模型实验。","kind":"text","chars":85,"section":2},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"试着把两个权重都改成 0.5，先算一次再核对：2×0.5＋10×0.5＝6。","kind":"text","chars":37,"section":2,"reveal":true},{"scene":"weights","step":10,"cam":"desk","html":"它落在 4 与 8 之间，因为两份信息获得了相同比重。只看这个结果，仍然无法回答“它”指谁；数值组合与指代理解之间，还隔着我们没有在玩具里实现的计算。","kind":"text","chars":71,"section":2},{"scene":"weights","step":7,"cam":"desk","html":"真实模型的每份信息通常包含许多数字。加权组合会对相应位置的数字逐项计算。","kind":"text","chars":36,"section":2},{"scene":"weights","step":8,"cam":"desk","html":"","kind":"text","chars":0,"section":2,"quiet":true},{"scene":"weights","step":9,"cam":"desk","html":"得到的也是一组数字，它还要进入后续模块，才能参与生成文字或其他输出。注意力并不会在做完一次乘加后，直接交出一句“它指的是小球”。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":67,"section":2},{"scene":"qkv","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>权重究竟从哪里来\u003c/span>","kind":"h2","chars":8,"section":3},{"scene":"qkv","step":1,"cam":"desk","html":"真实模型里的权重，不需要人遇到一句话就手填一次。注意力层使用训练学到的参数，根据当前输入计算权重。输入或上下文变了，算出的权重也可能变。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":71,"section":3},{"scene":"qkv","step":2,"cam":"desk","html":"先想清三种分工：当前位置需要找什么信息，其他位置拿什么来参与匹配，匹配之后实际取用什么内容。在 Transformer 的一种标准做法里，每个位置的表示会分别变换成三类向量，叫查询、键和值，对应这三种计算分工。","kind":"text","chars":103,"section":3},{"scene":"qkv","step":3,"cam":"desk","html":"查询与各位置的键一起计算，得到匹配分数；再把分数转成非负、总和为1的权重，这一步叫 softmax。最后用权重把各位置的值组合起来。前面的 0.75 和 0.25 是人为给定的比重，这里才补上真实模型计算比重的一种方法。\u003cspan class=\"cite\">〔2〕\u003c/span>","kind":"text","chars":108,"section":3},{"scene":"qkv","step":4,"cam":"desk","html":"这里的 0.75 表示组合时分配的比重，不能直接读成“有 75% 的把握，代词指向这里”。它与本系列第 2 篇词表里下一 token 的候选概率，所在的位置和用途都不同。","kind":"text","chars":77,"section":3},{"scene":"qkv","step":5,"cam":"desk","html":"可以把过程记成“算匹配分数，再分配比重，最后组合信息”。“查询”和“注意力”在这里都是计算名称，不代表人的发问、专注或意识。","kind":"text","chars":62,"section":3},{"scene":"qkv","step":6,"cam":"desk","html":"同一个位置可以同时采用多组这样的计算，各自产生结果，再合在一起。这叫多头注意力。“多头”指多组可训练的变换，并不是给模型装了几个脑袋，也不保证每一组都能用“找主语”“找代词”这样清晰的标签命名。","kind":"text","chars":97,"section":3},{"scene":"scope","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>顺着句子再走一步\u003c/span>","kind":"h2","chars":8,"section":4},{"scene":"scope","step":1,"cam":"desk","html":"开头的“太大”和“太小”位于“它”的后面。","kind":"text","chars":21,"section":4},{"scene":"scope","step":2,"cam":"desk","html":"若模型能同时处理整句，这些后文也可以成为判断指代的线索；若模型正在从左往右续写，到“它”时后文还没出现，就不能提前使用。可以利用哪些位置，取决于具体模型和任务的限制。","kind":"text","chars":83,"section":4},{"scene":"scope","step":3,"cam":"desk","html":"因此，同一句话在不同任务中，信息可用的范围可能不同。“联系上下文”从来不等于“每个位置都随时看到整篇文字”。下一篇会把限制未来信息的遮罩放进完整的生成流程。","kind":"text","chars":78,"section":4},{"scene":"evidence","step":0,"cam":"desk","html":"不过，权重图展示的不是决策的全部原因。最后的答案还取决于取来的数值有多大、怎样组合，以及组合结果接下来经过了哪些计算。研究者也曾在多种语言任务中找到差别很大的注意力分布，却得到接近的预测。\u003cspan class=\"cite\">〔3〕\u003c/span>","kind":"text","chars":97,"section":4},{"scene":"evidence","step":1,"cam":"desk","html":"权重图可以帮助观察某一步怎样组合信息，但若想断言某个词造成了最终答案，还需要另外设计检验。仅凭一幅热力图，说“模型就是这样想的”，超出了图本身能支持的范围。","kind":"text","chars":78,"section":4},{"scene":"evidence","step":2,"cam":"desk","html":"注意力这个名字听起来很像人的专注，它在这里指的是一项具体计算：为允许使用的信息算出权重，再加权组合。组合之后能否解释对句子，还取决于其他模块、层与层的连接，以及整个模型的实际表现。","kind":"text","chars":90,"section":4},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true}]}</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -608,6 +665,7 @@ html:has(#toc[open]) { overflow: hidden }
   var btnToc = $('#btn-toc');
   var toc = $('#toc');
   var readToc = $('#read-toc');
+  var practice = $('#practice');
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
@@ -820,7 +878,7 @@ html:has(#toc[open]) { overflow: hidden }
 
   /* 挂在 document 上：光标停在顶栏按钮上时滚轮也要接管。 */
   document.addEventListener('wheel', function (e) {
-    if (mode() !== 'stage' || e.ctrlKey || toc.open || inDialog(e.target)) return;
+    if (mode() !== 'stage' || e.ctrlKey || toc.open || practice.open || inDialog(e.target)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5) return;   // 横向手势留给浏览器（后退/前进）
     e.preventDefault();
     if (e.deltaY) stopPlay();   // 自动播放中读者一动滚轮就接管，哪怕这一下没够翻页
@@ -836,7 +894,7 @@ html:has(#toc[open]) { overflow: hidden }
     });
   }
   document.addEventListener('touchstart', function (e) {
-    if (mode() !== 'stage' || toc.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
+    if (mode() !== 'stage' || toc.open || practice.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
         (window.visualViewport && window.visualViewport.scale > 1)) { touch = null; return; }
     var p = e.touches[0];
     touch = { x: p.clientX, y: p.clientY, t: e.timeStamp };
@@ -852,7 +910,7 @@ html:has(#toc[open]) { overflow: hidden }
 
   /* 键盘：焦点在按钮或链接上时，空格和回车留给它们自己。 */
   document.addEventListener('keydown', function (e) {
-    if (mode() !== 'stage' || e.ctrlKey || e.metaKey || e.altKey || toc.open) return;
+    if (mode() !== 'stage' || e.ctrlKey || e.metaKey || e.altKey || toc.open || practice.open) return;
     var t = e.target;
     if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
     var key = e.key;
@@ -919,6 +977,48 @@ html:has(#toc[open]) { overflow: hidden }
     e.preventDefault(); e.stopPropagation();
     if (!e.repeat) flip(hit);
   });
+
+  /* ---- 随堂练习：只在读者主动回看时改变位置。 ---- */
+  var choices = $$('.choice', practice);
+  var prompt = $('#prompt');
+  function openPractice() {
+    stopPlay();
+    choices.forEach(function (button) {
+      button.removeAttribute('data-result');
+      button.removeAttribute('aria-disabled');
+    });
+    prompt.textContent = '选一个答案，看看理由。';
+    prompt.removeAttribute('data-result');
+    practice.showModal();
+    practice.scrollTop = 0;
+  }
+  if (practice.showModal) $$('[data-practice]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', openPractice);
+  });
+  choices.forEach(function (button, i) {
+    button.addEventListener('click', function () {
+      if (button.hasAttribute('aria-disabled')) return;
+      var correct = i === data.practice.answer;
+      var result = correct ? 'correct' : 'retry';
+      button.dataset.result = prompt.dataset.result = result;
+      choices.forEach(function (option) {
+        if (correct || option === button) option.setAttribute('aria-disabled', 'true');
+      });
+      prompt.textContent = correct ? '答对了！' + data.practice.why : '再想想。' + data.practice.hint;
+      prompt.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  $('#practice-close').addEventListener('click', function () { practice.close(); });
+  $('#revisit').addEventListener('click', function () {
+    practice.close();
+    var index = data.sections[data.practice.section].first;
+    if (mode() === 'read') jumpToText(index, true);
+    else { go(index); stage.focus({ preventScroll: true }); }
+  });
+  if (location.protocol === 'file:' && $('.experiment', practice)) {
+    $('.experiment', practice).textContent += '（需本地服务）';
+  }
 
   /* ---- 目录 ---- */
 
@@ -1070,6 +1170,10 @@ html:has(#toc[open]) { overflow: hidden }
   var begin = function () {
     if (mode() === 'stage') render(Math.max(startBeat, 0), { force: true, instant: true });
     else if (startBeat > 0) jumpToText(startBeat, false);
+    if (practice.showModal && new URLSearchParams(location.search).has('practice')) {
+      openPractice();
+      try { history.replaceState(null, '', queryWith({ practice: false }) + location.hash); } catch (_) { /* 本地文件 */ }
+    }
     requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add('ready'); }); });
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin, begin); else begin();

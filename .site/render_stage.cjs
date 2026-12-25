@@ -12,6 +12,8 @@ const { esc } = require('./stage/art.cjs');
 const root = path.resolve(__dirname, '..');
 const base = path.join(root, '青少年AI科普连载');
 const units = require('./serial_units.json');
+const { practice } = require('./stage/practice.cjs');
+const questions = require('./practice.json');
 
 /* ---------------- 正文 → 文字单元 ---------------- */
 
@@ -246,6 +248,7 @@ ${sceneSvgs}
 </div>
 <div class="hud-r">
 <a class="pill reader-site" href="${siteHref}" aria-label="全站总览" title="全站总览：互动阅读、五图观察与代码实验">${ICON_SITE}全站<span class="wide">总览</span></a>
+<button class="pill" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>练习</button>
 <button class="pill" id="btn-play" type="button" data-playing="false">播放</button>
 <a class="pill" href="?read" data-action="read">${ICON_BOOK}全文</a>
 </div>
@@ -265,6 +268,7 @@ ${onward}
 </div>
 </footer>
 </main>
+${practice(data.number, data.sections)}
 <dialog id="toc" aria-labelledby="toc-title">
 <div class="toc-head"><h2 id="toc-title">${splitTitle(title).filter(Boolean).map(t => `<span class="tl">${esc(t)}</span>`).join('')}</h2><button class="pill" id="toc-close" type="button">关闭</button></div>
 <div class="toc-body">
@@ -282,11 +286,13 @@ ${library}
 <button type="button" class="pill" id="read-toc" aria-controls="toc" aria-haspopup="dialog" hidden>${ICON_LIST}目录</button>
 <a class="pill" href="?stage" data-action="stage">看分镜版</a>
 <a class="pill reader-site" href="${siteHref}">全站<span class="wide">总览</span></a>
+<button class="pill" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>练习</button>
 <a class="pill" href="index.html"><span class="wide">本篇</span>素材</a>
 </nav>
 <article id="read" lang="zh-CN">
 <p class="read-unit">${esc(unit)}　${pager}</p>
 ${read}
+<button class="pill practice-end" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>做一道随堂练习</button>
 ${readNext}
 <div class="read-end"><a class="pill" href="?stage" data-action="restart">从头看分镜</a><a class="pill" href="正文.md">查看正文 Markdown</a></div>
 <p class="read-note">机器人角色为 AI 辅助制作，场景与图解由代码绘制。</p>
@@ -347,7 +353,9 @@ function compileOne(folder) {
 
   const sceneSvgs = activeScenes.map(s =>
     `<svg class="scene" data-scene="${s.id}" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="分镜画面" aria-hidden="true" focusable="false"><g class="cam">${s.svg}</g></svg>`).join('\n');
+  const { section, answer, hint, why } = questions[nn];
   const data = {
+    number: nn, practice: { section, answer, hint, why },
     total: asm.beats.length, sectionCount: asm.sectionCount, sections: asm.sections,
     scenes: Object.fromEntries(activeScenes.map(s => [s.id, { cams: s.cams }])), beats: asm.beats
   };

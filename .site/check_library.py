@@ -45,6 +45,7 @@ def check(page, stages):
     assert parsed.numbers == [p.parent.name[:2] for p in stages], f'篇号与实际目录不符：{page}'
     links = parsed.links
     assert links.get('reading-title') == stages, f'互动标题未按顺序直达：{page}'
+    assert links.get('practice-link') == stages, f'练习入口缺失：{page}'
     assert links.get('reading-material') == [p.with_name('index.html') for p in stages], f'素材入口缺失：{page}'
     assert all(p.is_file() for p in stages), f'互动页面缺失：{page}'
 

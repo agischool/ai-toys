@@ -18,6 +18,9 @@
     });
   });
 
+  if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    document.querySelectorAll('.practice-link').forEach(link => { link.hidden = false; });
+  }
   const search = document.querySelector('[data-search]');
   if (search) {
     const count = document.getElementById('result-count');

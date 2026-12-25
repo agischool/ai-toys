@@ -58,6 +58,9 @@ process.stdout.write(JSON.stringify(folders.map(folder => {
 """
     results = json.loads(subprocess.check_output(
         ['node', '-e', script], input=json.dumps([p.parent.name for p in boards]).encode(), cwd=ROOT))
+    questions = json.loads((ROOT / '.site/practice.json').read_text(encoding='utf-8'))
+    assert set(questions) == {p.parent.name[:2] for p in boards}
+    assert {q['lab'] for q in questions.values() if 'lab' in q} == set(range(1, 11))
     for i, (board, result) in enumerate(zip(boards, results, strict=True)):
         assert result['complete'], f'Incomplete storyboard: {board}'
         assert result['consumed'] == result['total'], f'Missing source units: {board}'
@@ -68,6 +71,14 @@ process.stdout.write(JSON.stringify(folders.map(folder => {
         html = raw.decode('utf-8')
         page = Page(html)
         data = json.loads(html.split('<script type="application/json" id="stage-data">', 1)[1].split('</script>', 1)[0])
+        number = board.parent.name[:2]
+        assert data['number'] == number and all(questions[number][k] == v for k, v in data['practice'].items())
+        if i < 16:
+            observation, = (ROOT / '少年AI观察室').glob(number + '_*')
+            assert f'../../少年AI观察室/{observation.name}/index.html#pictures' in map(unquote, page.links), board
+        if lab := questions[number].get('lab'):
+            filename = 'index' if lab == 1 else f't{lab}'
+            assert f'../../Python实现/docs/{filename}.html' in page.links, board
         assert page.progress == ('range', 1, result['beats']), f'Progress range mismatch: {board}'
         assert page.positions == sorted(set(page.positions)) and page.positions[-1] < result['beats'], board
         assert page.headings == [s['first'] for s in data['sections']], f'Chapter mapping mismatch: {board}'

@@ -146,6 +146,7 @@
   var btnToc = $('#btn-toc');
   var toc = $('#toc');
   var readToc = $('#read-toc');
+  var practice = $('#practice');
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
@@ -358,7 +359,7 @@
 
   /* 挂在 document 上：光标停在顶栏按钮上时滚轮也要接管。 */
   document.addEventListener('wheel', function (e) {
-    if (mode() !== 'stage' || e.ctrlKey || toc.open || inDialog(e.target)) return;
+    if (mode() !== 'stage' || e.ctrlKey || toc.open || practice.open || inDialog(e.target)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5) return;   // 横向手势留给浏览器（后退/前进）
     e.preventDefault();
     if (e.deltaY) stopPlay();   // 自动播放中读者一动滚轮就接管，哪怕这一下没够翻页
@@ -374,7 +375,7 @@
     });
   }
   document.addEventListener('touchstart', function (e) {
-    if (mode() !== 'stage' || toc.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
+    if (mode() !== 'stage' || toc.open || practice.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
         (window.visualViewport && window.visualViewport.scale > 1)) { touch = null; return; }
     var p = e.touches[0];
     touch = { x: p.clientX, y: p.clientY, t: e.timeStamp };
@@ -390,7 +391,7 @@
 
   /* 键盘：焦点在按钮或链接上时，空格和回车留给它们自己。 */
   document.addEventListener('keydown', function (e) {
-    if (mode() !== 'stage' || e.ctrlKey || e.metaKey || e.altKey || toc.open) return;
+    if (mode() !== 'stage' || e.ctrlKey || e.metaKey || e.altKey || toc.open || practice.open) return;
     var t = e.target;
     if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
     var key = e.key;
@@ -457,6 +458,48 @@
     e.preventDefault(); e.stopPropagation();
     if (!e.repeat) flip(hit);
   });
+
+  /* ---- 随堂练习：只在读者主动回看时改变位置。 ---- */
+  var choices = $$('.choice', practice);
+  var prompt = $('#prompt');
+  function openPractice() {
+    stopPlay();
+    choices.forEach(function (button) {
+      button.removeAttribute('data-result');
+      button.removeAttribute('aria-disabled');
+    });
+    prompt.textContent = '选一个答案，看看理由。';
+    prompt.removeAttribute('data-result');
+    practice.showModal();
+    practice.scrollTop = 0;
+  }
+  if (practice.showModal) $$('[data-practice]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', openPractice);
+  });
+  choices.forEach(function (button, i) {
+    button.addEventListener('click', function () {
+      if (button.hasAttribute('aria-disabled')) return;
+      var correct = i === data.practice.answer;
+      var result = correct ? 'correct' : 'retry';
+      button.dataset.result = prompt.dataset.result = result;
+      choices.forEach(function (option) {
+        if (correct || option === button) option.setAttribute('aria-disabled', 'true');
+      });
+      prompt.textContent = correct ? '答对了！' + data.practice.why : '再想想。' + data.practice.hint;
+      prompt.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  $('#practice-close').addEventListener('click', function () { practice.close(); });
+  $('#revisit').addEventListener('click', function () {
+    practice.close();
+    var index = data.sections[data.practice.section].first;
+    if (mode() === 'read') jumpToText(index, true);
+    else { go(index); stage.focus({ preventScroll: true }); }
+  });
+  if (location.protocol === 'file:' && $('.experiment', practice)) {
+    $('.experiment', practice).textContent += '（需本地服务）';
+  }
 
   /* ---- 目录 ---- */
 
@@ -608,6 +651,10 @@
   var begin = function () {
     if (mode() === 'stage') render(Math.max(startBeat, 0), { force: true, instant: true });
     else if (startBeat > 0) jumpToText(startBeat, false);
+    if (practice.showModal && new URLSearchParams(location.search).has('practice')) {
+      openPractice();
+      try { history.replaceState(null, '', queryWith({ practice: false }) + location.hash); } catch (_) { /* 本地文件 */ }
+    }
     requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add('ready'); }); });
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin, begin); else begin();

@@ -345,6 +345,47 @@ html:has(#toc[open]) { overflow: hidden }
   .scene, .cam, .s, .flip .front, .flip .back, .pill, .toc-card, .skip { transition: none }
   .cap p.in { animation: none }
 }
+
+/* 随堂练习沿用本节图解。小屏保留五个操作，收起章节名。 */
+[data-practice] { background: var(--art-cream); border-color: #d3b05c }
+.practice-end { margin-top: 28px }
+@media (max-width: 375px) {
+  .hud .sec { display: none }
+  .read-bar .pill { padding-inline: 6px }
+  .read-bar svg { display: none }
+}
+#practice {
+  width: min(560px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 32px);
+  border: 2px solid var(--art-ink); border-radius: 22px; padding: 0;
+  color: var(--art-ink); background: var(--art-paper); overscroll-behavior: contain;
+  --inset: clamp(16px, 4vw, 28px);
+}
+#practice::backdrop { background: rgba(32,56,69,.52) }
+html:has(#practice[open]) { overflow: hidden }
+.practice-head {
+  position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+  background: var(--art-cream); border-bottom: 1px solid #e7d09b; padding: 10px var(--inset);
+}
+.practice-body { padding: 16px var(--inset) 12px }
+.practice-topic { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--art-teal-ink); font-weight: 650 }
+#question { margin: 8px 0 18px; font-size: clamp(18px, 3vw, 21px); line-height: 1.55; text-wrap: pretty }
+.choices { display: grid; gap: 9px }
+.choice {
+  cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 10px 14px; line-height: 1.55;
+  border: 1.5px solid #92abae; background: white; border-radius: 12px; text-align: left; scroll-margin-top: 80px;
+}
+.choice b { flex: none; width: 28px; border-radius: 50%; text-align: center; line-height: 28px; background: #eef3f3 }
+.choice:not([aria-disabled]):hover { border-color: var(--art-teal-ink); background: var(--art-mint) }
+.choice[aria-disabled] { cursor: default }
+.choice[data-result]::after { margin-left: auto; font-size: 20px; font-weight: bold }
+[data-result="correct"] { color: #085257; background: var(--art-mint); border-color: var(--art-teal-ink) }
+.choice[data-result="correct"]::after { content: '✓' }
+[data-result="retry"] { color: #913316; background: var(--art-peach); border-color: #b84423 }
+.choice[data-result="retry"]::after { content: '×' }
+#prompt { font-size: 15px; margin: 16px 0 0; scroll-margin-bottom: 10px }
+#prompt[data-result] { padding: 10px 14px; border-radius: 10px }
+#practice nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px }
+#revisit, #practice a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: 14px; background: none; border: none; color: #0a696d; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
 </style>
 <noscript><style>#readwrap [data-action] { display: none }</style></noscript>
 <script>(function(){var q=new URLSearchParams(location.search),r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!(q.has('read')||(r&&!q.has('stage'))))document.documentElement.setAttribute('data-mode','stage')})()</script>
@@ -368,6 +409,7 @@ html:has(#toc[open]) { overflow: hidden }
 </div>
 <div class="hud-r">
 <a class="pill reader-site" href="../../library.html" aria-label="全站总览" title="全站总览：互动阅读、五图观察与代码实验"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10Q10 -2 19 10Q10 22 1 10Z" stroke-width="1.8"/><circle cx="10" cy="10" r="3" fill="#137a7f" stroke="none"/></svg>全站<span class="wide">总览</span></a>
+<button class="pill" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>练习</button>
 <button class="pill" id="btn-play" type="button" data-playing="false">播放</button>
 <a class="pill" href="?read" data-action="read"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q7 2 2 4V16Q7 14 10 17Q13 14 18 16V4Q13 2 10 5V17" stroke-width="1.7"/></svg>全文</a>
 </div>
@@ -387,6 +429,19 @@ html:has(#toc[open]) { overflow: hidden }
 </div>
 </footer>
 </main>
+<dialog id="practice" aria-labelledby="question" aria-describedby="prompt">
+  <div class="practice-head">
+    <strong>第 14 篇　随堂练习</strong><button class="pill" id="practice-close" type="button">关闭</button>
+  </div>
+  <div class="practice-body">
+    <div class="practice-topic"><svg class="toc-thumb" viewBox="-230 -190 460 380" aria-hidden="true" focusable="false"><g transform="translate(0 0) rotate(0) scale(0.9)"><g transform="translate(-160 0) rotate(0) scale(1)"><circle cx="0" cy="0" r="65" fill="#ee6a58" stroke="#203845" stroke-width="6"/></g><g transform="translate(0 0) rotate(0) scale(1)"><polygon points="0,-80 78,65 -78,65" fill="#def3ee" stroke="#203845" stroke-width="6" stroke-linejoin="round"/></g><g transform="translate(160 0) rotate(0) scale(1)"><rect x="-70" y="-70" width="140" height="140" rx="5" fill="#e3efff" stroke="#203845" stroke-width="6" stroke-linejoin="round"/></g></g></svg><span>同一份清单可以摆出不同答案</span></div>
+    <h2 id="question">清单只写了一个红圆、一个蓝方、一个绿三角。想知道蓝方左边有几个物体，最需要补什么？</h2>
+    <div class="choices"><button type="button" class="choice"><b>A</b>三个物体从左到右的排列</button><button type="button" class="choice"><b>B</b>三种颜色的深浅</button><button type="button" class="choice"><b>C</b>每个物体的面积</button></div>
+    <p role="status" id="prompt">选一个答案，看看理由。</p>
+    <button type="button" id="revisit">回看第 1 节</button>
+    <nav aria-label="配套学习材料"><a href="../../少年AI观察室/14_%E7%89%A9%E4%BD%93%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB/index.html#pictures">五图观察 · 物体之间的关系</a><a href="../../library.html#interactive">全部练习</a></nav>
+  </div>
+</dialog>
 <dialog id="toc" aria-labelledby="toc-title">
 <div class="toc-head"><h2 id="toc-title"><span class="tl">认出物体，</span><span class="tl">就理解它们的关系了吗？</span></h2><button class="pill" id="toc-close" type="button">关闭</button></div>
 <div class="toc-body">
@@ -404,6 +459,7 @@ html:has(#toc[open]) { overflow: hidden }
 <button type="button" class="pill" id="read-toc" aria-controls="toc" aria-haspopup="dialog" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>目录</button>
 <a class="pill" href="?stage" data-action="stage">看分镜版</a>
 <a class="pill reader-site" href="../../library.html">全站<span class="wide">总览</span></a>
+<button class="pill" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>练习</button>
 <a class="pill" href="index.html"><span class="wide">本篇</span>素材</a>
 </nav>
 <article id="read" lang="zh-CN">
@@ -445,12 +501,13 @@ html:has(#toc[open]) { overflow: hidden }
 <p><span class="cite">〔1〕</span> Santoro 等，2017，A Simple Neural Network Module for Relational Reasoning。arXiv:1706.01427。</p>
 <p><a href="https://arxiv.org/abs/1706.01427" rel="noopener noreferrer">https://arxiv.org/abs/1706.01427</a></p>
 </div>
+<button class="pill practice-end" data-practice type="button" aria-haspopup="dialog" aria-controls="practice" hidden>做一道随堂练习</button>
 <a class="read-next" href="../15_AI%E7%AD%94%E5%BE%97%E5%83%8F%E7%9C%9F%E7%9A%84%E5%BA%94%E8%AF%A5%E6%80%8E%E6%A0%B7%E6%A3%80%E6%9F%A5/%E4%BA%92%E5%8A%A8%E7%89%88.html?read"><small>下一篇</small><strong>AI 答得像真的，应该怎样检查？</strong><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5"/></svg></a>
 <div class="read-end"><a class="pill" href="?stage" data-action="restart">从头看分镜</a><a class="pill" href="正文.md">查看正文 Markdown</a></div>
 <p class="read-note">机器人角色为 AI 辅助制作，场景与图解由代码绘制。</p>
 </article>
 </main>
-<script type="application/json" id="stage-data">{"total":40,"sectionCount":5,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003cg transform=\"translate(-160 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"5\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003cg transform=\"translate(160 0) rotate(0) scale(1)\">\u003cpolygon points=\"0,-80 78,65 -78,65\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"num":1,"label":"同一份清单可以摆出不同答案","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003cg transform=\"translate(-160 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003cpolygon points=\"0,-80 78,65 -78,65\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003cg transform=\"translate(160 0) rotate(0) scale(1)\">\u003crect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"5\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"num":2,"label":"给物体之间画上箭头","first":13,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 -60) rotate(0) scale(0.72)\">\u003cg transform=\"translate(-140 0) rotate(0) scale(0.78)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(140 0) rotate(0) scale(0.78)\">\u003crect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"5\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#137a7f\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-65 0 L56 0\"/>\u003cpath d=\"M49.2 -8.63 L65 0 L49.2 8.63\"/>\u003c/g>\u003ctext x=\"-140\" y=\"120\" font-size=\"44\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-140\" dy=\"0\">红圆\u003c/tspan>\u003c/text>\u003ctext x=\"140\" y=\"120\" font-size=\"44\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"140\" dy=\"0\">蓝方\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"235\" font-size=\"56\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">成立\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"模型怎样把关系纳入计算","first":20,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":4,"label":"答对一个关系题说明了多少","first":27,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":5,"label":"换个问题检查表示是否够用","first":32,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.69) rotate(0) scale(2.76)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":39,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"arrange":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"graph":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"model":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"evidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"challenge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"认出物体，就理解它们的关系了吗？","kind":"title","chars":16,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"红圆、蓝方、绿三角，程序都认出来了，颜色也没认错。接着问它：“蓝方左边有几个物体？”这次，它还能答对吗？","kind":"text","chars":52,"section":0},{"scene":"open","step":1,"cam":"desk","html":"上一期用短规则记录字母，要求展开后能还原原串。换成图片，也要问：留下的表示，够不够回答眼前的问题？","kind":"text","chars":49,"section":0},{"scene":"open","step":2,"cam":"desk","html":"只记下“画面里有谁”，还不够；还要记得它们摆在哪里，并且能拿位置作比较。挪动物体，就能看出差别。","kind":"text","chars":48,"section":0},{"scene":"arrange","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>同一份清单可以摆出不同答案\u003c/span>","kind":"h2","chars":13,"section":1},{"scene":"arrange","step":1,"cam":"desk","html":"先约定按图上的左右判断，不改变观察视角。三个物体互不遮挡、彼此分开，第一次从左到右摆成：红圆、蓝方、绿三角。","kind":"text","chars":54,"section":1},{"scene":"arrange","step":2,"cam":"desk","html":"“哪个物体是蓝色的？”答案是蓝方。","kind":"text","chars":17,"section":1},{"scene":"arrange","step":3,"cam":"desk","html":"这个问题主要询问单个物体的属性。颜色、形状，都是这里记录的属性。","kind":"text","chars":32,"section":1},{"scene":"arrange","step":4,"cam":"desk","html":"“蓝方左边有几个物体？”则需要先找到蓝方，再查看别的物体与它的位置关系。红圆在它左边，绿三角在它右边，所以答案是1。","kind":"text","chars":58,"section":1},{"scene":"arrange","step":5,"cam":"desk","html":"现在交换蓝方和绿三角，排列变成红圆、绿三角、蓝方。蓝色物体仍然是蓝方；蓝方左边却有红圆和绿三角，答案变成2。","kind":"text","chars":54,"section":1},{"scene":"arrange","step":6,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 交换前后，颜色和形状不变；蓝方左侧的对象数从1变为2。图中按从左到右的顺序排列对象。","kind":"caption","chars":44,"section":1},{"scene":"arrange","step":7,"cam":"desk","html":"看图1，交换前后的对象清单完全相同：一个红圆、一个蓝方、一个绿三角。若系统只留下这份清单，没留下位置，就分不清两种排列，也无法判断答案是1还是2。","kind":"text","chars":73,"section":1},{"scene":"arrange","step":8,"cam":"desk","html":"这份清单仍能回答“有没有蓝方”，却回答不了“蓝方左边有几个”。保存哪些信息，要由后面的任务决定。位置在前面被丢掉了，后面再认真数，也不能从这份清单里找回来。","kind":"text","chars":78,"section":1},{"scene":"graph","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>给物体之间画上箭头\u003c/span>","kind":"h2","chars":9,"section":2},{"scene":"graph","step":1,"cam":"desk","html":"怎样记下关系？可以给每个物体画一个点，再连有方向的箭头。先约定：甲指向乙，表示“甲在乙左边”。箭头的方向和含义，要一起说清楚。","kind":"text","chars":63,"section":2},{"scene":"graph","step":2,"cam":"desk","html":"在第一种排列中，红圆指向蓝方，蓝方指向绿三角，红圆也指向绿三角。“在左边”并不要求紧挨着，所以不能漏掉最后这条关系。","kind":"text","chars":58,"section":2},{"scene":"graph","step":3,"cam":"desk","html":"第二种排列里，红圆指向蓝方、绿三角也指向蓝方。数一数指向蓝方的这类箭头，就得到2。图1用左右排列突出与蓝方有关的比较；这里讨论的箭头，是另一种记录关系的办法。","kind":"text","chars":79,"section":2},{"scene":"graph","step":4,"cam":"desk","html":"关系常常有方向。“红圆在蓝方左边”成立时，“蓝方在红圆左边”就不成立。","kind":"text","chars":35,"section":2},{"scene":"graph","step":5,"cam":"desk","html":"如果问题改问右边，计数也得跟着改。把两个对象摆在同一个句子里，还不够确定它们之间是哪种关系。","kind":"text","chars":46,"section":2},{"scene":"graph","step":6,"cam":"desk","html":"也可以不用箭头，给每个物体保存横向坐标，再比较坐标大小。关系图是帮助理解的一种表示方法，并不意味着所有 AI 内部都画着同样的图。","kind":"text","chars":63,"section":2},{"scene":"model","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>模型怎样把关系纳入计算\u003c/span>","kind":"h2","chars":11,"section":3},{"scene":"model","step":1,"cam":"desk","html":"2017年，Santoro等研究者提出关系网络模块，用神经网络处理对象之间的联系。一个关键做法，是把两个对象的数字表示放在一起，连同问题的信息一起计算，再汇总多组对象的比较结果，产生回答。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":97,"section":3},{"scene":"model","step":2,"cam":"desk","html":"套回蓝方的例子，这条路线可以理解为：取得各个对象的数字表示，结合“蓝方左边有几个”的问题来比较，再形成计数答案。","kind":"text","chars":56,"section":3},{"scene":"model","step":3,"cam":"desk","html":"论文模块学习的是数值运算，中间结果未必会写成“左边”“右边”这样的词。","kind":"text","chars":35,"section":3},{"scene":"model","step":4,"cam":"desk","html":"输入给模块的“对象”也不一定是人已经分好的一只杯子、一把椅子。论文处理图片时，可以利用卷积网络产生的图像区域表示，并加入位置信息。研究者希望后续计算从这些表示中学出有用关系。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":90,"section":3},{"scene":"model","step":5,"cam":"desk","html":"两步缺一不可：先从图中取得信息，再组合不同位置的信息回答问题。如果第一步就漏掉了蓝方，后面的比较也可能失效。","kind":"text","chars":54,"section":3},{"scene":"model","step":6,"cam":"desk","html":"关系网络只是处理关系的一种途径。“两两组合，再汇总”的结构，可以帮助我们理解关系计算；前面的手工图示没有复现论文模型。","kind":"text","chars":59,"section":3},{"scene":"evidence","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>答对一个关系题说明了多少\u003c/span>","kind":"h2","chars":12,"section":4},{"scene":"evidence","step":1,"cam":"desk","html":"论文在特定的视觉问答、文字问答和物理系统推理任务上检验了这种方法。它提供的是这些任务中的证据；不能由此断定模型已经具备人在生活中使用的全部关系理解。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":77,"section":4},{"scene":"evidence","step":2,"cam":"desk","html":"即使面对同一张桌面图，换个问题也可能需要新信息。“哪个离蓝方最近”要比较距离，左右顺序未必够用；“蓝方为什么被挪走”则需要有关动作和原因的证据，静止画面通常没有把它们都交代出来。","kind":"text","chars":89,"section":4},{"scene":"evidence","step":3,"cam":"desk","html":"因此，测试关系能力，不能只换一张看起来相似的图片。还要看物体数目、排列和问题怎样变化，以及变化之后答案是否仍有依据。把蓝方挪一次，就是一个很小却有针对性的检查。","kind":"text","chars":80,"section":4},{"scene":"evidence","step":4,"cam":"desk","html":"认出三个物体，是起点；留下并利用它们的位置关系，才能回答“蓝方左边有几个”。以后看到模型“看懂了图片”的说法，可以多问一步：它认对了对象，还是也处理对了对象之间的关系？","kind":"text","chars":84,"section":4},{"scene":"challenge","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>换个问题检查表示是否够用\u003c/span>","kind":"h2","chars":12,"section":5},{"scene":"challenge","step":1,"cam":"desk","html":"仍在第二种排列「红圆、绿三角、蓝方」里，问「绿三角右边有几个物体」，答案是 1。","kind":"text","chars":39,"section":5},{"scene":"challenge","step":2,"cam":"desk","html":"现在问「绿三角和蓝方相距几厘米」，仅靠这份左右顺序能回答吗？","kind":"text","chars":30,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"不能。","kind":"text","chars":3,"section":5,"reveal":true},{"scene":"challenge","step":3,"cam":"desk","html":"顺序相同的三个物体可以摆得很近，也可以摆得很远。","kind":"text","chars":24,"section":5},{"scene":"challenge","step":4,"cam":"desk","html":"要回答厘米数，还得补充带单位的距离信息。自检时要同时说出缺了什么，不能把所有答不出的关系题都归为「数错了」。","kind":"text","chars":54,"section":5},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true}]}</script>
+<script type="application/json" id="stage-data">{"number":"14","practice":{"section":1,"answer":0,"hint":"把蓝方从最左端搬到最右端，看看哪项信息会变。","why":"有了左右顺序，就可以数蓝方前面有几个物体。同一份物体清单可以摆出不同的顺序。"},"total":40,"sectionCount":5,"sections":[{"num":0,"label":"导读","mark":"导","first":0,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003cg transform=\"translate(-160 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003crect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"5\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003cg transform=\"translate(160 0) rotate(0) scale(1)\">\u003cpolygon points=\"0,-80 78,65 -78,65\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"num":1,"label":"同一份清单可以摆出不同答案","first":4,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 0) rotate(0) scale(0.9)\">\u003cg transform=\"translate(-160 0) rotate(0) scale(1)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(0 0) rotate(0) scale(1)\">\u003cpolygon points=\"0,-80 78,65 -78,65\" fill=\"#def3ee\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003cg transform=\"translate(160 0) rotate(0) scale(1)\">\u003crect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"5\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"num":2,"label":"给物体之间画上箭头","first":13,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cg transform=\"translate(0 -60) rotate(0) scale(0.72)\">\u003cg transform=\"translate(-140 0) rotate(0) scale(0.78)\">\u003ccircle cx=\"0\" cy=\"0\" r=\"65\" fill=\"#ee6a58\" stroke=\"#203845\" stroke-width=\"6\"/>\u003c/g>\u003cg transform=\"translate(140 0) rotate(0) scale(0.78)\">\u003crect x=\"-70\" y=\"-70\" width=\"140\" height=\"140\" rx=\"5\" fill=\"#e3efff\" stroke=\"#203845\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\u003c/g>\u003cg fill=\"none\" stroke=\"#137a7f\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M-65 0 L56 0\"/>\u003cpath d=\"M49.2 -8.63 L65 0 L49.2 8.63\"/>\u003c/g>\u003ctext x=\"-140\" y=\"120\" font-size=\"44\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"-140\" dy=\"0\">红圆\u003c/tspan>\u003c/text>\u003ctext x=\"140\" y=\"120\" font-size=\"44\" fill=\"#203845\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"140\" dy=\"0\">蓝方\u003c/tspan>\u003c/text>\u003ctext x=\"0\" y=\"235\" font-size=\"56\" fill=\"#137a7f\" text-anchor=\"middle\" font-weight=\"700\" dominant-baseline=\"central\">\u003ctspan x=\"0\" dy=\"0\">成立\u003c/tspan>\u003c/text>\u003c/g>\u003c/svg>"},{"num":3,"label":"模型怎样把关系纳入计算","first":20,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":4,"label":"答对一个关系题说明了多少","first":27,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"},{"num":5,"label":"换个问题检查表示是否够用","first":32,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"#d42c16\" stroke=\"#203845\" stroke-width=\"5\"/>\u003cg transform=\"translate(0 0.69) rotate(0) scale(2.76)\">\u003cpath d=\"M-10 -7 C-10 -21 10 -21 10 -7 C10 0 0 0 0 7\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"16\" r=\"3.5\" fill=\"#ffffff\"/>\u003c/g>\u003c/svg>"},{"num":0,"mark":"源","label":"资料来源","first":39,"thumbnail":"\u003csvg class=\"toc-thumb\" viewBox=\"-230 -190 460 380\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#203845\" stroke-width=\"16\" stroke-linecap=\"round\"/>\u003cpath d=\"M75.6 75.6 L170.1 170.1\" fill=\"none\" stroke=\"#ee6a58\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"0\" cy=\"0\" r=\"105\" fill=\"rgba(222,243,238,.7)\" stroke=\"#203845\" stroke-width=\"7\"/>\u003cpath d=\"M-57.75000000000001 -10.5 C-47.25 -52.5 -15.75 -73.5 15.75 -71.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\u003c/svg>"}],"scenes":{"cover":{"cams":{"all":{"l":[0,0,1600,900],"p":[0,0,900,1500]}}},"open":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"arrange":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"graph":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"model":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"evidence":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"challenge":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"exercise":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}},"refs":{"cams":{"desk":{"l":[0,0,1200,720],"p":[0,0,800,1000]}}}},"beats":[{"scene":"cover","step":0,"cam":"all","html":"认出物体，就理解它们的关系了吗？","kind":"title","chars":16,"section":0,"quiet":true},{"scene":"open","step":0,"cam":"desk","html":"红圆、蓝方、绿三角，程序都认出来了，颜色也没认错。接着问它：“蓝方左边有几个物体？”这次，它还能答对吗？","kind":"text","chars":52,"section":0},{"scene":"open","step":1,"cam":"desk","html":"上一期用短规则记录字母，要求展开后能还原原串。换成图片，也要问：留下的表示，够不够回答眼前的问题？","kind":"text","chars":49,"section":0},{"scene":"open","step":2,"cam":"desk","html":"只记下“画面里有谁”，还不够；还要记得它们摆在哪里，并且能拿位置作比较。挪动物体，就能看出差别。","kind":"text","chars":48,"section":0},{"scene":"arrange","step":0,"cam":"desk","html":"\u003cb class=\"no\">1\u003c/b>\u003cspan>同一份清单可以摆出不同答案\u003c/span>","kind":"h2","chars":13,"section":1},{"scene":"arrange","step":1,"cam":"desk","html":"先约定按图上的左右判断，不改变观察视角。三个物体互不遮挡、彼此分开，第一次从左到右摆成：红圆、蓝方、绿三角。","kind":"text","chars":54,"section":1},{"scene":"arrange","step":2,"cam":"desk","html":"“哪个物体是蓝色的？”答案是蓝方。","kind":"text","chars":17,"section":1},{"scene":"arrange","step":3,"cam":"desk","html":"这个问题主要询问单个物体的属性。颜色、形状，都是这里记录的属性。","kind":"text","chars":32,"section":1},{"scene":"arrange","step":4,"cam":"desk","html":"“蓝方左边有几个物体？”则需要先找到蓝方，再查看别的物体与它的位置关系。红圆在它左边，绿三角在它右边，所以答案是1。","kind":"text","chars":58,"section":1},{"scene":"arrange","step":5,"cam":"desk","html":"现在交换蓝方和绿三角，排列变成红圆、绿三角、蓝方。蓝色物体仍然是蓝方；蓝方左边却有红圆和绿三角，答案变成2。","kind":"text","chars":54,"section":1},{"scene":"arrange","step":6,"cam":"desk","html":"\u003cb class=\"fig\">图1\u003c/b> 交换前后，颜色和形状不变；蓝方左侧的对象数从1变为2。图中按从左到右的顺序排列对象。","kind":"caption","chars":44,"section":1},{"scene":"arrange","step":7,"cam":"desk","html":"看图1，交换前后的对象清单完全相同：一个红圆、一个蓝方、一个绿三角。若系统只留下这份清单，没留下位置，就分不清两种排列，也无法判断答案是1还是2。","kind":"text","chars":73,"section":1},{"scene":"arrange","step":8,"cam":"desk","html":"这份清单仍能回答“有没有蓝方”，却回答不了“蓝方左边有几个”。保存哪些信息，要由后面的任务决定。位置在前面被丢掉了，后面再认真数，也不能从这份清单里找回来。","kind":"text","chars":78,"section":1},{"scene":"graph","step":0,"cam":"desk","html":"\u003cb class=\"no\">2\u003c/b>\u003cspan>给物体之间画上箭头\u003c/span>","kind":"h2","chars":9,"section":2},{"scene":"graph","step":1,"cam":"desk","html":"怎样记下关系？可以给每个物体画一个点，再连有方向的箭头。先约定：甲指向乙，表示“甲在乙左边”。箭头的方向和含义，要一起说清楚。","kind":"text","chars":63,"section":2},{"scene":"graph","step":2,"cam":"desk","html":"在第一种排列中，红圆指向蓝方，蓝方指向绿三角，红圆也指向绿三角。“在左边”并不要求紧挨着，所以不能漏掉最后这条关系。","kind":"text","chars":58,"section":2},{"scene":"graph","step":3,"cam":"desk","html":"第二种排列里，红圆指向蓝方、绿三角也指向蓝方。数一数指向蓝方的这类箭头，就得到2。图1用左右排列突出与蓝方有关的比较；这里讨论的箭头，是另一种记录关系的办法。","kind":"text","chars":79,"section":2},{"scene":"graph","step":4,"cam":"desk","html":"关系常常有方向。“红圆在蓝方左边”成立时，“蓝方在红圆左边”就不成立。","kind":"text","chars":35,"section":2},{"scene":"graph","step":5,"cam":"desk","html":"如果问题改问右边，计数也得跟着改。把两个对象摆在同一个句子里，还不够确定它们之间是哪种关系。","kind":"text","chars":46,"section":2},{"scene":"graph","step":6,"cam":"desk","html":"也可以不用箭头，给每个物体保存横向坐标，再比较坐标大小。关系图是帮助理解的一种表示方法，并不意味着所有 AI 内部都画着同样的图。","kind":"text","chars":63,"section":2},{"scene":"model","step":0,"cam":"desk","html":"\u003cb class=\"no\">3\u003c/b>\u003cspan>模型怎样把关系纳入计算\u003c/span>","kind":"h2","chars":11,"section":3},{"scene":"model","step":1,"cam":"desk","html":"2017年，Santoro等研究者提出关系网络模块，用神经网络处理对象之间的联系。一个关键做法，是把两个对象的数字表示放在一起，连同问题的信息一起计算，再汇总多组对象的比较结果，产生回答。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":97,"section":3},{"scene":"model","step":2,"cam":"desk","html":"套回蓝方的例子，这条路线可以理解为：取得各个对象的数字表示，结合“蓝方左边有几个”的问题来比较，再形成计数答案。","kind":"text","chars":56,"section":3},{"scene":"model","step":3,"cam":"desk","html":"论文模块学习的是数值运算，中间结果未必会写成“左边”“右边”这样的词。","kind":"text","chars":35,"section":3},{"scene":"model","step":4,"cam":"desk","html":"输入给模块的“对象”也不一定是人已经分好的一只杯子、一把椅子。论文处理图片时，可以利用卷积网络产生的图像区域表示，并加入位置信息。研究者希望后续计算从这些表示中学出有用关系。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":90,"section":3},{"scene":"model","step":5,"cam":"desk","html":"两步缺一不可：先从图中取得信息，再组合不同位置的信息回答问题。如果第一步就漏掉了蓝方，后面的比较也可能失效。","kind":"text","chars":54,"section":3},{"scene":"model","step":6,"cam":"desk","html":"关系网络只是处理关系的一种途径。“两两组合，再汇总”的结构，可以帮助我们理解关系计算；前面的手工图示没有复现论文模型。","kind":"text","chars":59,"section":3},{"scene":"evidence","step":0,"cam":"desk","html":"\u003cb class=\"no\">4\u003c/b>\u003cspan>答对一个关系题说明了多少\u003c/span>","kind":"h2","chars":12,"section":4},{"scene":"evidence","step":1,"cam":"desk","html":"论文在特定的视觉问答、文字问答和物理系统推理任务上检验了这种方法。它提供的是这些任务中的证据；不能由此断定模型已经具备人在生活中使用的全部关系理解。\u003cspan class=\"cite\">〔1〕\u003c/span>","kind":"text","chars":77,"section":4},{"scene":"evidence","step":2,"cam":"desk","html":"即使面对同一张桌面图，换个问题也可能需要新信息。“哪个离蓝方最近”要比较距离，左右顺序未必够用；“蓝方为什么被挪走”则需要有关动作和原因的证据，静止画面通常没有把它们都交代出来。","kind":"text","chars":89,"section":4},{"scene":"evidence","step":3,"cam":"desk","html":"因此，测试关系能力，不能只换一张看起来相似的图片。还要看物体数目、排列和问题怎样变化，以及变化之后答案是否仍有依据。把蓝方挪一次，就是一个很小却有针对性的检查。","kind":"text","chars":80,"section":4},{"scene":"evidence","step":4,"cam":"desk","html":"认出三个物体，是起点；留下并利用它们的位置关系，才能回答“蓝方左边有几个”。以后看到模型“看懂了图片”的说法，可以多问一步：它认对了对象，还是也处理对了对象之间的关系？","kind":"text","chars":84,"section":4},{"scene":"challenge","step":0,"cam":"desk","html":"\u003cb class=\"no\">5\u003c/b>\u003cspan>换个问题检查表示是否够用\u003c/span>","kind":"h2","chars":12,"section":5},{"scene":"challenge","step":1,"cam":"desk","html":"仍在第二种排列「红圆、绿三角、蓝方」里，问「绿三角右边有几个物体」，答案是 1。","kind":"text","chars":39,"section":5},{"scene":"challenge","step":2,"cam":"desk","html":"现在问「绿三角和蓝方相距几厘米」，仅靠这份左右顺序能回答吗？","kind":"text","chars":30,"section":5},{"scene":"exercise","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":5,"quiet":true},{"scene":"exercise","step":1,"cam":"desk","html":"不能。","kind":"text","chars":3,"section":5,"reveal":true},{"scene":"challenge","step":3,"cam":"desk","html":"顺序相同的三个物体可以摆得很近，也可以摆得很远。","kind":"text","chars":24,"section":5},{"scene":"challenge","step":4,"cam":"desk","html":"要回答厘米数，还得补充带单位的距离信息。自检时要同时说出缺了什么，不能把所有答不出的关系题都归为「数错了」。","kind":"text","chars":54,"section":5},{"scene":"refs","step":0,"cam":"desk","html":"","kind":"text","chars":0,"section":6,"quiet":true}]}</script>
 <script data-stage-source="stage.js">/* 互动版运行时：一次手势一拍的分镜阅读器。
  * 经典脚本，无依赖，双击 file:// 也能运行。
  * 不依赖浏览器的滚动：滚轮、触摸、键盘各自折算成「前进一拍 / 后退一拍」，画面固定不动，
@@ -599,6 +656,7 @@ html:has(#toc[open]) { overflow: hidden }
   var btnToc = $('#btn-toc');
   var toc = $('#toc');
   var readToc = $('#read-toc');
+  var practice = $('#practice');
   var readMarkers = $$('#read [data-beat]');
   var readBar = $('.read-bar');
 
@@ -811,7 +869,7 @@ html:has(#toc[open]) { overflow: hidden }
 
   /* 挂在 document 上：光标停在顶栏按钮上时滚轮也要接管。 */
   document.addEventListener('wheel', function (e) {
-    if (mode() !== 'stage' || e.ctrlKey || toc.open || inDialog(e.target)) return;
+    if (mode() !== 'stage' || e.ctrlKey || toc.open || practice.open || inDialog(e.target)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5) return;   // 横向手势留给浏览器（后退/前进）
     e.preventDefault();
     if (e.deltaY) stopPlay();   // 自动播放中读者一动滚轮就接管，哪怕这一下没够翻页
@@ -827,7 +885,7 @@ html:has(#toc[open]) { overflow: hidden }
     });
   }
   document.addEventListener('touchstart', function (e) {
-    if (mode() !== 'stage' || toc.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
+    if (mode() !== 'stage' || toc.open || practice.open || inDialog(e.target) || e.target === seek || e.touches.length !== 1 ||
         (window.visualViewport && window.visualViewport.scale > 1)) { touch = null; return; }
     var p = e.touches[0];
     touch = { x: p.clientX, y: p.clientY, t: e.timeStamp };
@@ -843,7 +901,7 @@ html:has(#toc[open]) { overflow: hidden }
 
   /* 键盘：焦点在按钮或链接上时，空格和回车留给它们自己。 */
   document.addEventListener('keydown', function (e) {
-    if (mode() !== 'stage' || e.ctrlKey || e.metaKey || e.altKey || toc.open) return;
+    if (mode() !== 'stage' || e.ctrlKey || e.metaKey || e.altKey || toc.open || practice.open) return;
     var t = e.target;
     if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
     var key = e.key;
@@ -910,6 +968,48 @@ html:has(#toc[open]) { overflow: hidden }
     e.preventDefault(); e.stopPropagation();
     if (!e.repeat) flip(hit);
   });
+
+  /* ---- 随堂练习：只在读者主动回看时改变位置。 ---- */
+  var choices = $$('.choice', practice);
+  var prompt = $('#prompt');
+  function openPractice() {
+    stopPlay();
+    choices.forEach(function (button) {
+      button.removeAttribute('data-result');
+      button.removeAttribute('aria-disabled');
+    });
+    prompt.textContent = '选一个答案，看看理由。';
+    prompt.removeAttribute('data-result');
+    practice.showModal();
+    practice.scrollTop = 0;
+  }
+  if (practice.showModal) $$('[data-practice]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', openPractice);
+  });
+  choices.forEach(function (button, i) {
+    button.addEventListener('click', function () {
+      if (button.hasAttribute('aria-disabled')) return;
+      var correct = i === data.practice.answer;
+      var result = correct ? 'correct' : 'retry';
+      button.dataset.result = prompt.dataset.result = result;
+      choices.forEach(function (option) {
+        if (correct || option === button) option.setAttribute('aria-disabled', 'true');
+      });
+      prompt.textContent = correct ? '答对了！' + data.practice.why : '再想想。' + data.practice.hint;
+      prompt.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  $('#practice-close').addEventListener('click', function () { practice.close(); });
+  $('#revisit').addEventListener('click', function () {
+    practice.close();
+    var index = data.sections[data.practice.section].first;
+    if (mode() === 'read') jumpToText(index, true);
+    else { go(index); stage.focus({ preventScroll: true }); }
+  });
+  if (location.protocol === 'file:' && $('.experiment', practice)) {
+    $('.experiment', practice).textContent += '（需本地服务）';
+  }
 
   /* ---- 目录 ---- */
 
@@ -1061,6 +1161,10 @@ html:has(#toc[open]) { overflow: hidden }
   var begin = function () {
     if (mode() === 'stage') render(Math.max(startBeat, 0), { force: true, instant: true });
     else if (startBeat > 0) jumpToText(startBeat, false);
+    if (practice.showModal && new URLSearchParams(location.search).has('practice')) {
+      openPractice();
+      try { history.replaceState(null, '', queryWith({ practice: false }) + location.hash); } catch (_) { /* 本地文件 */ }
+    }
     requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add('ready'); }); });
   };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin, begin); else begin();
