@@ -191,14 +191,24 @@ const ICON_SITE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10Q10
 const ICON_BOOK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q7 2 2 4V16Q7 14 10 17Q13 14 18 16V4Q13 2 10 5V17" stroke-width="1.7"/></svg>';
 const ICON_NEXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5"/></svg>';
 
-function libraryNav(folder) {
+// 每次批量构建只扫描一次目录。下次调用重新读取，避免进程内复用过期稿件。
+function readCatalog() {
+  const articles = new Map();
+  for (const name of fs.readdirSync(base).sort()) {
+    if (!/^[0-9]{2}_/.test(name) || !fs.existsSync(path.join(base, name, '分镜.json'))) continue;
+    const source = fs.readFileSync(path.join(base, name, '正文.md'), 'utf8');
+    const title = source.match(/^# (.+)$/m)?.[1];
+    if (!title) throw new Error(name + ' 缺少文章标题');
+    articles.set(name, { source, title });
+  }
+  return articles;
+}
+
+function libraryNav(folder, catalogEntries) {
   const relative = file => path.relative(path.join(base, folder), file).split(path.sep).map(encodeURIComponent).join('/');
-  const articles = fs.readdirSync(base)
-    .filter(name => /^\d\d_/.test(name) && fs.existsSync(path.join(base, name, '分镜.json')))
-    .sort().map(name => ({
-      name, title: fs.readFileSync(path.join(base, name, '正文.md'), 'utf8').match(/^# (.+)$/m)[1],
-      href: relative(path.join(base, name, '互动版.html'))
-    }));
+  const articles = Array.from(catalogEntries, ([name, { title }]) => ({
+    name, title, href: relative(path.join(base, name, '互动版.html'))
+  }));
   const groups = units.map(unit => {
     const list = articles.filter(a => +a.name.slice(0, 2) >= unit.from && +a.name.slice(0, 2) <= unit.to);
     const entries = list.map(({ name, title, href }) => {
@@ -308,12 +318,12 @@ ${readNext}
 
 /* ---------------- 主流程 ---------------- */
 
-function compileOne(folder) {
+function compileOne(folder, catalog = readCatalog()) {
   const dir = path.join(base, folder);
   const boardFile = path.join(dir, '分镜.json');
   if (!fs.existsSync(boardFile)) return null;
   const nn = folder.slice(0, 2);
-  const source = fs.readFileSync(path.join(dir, '正文.md'), 'utf8');
+  const { source } = catalog.get(folder);
   const board = JSON.parse(fs.readFileSync(boardFile, 'utf8'));
   const sourceLines = [];
   const allUnits = parseUnits(source, folder, sourceLines);
@@ -362,12 +372,12 @@ function compileOne(folder) {
   };
   const summary = (fs.readFileSync(path.join(dir, '发布文案.md'), 'utf8').match(/## 摘要\s+```text\n([\s\S]*?)\n```/) || [, title])[1];
   const siteHref = path.relative(dir, path.join(root, 'library.html')).split(path.sep).map(encodeURIComponent).join('/');
-  const html = page({ title, summary, sceneSvgs, data, read: renderRead(source, title, dir, board, sourceLines), unit: unit.name, local, count, ...libraryNav(folder), siteHref });
+  const html = page({ title, summary, sceneSvgs, data, read: renderRead(source, title, dir, board, sourceLines), unit: unit.name, local, count, ...libraryNav(folder, catalog), siteHref });
   return { folder, html, beats: asm.beats.length, consumed: asm.consumed, total: asm.total, bytes: Buffer.byteLength(html), complete: !!board.complete };
 }
 
-function renderOne(folder) {
-  const result = compileOne(folder);
+function renderOne(folder, catalog) {
+  const result = compileOne(folder, catalog);
   if (!result) return null;
   const { html, ...stats } = result;
   fs.writeFileSync(path.join(base, folder, '互动版.html'), html);
@@ -396,11 +406,12 @@ function main() {
   if (args.includes('--units')) {
     folders.forEach(listUnits);
   } else {
-    const done = folders.map(renderOne).filter(Boolean);
+    const catalog = readCatalog();
+    const done = folders.map(folder => renderOne(folder, catalog)).filter(Boolean);
     done.forEach(r => console.log(`互动版 ${r.folder.slice(0, 2)}：${r.beats} 拍，正文 ${r.consumed}/${r.total} 句${r.complete ? '' : '（样片）'}，${(r.bytes / 1024).toFixed(0)}KB`));
     if (!done.length) console.log('没有带 分镜.json 的文章，跳过互动版');
   }
 }
 
-module.exports = { parseUnits, assemble, compileOne, renderOne };
+module.exports = { parseUnits, assemble, compileOne, renderOne, readCatalog };
 if (require.main === module) main();

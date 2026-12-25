@@ -49,10 +49,11 @@ def main():
     # Compile in memory: testing must detect stale output, never silently repair it.
     script = """
 const fs = require('node:fs'), crypto = require('node:crypto');
-const { compileOne } = require('./.site/render_stage.cjs');
+const { compileOne, readCatalog } = require('./.site/render_stage.cjs');
+const catalog = readCatalog();
 const folders = JSON.parse(fs.readFileSync(0, 'utf8'));
 process.stdout.write(JSON.stringify(folders.map(folder => {
-  const { html, ...stats } = compileOne(folder);
+  const { html, ...stats } = compileOne(folder, catalog);
   return { ...stats, hash: crypto.createHash('sha256').update(html).digest('hex') };
 })));
 """
